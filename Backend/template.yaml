@@ -1,0 +1,87 @@
+AWSTemplateFormatVersion: "2010-09-09"
+
+Transform: AWS::Serverless-2016-10-31
+
+Description: WarmBridge Serverless Backend
+
+Globals:
+  Function:
+    Runtime: nodejs22.x
+    Architectures:
+      - x86_64
+    Timeout: 10
+    MemorySize: 256
+    LoggingConfig:
+      LogFormat: JSON
+
+Resources:
+
+  WarmBridgeApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      StageName: "$default"
+
+      DefinitionBody:
+        openapi: "3.0.1"
+        info:
+          title: WarmBridge HTTP API
+          version: "1.0"
+        paths: {}
+
+      CorsConfiguration:
+        AllowOrigins:
+          - http://localhost:5173
+        AllowMethods:
+          - GET
+          - POST
+          - PATCH
+          - OPTIONS
+        AllowHeaders:
+          - Content-Type
+          - Authorization
+          - Idempotency-Key
+
+      DefaultRouteSettings:
+        ThrottlingRateLimit: 10
+        ThrottlingBurstLimit: 20
+
+  HealthFunction:
+    Type: AWS::Serverless::Function
+
+    Properties:
+      CodeUri: ./
+      Handler: public.lambdaHandler
+
+      Events:
+        Health:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /health
+            Method: GET
+            PayloadFormatVersion: "2.0"
+
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties:
+        Format: cjs
+        Minify: false
+        Target: es2022
+        Sourcemap: false
+        EntryPoints:
+          - src/handlers/public.ts
+
+  HealthLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${HealthFunction}"
+      RetentionInDays: 7
+
+Outputs:
+  ApiBaseUrl:
+    Description: WarmBridge API base URL
+    Value: !Sub "https://${WarmBridgeApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}"
+
+  HealthFunctionArn:
+    Description: Health Lambda ARN
+    Value: !GetAtt HealthFunction.Arn
