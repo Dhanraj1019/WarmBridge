@@ -13,13 +13,124 @@ Globals:
     MemorySize: 256
     LoggingConfig:
       LogFormat: JSON
+    Environment:
+      Variables:
+        CAMPAIGN_ID: winter-demo-2026
 
 Resources:
+  WarmBridgeTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub "${AWS::StackName}-data"
+      BillingMode: PAY_PER_REQUEST
+      TableClass: STANDARD
+      AttributeDefinitions:
+        - AttributeName: PK
+          AttributeType: S
+        - AttributeName: SK
+          AttributeType: S
+      KeySchema:
+        - AttributeName: PK
+          KeyType: HASH
+        - AttributeName: SK
+          KeyType: RANGE
+      TimeToLiveSpecification:
+        AttributeName: expiresAt
+        Enabled: true
+      OnDemandThroughput:
+        MaxReadRequestUnits: 100
+        MaxWriteRequestUnits: 50
+      Tags:
+        - Key: Project
+          Value: WarmBridge
+        - Key: Environment
+          Value: dev
+
+  WarmBridgeUserPool:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      UserPoolName: !Sub "${AWS::StackName}-users"
+      UserPoolTier: ESSENTIALS
+      UsernameAttributes:
+        - email
+      UsernameConfiguration:
+        CaseSensitive: false
+      AutoVerifiedAttributes:
+        - email
+      Schema:
+        - Name: email
+          AttributeDataType: String
+          Required: true
+          Mutable: true
+      AdminCreateUserConfig:
+        AllowAdminCreateUserOnly: false
+      LambdaConfig:
+        PostConfirmation: !GetAtt PostConfirmationFunction.Arn
+      Policies:
+        PasswordPolicy:
+          MinimumLength: 12
+          RequireLowercase: true
+          RequireUppercase: true
+          RequireNumbers: true
+          RequireSymbols: true
+          TemporaryPasswordValidityDays: 7
+      MfaConfiguration: "OFF"
+      EmailConfiguration:
+        EmailSendingAccount: COGNITO_DEFAULT
+      VerificationMessageTemplate:
+        DefaultEmailOption: CONFIRM_WITH_CODE
+      AccountRecoverySetting:
+        RecoveryMechanisms:
+          - Name: verified_email
+            Priority: 1
+      UserAttributeUpdateSettings:
+        AttributesRequireVerificationBeforeUpdate:
+          - email
+      UserPoolTags:
+        Project: WarmBridge
+        Environment: dev
+
+  WarmBridgeUserPoolClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      ClientName: !Sub "${AWS::StackName}-browser"
+      UserPoolId: !Ref WarmBridgeUserPool
+      GenerateSecret: false
+      ExplicitAuthFlows:
+        - ALLOW_USER_SRP_AUTH
+        - ALLOW_REFRESH_TOKEN_AUTH
+      PreventUserExistenceErrors: ENABLED
+      EnableTokenRevocation: true
+      AllowedOAuthFlowsUserPoolClient: false
+      ReadAttributes:
+        - sub
+        - email
+        - email_verified
+      WriteAttributes:
+        - email
+        - name
+      AccessTokenValidity: 1
+      IdTokenValidity: 1
+      RefreshTokenValidity: 7
+      TokenValidityUnits:
+        AccessToken: hours
+        IdToken: hours
+        RefreshToken: days
 
   WarmBridgeApi:
     Type: AWS::Serverless::HttpApi
     Properties:
       StageName: "$default"
+
+      Auth:
+        DefaultAuthorizer: WarmBridgeJwtAuthorizer
+        Authorizers:
+          WarmBridgeJwtAuthorizer:
+            IdentitySource: "$request.header.Authorization"
+            JwtConfiguration:
+              issuer: !Sub "https://cognito-idp.${AWS::Region}.${AWS::URLSuffix}/${WarmBridgeUserPool}"
+              audience:
+                - !Ref WarmBridgeUserPoolClient
 
       DefinitionBody:
         openapi: "3.0.1"
@@ -51,6 +162,19 @@ Resources:
     Properties:
       CodeUri: ./
       Handler: public.lambdaHandler
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref WarmBridgeTable
+      Policies:
+        - Version: "2012-10-17"
+          Statement:
+            - Effect: Allow
+              Action: dynamodb:Query
+              Resource: !GetAtt WarmBridgeTable.Arn
+              Condition:
+                ForAllValues:StringLike:
+                  dynamodb:LeadingKeys:
+                    - "CAMP#*#ORG"
 
       Events:
         Health:
@@ -60,6 +184,18 @@ Resources:
             Path: /health
             Method: GET
             PayloadFormatVersion: "2.0"
+            Auth:
+              Authorizer: NONE
+
+        CollectionCentres:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /collection-centres
+            Method: GET
+            PayloadFormatVersion: "2.0"
+            Auth:
+              Authorizer: NONE
 
     Metadata:
       BuildMethod: esbuild
@@ -77,7 +213,582 @@ Resources:
       LogGroupName: !Sub "/aws/lambda/${HealthFunction}"
       RetentionInDays: 7
 
+  IdentityFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ./
+      Handler: identity.lambdaHandler
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref WarmBridgeTable
+      Policies:
+        - Version: "2012-10-17"
+          Statement:
+            - Effect: Allow
+              Action: dynamodb:GetItem
+              Resource: !GetAtt WarmBridgeTable.Arn
+      Events:
+        Me:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /me
+            Method: GET
+            PayloadFormatVersion: "2.0"
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties:
+        Format: cjs
+        Minify: false
+        Target: es2022
+        Sourcemap: false
+        EntryPoints:
+          - src/handlers/identity.ts
+
+  IdentityLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${IdentityFunction}"
+      RetentionInDays: 7
+
+  DonationsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ./
+      Handler: donations.lambdaHandler
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref WarmBridgeTable
+      Policies:
+        - Version: "2012-10-17"
+          Statement:
+            - Effect: Allow
+              Action: dynamodb:GetItem
+              Resource: !GetAtt WarmBridgeTable.Arn
+              Condition:
+                ForAllValues:StringLike:
+                  dynamodb:LeadingKeys:
+                    [
+                      "USER#*",
+                      "CAMP#*#ORG",
+                      "CAMP#*#DONATION",
+                      "CAMP#*#INV",
+                      "IDEMP#*",
+                    ]
+            - Effect: Allow
+              Action: dynamodb:Query
+              Resource: !GetAtt WarmBridgeTable.Arn
+              Condition:
+                ForAllValues:StringLike:
+                  dynamodb:LeadingKeys: ["CAMP#*#DONATION"]
+            - Effect: Allow
+              Action: dynamodb:PutItem
+              Resource: !GetAtt WarmBridgeTable.Arn
+              Condition:
+                ForAnyValue:StringEquals:
+                  dynamodb:EnclosingOperation: [TransactWriteItems]
+                ForAllValues:StringLike:
+                  dynamodb:LeadingKeys:
+                    ["CAMP#*#DONATION", "CAMP#*#AUDIT", "CAMP#*#INV", "IDEMP#*"]
+            - Effect: Allow
+              Action: dynamodb:UpdateItem
+              Resource: !GetAtt WarmBridgeTable.Arn
+              Condition:
+                ForAnyValue:StringEquals:
+                  dynamodb:EnclosingOperation: [TransactWriteItems]
+                ForAllValues:StringLike:
+                  dynamodb:LeadingKeys: ["CAMP#*#DONATION", "CAMP#*#INV"]
+            - Effect: Allow
+              Action: dynamodb:ConditionCheckItem
+              Resource: !GetAtt WarmBridgeTable.Arn
+              Condition:
+                ForAnyValue:StringEquals:
+                  dynamodb:EnclosingOperation: [TransactWriteItems]
+                ForAllValues:StringLike:
+                  dynamodb:LeadingKeys: ["USER#*", "CAMP#*#ORG"]
+      Events:
+        ListDonations:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /donations
+            Method: GET
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
+        CreateDonation:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /donations
+            Method: POST
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
+        GetDonation:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /donations/{id}
+            Method: GET
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
+        ReceivePledge:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /donations/{id}/receive
+            Method: POST
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
+        WalkInDonation:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /donations/walk-in
+            Method: POST
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
+        CancelPledge:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /donations/{id}/cancel
+            Method: POST
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties:
+        Format: cjs
+        Minify: false
+        Target: es2022
+        Sourcemap: false
+        EntryPoints:
+          - src/handlers/donations.ts
+
+  DonationsLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${DonationsFunction}"
+      RetentionInDays: 7
+
+  OperationsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ./
+      Handler: operations.lambdaHandler
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref WarmBridgeTable
+      Policies:
+        - Version: "2012-10-17"
+          Statement:
+            - Effect: Allow
+              Action: dynamodb:GetItem
+              Resource: !GetAtt WarmBridgeTable.Arn
+              Condition:
+                ForAllValues:StringLike:
+                  dynamodb:LeadingKeys:
+                    [
+                      "USER#*",
+                      "CAMP#*#ORG",
+                      "CAMP#*#INV",
+                      "CAMP#*#REQ",
+                      "IDEMP#*",
+                    ]
+            - Effect: Allow
+              Action: dynamodb:Query
+              Resource: !GetAtt WarmBridgeTable.Arn
+              Condition:
+                ForAllValues:StringLike:
+                  dynamodb:LeadingKeys:
+                    ["CAMP#*#INV", "CAMP#*#REQ", "CAMP#*#ORG", "CAMP#*#DEL"]
+            - Effect: Allow
+              Action: dynamodb:PutItem
+              Resource: !GetAtt WarmBridgeTable.Arn
+              Condition:
+                ForAnyValue:StringEquals:
+                  dynamodb:EnclosingOperation: [TransactWriteItems]
+                ForAllValues:StringLike:
+                  dynamodb:LeadingKeys:
+                    ["CAMP#*#DEL", "CAMP#*#AUDIT", "IDEMP#*"]
+            - Effect: Allow
+              Action: dynamodb:UpdateItem
+              Resource: !GetAtt WarmBridgeTable.Arn
+              Condition:
+                ForAnyValue:StringEquals:
+                  dynamodb:EnclosingOperation: [TransactWriteItems]
+                ForAllValues:StringLike:
+                  dynamodb:LeadingKeys: ["CAMP#*#INV", "CAMP#*#REQ"]
+            - Effect: Allow
+              Action: dynamodb:ConditionCheckItem
+              Resource: !GetAtt WarmBridgeTable.Arn
+              Condition:
+                ForAnyValue:StringEquals:
+                  dynamodb:EnclosingOperation: [TransactWriteItems]
+                ForAllValues:StringLike:
+                  dynamodb:LeadingKeys: ["USER#*", "CAMP#*#ORG"]
+      Events:
+        GenerateAllocations:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /allocations/generate
+            Method: POST
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
+        ConfirmAllocation:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /allocations/confirm
+            Method: POST
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
+        ListAllocations:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /allocations
+            Method: GET
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
+        Inventory:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /inventory
+            Method: GET
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties:
+        Format: cjs
+        Minify: false
+        Target: es2022
+        Sourcemap: false
+        EntryPoints:
+          - src/handlers/operations.ts
+
+  OperationsLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${OperationsFunction}"
+      RetentionInDays: 7
+
+  DeliveriesFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ./
+      Handler: deliveries.lambdaHandler
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref WarmBridgeTable
+      Policies:
+        - Version: "2012-10-17"
+          Statement:
+            - Effect: Allow
+              Action: dynamodb:Query
+              Resource: !GetAtt WarmBridgeTable.Arn
+              Condition:
+                ForAllValues:StringLike:
+                  dynamodb:LeadingKeys: ["CAMP#*#DEL"]
+            - Effect: Allow
+              Action: dynamodb:GetItem
+              Resource: !GetAtt WarmBridgeTable.Arn
+              Condition:
+                ForAllValues:StringLike:
+                  dynamodb:LeadingKeys:
+                    [
+                      "USER#*",
+                      "CAMP#*#ORG",
+                      "CAMP#*#INV",
+                      "CAMP#*#REQ",
+                      "CAMP#*#DEL",
+                      "IDEMP#*",
+                    ]
+            - Effect: Allow
+              Action: dynamodb:PutItem
+              Resource: !GetAtt WarmBridgeTable.Arn
+              Condition:
+                ForAnyValue:StringEquals:
+                  dynamodb:EnclosingOperation: [TransactWriteItems]
+                ForAllValues:StringLike:
+                  dynamodb:LeadingKeys: ["CAMP#*#AUDIT", "IDEMP#*"]
+            - Effect: Allow
+              Action: dynamodb:UpdateItem
+              Resource: !GetAtt WarmBridgeTable.Arn
+              Condition:
+                ForAnyValue:StringEquals:
+                  dynamodb:EnclosingOperation: [TransactWriteItems]
+                ForAllValues:StringLike:
+                  dynamodb:LeadingKeys:
+                    ["CAMP#*#INV", "CAMP#*#REQ", "CAMP#*#DEL"]
+            - Effect: Allow
+              Action: dynamodb:ConditionCheckItem
+              Resource: !GetAtt WarmBridgeTable.Arn
+              Condition:
+                ForAnyValue:StringEquals:
+                  dynamodb:EnclosingOperation: [TransactWriteItems]
+                ForAllValues:StringLike:
+                  dynamodb:LeadingKeys: ["USER#*", "CAMP#*#ORG"]
+      Events:
+        AvailableDeliveries:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /deliveries/available
+            Method: GET
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
+        ListDeliveries:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /deliveries
+            Method: GET
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
+        GetDelivery:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /deliveries/{id}
+            Method: GET
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
+        ClaimDelivery:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /deliveries/{id}/claim
+            Method: POST
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
+        ReleaseDelivery:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /deliveries/{id}/release
+            Method: POST
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
+        PickupDelivery:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /deliveries/{id}/pickup
+            Method: POST
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
+        ArriveDelivery:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /deliveries/{id}/arrive
+            Method: POST
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
+        VerifyDelivery:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /deliveries/{id}/verify
+            Method: POST
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
+        ResolveDiscrepancy:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /deliveries/{id}/resolve-discrepancy
+            Method: POST
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
+        CancelDelivery:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /deliveries/{id}/cancel
+            Method: POST
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties:
+        Format: cjs
+        Minify: false
+        Target: es2022
+        Sourcemap: false
+        EntryPoints:
+          - src/handlers/deliveries.ts
+
+  DeliveriesLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${DeliveriesFunction}"
+      RetentionInDays: 7
+
+  RequirementsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ./
+      Handler: requirements.lambdaHandler
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref WarmBridgeTable
+      Policies:
+        - Version: "2012-10-17"
+          Statement:
+            - Effect: Allow
+              Action: dynamodb:GetItem
+              Resource: !GetAtt WarmBridgeTable.Arn
+              Condition:
+                ForAllValues:StringLike:
+                  dynamodb:LeadingKeys:
+                    ["USER#*", "CAMP#*#ORG", "CAMP#*#REQ", "IDEMP#*"]
+            - Effect: Allow
+              Action: dynamodb:Query
+              Resource: !GetAtt WarmBridgeTable.Arn
+              Condition:
+                ForAllValues:StringLike:
+                  dynamodb:LeadingKeys: ["CAMP#*#REQ"]
+            - Effect: Allow
+              Action: dynamodb:PutItem
+              Resource: !GetAtt WarmBridgeTable.Arn
+              Condition:
+                ForAnyValue:StringEquals:
+                  dynamodb:EnclosingOperation: [TransactWriteItems]
+                ForAllValues:StringLike:
+                  dynamodb:LeadingKeys:
+                    ["CAMP#*#REQ", "CAMP#*#AUDIT", "IDEMP#*"]
+            - Effect: Allow
+              Action: dynamodb:UpdateItem
+              Resource: !GetAtt WarmBridgeTable.Arn
+              Condition:
+                ForAnyValue:StringEquals:
+                  dynamodb:EnclosingOperation: [TransactWriteItems]
+                ForAllValues:StringLike:
+                  dynamodb:LeadingKeys: ["CAMP#*#REQ"]
+            - Effect: Allow
+              Action: dynamodb:ConditionCheckItem
+              Resource: !GetAtt WarmBridgeTable.Arn
+              Condition:
+                ForAnyValue:StringEquals:
+                  dynamodb:EnclosingOperation: [TransactWriteItems]
+                ForAllValues:StringLike:
+                  dynamodb:LeadingKeys: ["USER#*", "CAMP#*#ORG"]
+      Events:
+        CreateRequirement:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /requirements
+            Method: POST
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
+        ListRequirements:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /requirements
+            Method: GET
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
+        GetRequirement:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /requirements/{id}
+            Method: GET
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
+        UpdateRequirement:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /requirements/{id}
+            Method: PATCH
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties:
+        Format: cjs
+        Minify: false
+        Target: es2022
+        Sourcemap: false
+        EntryPoints:
+          - src/handlers/requirements.ts
+
+  RequirementsLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${RequirementsFunction}"
+      RetentionInDays: 7
+
+  PostConfirmationFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: !Sub "${AWS::StackName}-post-confirmation"
+      CodeUri: ./
+      Handler: post-confirmation.lambdaHandler
+      Timeout: 4
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref WarmBridgeTable
+      Policies:
+        - Version: "2012-10-17"
+          Statement:
+            - Effect: Allow
+              Action:
+                - dynamodb:PutItem
+                - dynamodb:GetItem
+              Resource: !GetAtt WarmBridgeTable.Arn
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties:
+        Format: cjs
+        Minify: false
+        Target: es2022
+        Sourcemap: false
+        EntryPoints:
+          - src/handlers/post-confirmation.ts
+
+  PostConfirmationInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      Action: lambda:InvokeFunction
+      FunctionName: !GetAtt PostConfirmationFunction.Arn
+      Principal: cognito-idp.amazonaws.com
+      SourceAccount: !Ref AWS::AccountId
+      SourceArn: !GetAtt WarmBridgeUserPool.Arn
+
+  PostConfirmationLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${PostConfirmationFunction}"
+      RetentionInDays: 7
+
 Outputs:
+  TableName:
+    Description: WarmBridge DynamoDB table name
+    Value: !Ref WarmBridgeTable
+
+  TableArn:
+    Description: WarmBridge DynamoDB table ARN
+    Value: !GetAtt WarmBridgeTable.Arn
+
+  UserPoolId:
+    Description: WarmBridge Cognito User Pool ID
+    Value: !Ref WarmBridgeUserPool
+
+  UserPoolClientId:
+    Description: WarmBridge Cognito public browser client ID
+    Value: !Ref WarmBridgeUserPoolClient
+
   ApiBaseUrl:
     Description: WarmBridge API base URL
     Value: !Sub "https://${WarmBridgeApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}"

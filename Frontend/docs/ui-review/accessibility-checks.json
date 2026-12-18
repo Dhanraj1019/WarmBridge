@@ -1,0 +1,170 @@
+{
+  "dimensions": {
+    "button": 40,
+    "input": 44,
+    "titleFont": "30px",
+    "titleLineHeight": "38px",
+    "pageHeight": 900,
+    "viewportHeight": 900,
+    "logoWidth": 160
+  },
+  "contrast": [
+    {
+      "fg": "foreground",
+      "bg": "card",
+      "ratio": 14.55,
+      "minimum": 4.5
+    },
+    {
+      "fg": "muted-foreground",
+      "bg": "card",
+      "ratio": 6.12,
+      "minimum": 4.5
+    },
+    {
+      "fg": "muted-foreground",
+      "bg": "background",
+      "ratio": 5.85,
+      "minimum": 4.5
+    },
+    {
+      "fg": "primary-foreground",
+      "bg": "primary",
+      "ratio": 14.55,
+      "minimum": 4.5
+    },
+    {
+      "fg": "sidebar-muted",
+      "bg": "primary",
+      "ratio": 8.91,
+      "minimum": 4.5
+    },
+    {
+      "fg": "sidebar-muted",
+      "bg": "primary-hover",
+      "ratio": 6.84,
+      "minimum": 4.5
+    },
+    {
+      "fg": "accent",
+      "bg": "primary",
+      "ratio": 4.94,
+      "minimum": 3
+    },
+    {
+      "fg": "error",
+      "bg": "error-bg",
+      "ratio": 5.3,
+      "minimum": 4.5
+    },
+    {
+      "fg": "success",
+      "bg": "success-bg",
+      "ratio": 6.49,
+      "minimum": 4.5
+    },
+    {
+      "fg": "warning",
+      "bg": "warning-bg",
+      "ratio": 6.37,
+      "minimum": 4.5
+    },
+    {
+      "fg": "info",
+      "bg": "info-bg",
+      "ratio": 5.49,
+      "minimum": 4.5
+    },
+    {
+      "fg": "neutral",
+      "bg": "neutral-bg",
+      "ratio": 6.92,
+      "minimum": 4.5
+    },
+    {
+      "fg": "control-border",
+      "bg": "card",
+      "ratio": 3.17,
+      "minimum": 3
+    },
+    {
+      "fg": "ring",
+      "bg": "card",
+      "ratio": 5.17,
+      "minimum": 3
+    }
+  ],
+  "keyboardOrder": [
+    "Skip to content",
+    "email",
+    "password",
+    "Show password",
+    "Sign in"
+  ],
+  "focus": {
+    "visible": true,
+    "style": "solid",
+    "width": "2px",
+    "color": "rgb(37, 99, 235)",
+    "classes": "inline-flex h-12 shrink-0 items-center gap-2 rounded-md border border-transparent px-4 text-sm/5 font-medium no-underline transition-colors duration-150 lg:h-10 disabled:cursor-not-allowed disabled:border-transparent disabled:bg-disabled-bg disabled:text-disabled-text [&_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary-hover active:bg-primary-active w-full justify-between",
+    "ring": "#2563eb"
+  },
+  "mobileDimensions": {
+    "button": 48,
+    "input": 48,
+    "gutter": 16
+  },
+  "zoomReflow": {
+    "cssWidth": 720,
+    "contentWidth": 705,
+    "cssHeight": 450,
+    "contentHeight": 647,
+    "form": {
+      "x": 152.5,
+      "y": 266.65625,
+      "width": 400,
+      "height": 240,
+      "top": 266.65625,
+      "right": 552.5,
+      "bottom": 506.65625,
+      "left": 152.5
+    },
+    "footer": {
+      "x": 169.359375,
+      "y": 604.65625,
+      "width": 366.28125,
+      "height": 18,
+      "top": 604.65625,
+      "right": 535.640625,
+      "bottom": 622.65625,
+      "left": 169.359375
+    }
+  },
+  "shortHeight": {
+    "contentWidth": 320,
+    "formBottom": 506.65625,
+    "footerTop": 622.65625
+  },
+  "accessibilityTree": {
+    "fields": [
+      {
+        "name": "Email address",
+        "invalid": "true",
+        "description": "Enter a valid email address."
+      },
+      {
+        "name": "Password",
+        "invalid": "true",
+        "description": "Enter your password."
+      }
+    ],
+    "alertCount": 2
+  },
+  "reducedMotion": {
+    "preference": true,
+    "transforms": [
+      "none"
+    ],
+    "runningAnimations": 0
+  }
+}

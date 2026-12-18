@@ -84,7 +84,7 @@ Creating a pledge must not increment available stock. Only verified receipt does
 | P0 | Shelter requirements | Create/list/update, urgency, outstanding and allocated quantities |
 | P0 | Intelligent matching | Explainable priority/distance recommendations, admin confirms transactionally |
 | P0 | Volunteer delivery tasks | Available list, atomic claim/release, assigned task visibility |
-| P0 | Delivery verification | Centre pickup, volunteer arrival, shelter verification with exact count |
+| P0 | Delivery verification | Exact centre pickup, volunteer arrival, independent shelter receipt of 0..dispatched; explicit administrator discrepancy review |
 | P0 | Dynamic demand | Raise/lower demand, protect existing assignments, surface excess and rerun matching |
 | P0 | Basic operational analytics | Verified counts and shortages, not fabricated impact |
 | P0 | Audit and safety | Conditions, idempotency, scope checks, errors, logging |
@@ -138,7 +138,7 @@ sequenceDiagram
     API->>DB: Reserved to inTransit
     Volunteer->>API: Report arrival
     API->>DB: Awaiting verification
-    Shelter->>API: Verify exact receipt
+    Shelter->>API: Independently record actual physical receipt
     API->>DB: Atomic verified delivery + fulfillment
 ```
 
@@ -166,7 +166,7 @@ stateDiagram-v2
     AVAILABLE --> CANCELLED: Admin cancels reservation
     ASSIGNED --> IN_TRANSIT: Centre confirms exact pickup
     IN_TRANSIT --> AWAITING_VERIFICATION: Assigned volunteer arrives
-    AWAITING_VERIFICATION --> VERIFIED: Shelter verifies exact receipt
+    AWAITING_VERIFICATION --> VERIFIED: Shelter records actual receipt (0..dispatched)
     VERIFIED --> [*]
     CANCELLED --> [*]
 ```
@@ -177,12 +177,14 @@ stateDiagram-v2
 | ASSIGNED | Reserved for named volunteer | Reserved |
 | IN_TRANSIT | Centre confirmed pickup | In transit |
 | AWAITING_VERIFICATION | Volunteer reported arrival, shelter still must verify | In transit |
-| VERIFIED | Shelter confirmed counted receipt | Delivered |
+| VERIFIED | Shelter recorded actual receipt, including partial/zero | Actual receipt delivered; missing items unaccounted or explicitly written off |
 | CANCELLED | Reservation cancelled before assignment | Available restored |
 
 Pickup event timestamp is also a timeline milestone; do not require two separate state writes for PICKED_UP and IN_TRANSIT. The centre confirms pickup, volunteer confirms arrival, shelter verifies; no volunteer self-verification. Claim does not reserve a second time. Release removes assignment but retains reservation. Admin cancellation is only allowed for AVAILABLE tasks: an ASSIGNED task must first be released by its volunteer, unless an explicit future supervised cancellation workflow is added.
 
-If quantities do not match at pickup or receipt, return 409 QUANTITY_MISMATCH (no counters changed), record a discrepancy report for admin review through a safe audit/support process, and leave delivery in its current state. MVP only completes exact counts; provide transparent UI instructions to contact the coordinator. Consider split deliveries/exception reconciliation after hackathon.
+Pickup must match the reserved quantity exactly; otherwise return 409 QUANTITY_MISMATCH without mutation and instruct the centre to contact the administrator. Resolve allocation changes through release, cancellation and explicit replanning before dispatch; cancellation must not imply missing or damaged stock is physically available. Partial pickup and general stock adjustment remain outside scope.
+
+Milestone 12.1 permits independent shelter verification of an integer actual receipt from zero through dispatched quantity, with a trimmed 5–1000 character reason or factual observation for shortages. VERIFIED records that counting occurred, not full fulfillment. Atomically remove the whole dispatched commitment/inTransit amount, add actual receipt to delivered counters and move the missing quantity into unaccountedQty. Only an active ADMIN may explicitly write off an entire pending discrepancy as unrecoverable with meaningful notes and confirmation; move unaccountedQty to writtenOffTotal without changing availability or shelter fulfillment. Review status NONE/PENDING_REVIEW/RESOLVED is separate from the lifecycle. No automatic blame, penalties, replacement allocation or write-off. Recovery/returns/partial recovery remain outside scope. See [the milestone contract](DELIVERY_DISCREPANCY_MILESTONE.md).
 
 ## 6. Allocation algorithm
 

@@ -1,0 +1,181 @@
+{
+  "review": "Offline SAM transform of built template with synthetic packaging/account placeholders. No AWS calls.",
+  "resourceCount": 45,
+  "addedResources": {
+    "DeliveriesFunction": "AWS::Lambda::Function",
+    "DeliveriesFunctionCancelDeliveryPermission": "AWS::Lambda::Permission",
+    "DeliveriesFunctionRole": "AWS::IAM::Role",
+    "DeliveriesLogGroup": "AWS::Logs::LogGroup",
+    "OperationsFunctionConfirmAllocationPermission": "AWS::Lambda::Permission",
+    "OperationsFunctionGenerateAllocationsPermission": "AWS::Lambda::Permission",
+    "OperationsFunctionListAllocationsPermission": "AWS::Lambda::Permission"
+  },
+  "existingResources": 38,
+  "preservation": "All existing logical IDs retained; only HTTP API paths and Operations IAM changed after packaging/metadata normalization.",
+  "newRoutes": {
+    "/allocations/generate": [
+      "post"
+    ],
+    "/allocations/confirm": [
+      "post"
+    ],
+    "/allocations": [
+      "get"
+    ],
+    "/deliveries/{id}/cancel": [
+      "post"
+    ]
+  },
+  "routes": {
+    "GET /allocations": [
+      {
+        "WarmBridgeJwtAuthorizer": []
+      }
+    ],
+    "POST /allocations/confirm": [
+      {
+        "WarmBridgeJwtAuthorizer": []
+      }
+    ],
+    "GET /me": [
+      {
+        "WarmBridgeJwtAuthorizer": []
+      }
+    ],
+    "GET /inventory": [
+      {
+        "WarmBridgeJwtAuthorizer": []
+      }
+    ],
+    "GET /requirements/{id}": [
+      {
+        "WarmBridgeJwtAuthorizer": []
+      }
+    ],
+    "PATCH /requirements/{id}": [
+      {
+        "WarmBridgeJwtAuthorizer": []
+      }
+    ],
+    "POST /donations/walk-in": [
+      {
+        "WarmBridgeJwtAuthorizer": []
+      }
+    ],
+    "POST /deliveries/{id}/cancel": [
+      {
+        "WarmBridgeJwtAuthorizer": []
+      }
+    ],
+    "POST /donations/{id}/cancel": [
+      {
+        "WarmBridgeJwtAuthorizer": []
+      }
+    ],
+    "POST /donations/{id}/receive": [
+      {
+        "WarmBridgeJwtAuthorizer": []
+      }
+    ],
+    "POST /requirements": [
+      {
+        "WarmBridgeJwtAuthorizer": []
+      }
+    ],
+    "GET /requirements": [
+      {
+        "WarmBridgeJwtAuthorizer": []
+      }
+    ],
+    "GET /donations/{id}": [
+      {
+        "WarmBridgeJwtAuthorizer": []
+      }
+    ],
+    "GET /health": [
+      {
+        "NONE": []
+      }
+    ],
+    "GET /collection-centres": [
+      {
+        "NONE": []
+      }
+    ],
+    "POST /donations": [
+      {
+        "WarmBridgeJwtAuthorizer": []
+      }
+    ],
+    "GET /donations": [
+      {
+        "WarmBridgeJwtAuthorizer": []
+      }
+    ],
+    "POST /allocations/generate": [
+      {
+        "WarmBridgeJwtAuthorizer": []
+      }
+    ]
+  },
+  "IAM": {
+    "OperationsFunctionRole": {
+      "dynamodb:GetItem": [
+        "USER#*",
+        "CAMP#*#ORG",
+        "CAMP#*#INV",
+        "CAMP#*#REQ",
+        "IDEMP#*"
+      ],
+      "dynamodb:Query": [
+        "CAMP#*#INV",
+        "CAMP#*#REQ",
+        "CAMP#*#ORG",
+        "CAMP#*#DEL"
+      ],
+      "dynamodb:PutItem": [
+        "CAMP#*#DEL",
+        "CAMP#*#AUDIT",
+        "IDEMP#*"
+      ],
+      "dynamodb:UpdateItem": [
+        "CAMP#*#INV",
+        "CAMP#*#REQ"
+      ],
+      "dynamodb:ConditionCheckItem": [
+        "USER#*",
+        "CAMP#*#ORG"
+      ]
+    },
+    "DeliveriesFunctionRole": {
+      "dynamodb:GetItem": [
+        "USER#*",
+        "CAMP#*#ORG",
+        "CAMP#*#INV",
+        "CAMP#*#REQ",
+        "CAMP#*#DEL",
+        "IDEMP#*"
+      ],
+      "dynamodb:PutItem": [
+        "CAMP#*#AUDIT",
+        "IDEMP#*"
+      ],
+      "dynamodb:UpdateItem": [
+        "CAMP#*#INV",
+        "CAMP#*#REQ",
+        "CAMP#*#DEL"
+      ],
+      "dynamodb:ConditionCheckItem": [
+        "USER#*",
+        "CAMP#*#ORG"
+      ]
+    }
+  },
+  "transactionOnlyWrites": true,
+  "newTablesOrIndexes": false,
+  "publicHealthAndDirectory": "unchanged",
+  "CORSAndThrottling": "unchanged",
+  "JWTIssuerAudience": "unchanged",
+  "runtimeLogsAndEnvironment": "passed",
+  "dependencyGraph": "acyclic"
+}

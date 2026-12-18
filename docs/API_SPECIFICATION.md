@@ -54,7 +54,7 @@ Use JWT `sub` as immutable user ID. Maintain server-controlled profiles in Dynam
 | Verify receipt | — | — | Own shelter | — | — |
 | Dashboard | Own donation history | Own centre | Own shelter | Own tasks | Campaign |
 
-Admin monitoring is not permission to impersonate a shelter or falsely verify a delivery. Exception handling after pickup requires an explicit supervised workflow in a later version.
+Admin monitoring is not permission to impersonate a shelter or falsely verify a delivery. Milestone 12.1 adds explicit administrator write-off review after independent shelter receipt; recovery, returns and penalties remain outside scope.
 
 ### Gateway and Lambda enforcement
 
@@ -102,7 +102,8 @@ Use API Gateway HTTP API payload v2.0 and unversioned paths matching the fronten
 | POST | /deliveries/{id}/cancel | Admin, AVAILABLE only | 200 cancellation and stock released |
 | POST | /deliveries/{id}/pickup | Owning centre | 200 in transit |
 | POST | /deliveries/{id}/arrive | Assigned volunteer | 200 arrival |
-| POST | /deliveries/{id}/verify | Owning shelter | 200 verified receipt |
+| POST | /deliveries/{id}/verify | Owning shelter | 200 actual verified receipt, including partial/zero |
+| POST | /deliveries/{id}/resolve-discrepancy | Active ADMIN | 200 explicit unrecoverable discrepancy resolution |
 | GET | /analytics/overview | Admin, own centre/shelter | 200 role-appropriate metrics |
 | GET | /audit | Admin | 200 paginated safe audit events |
 | POST | /deliveries/{id}/proof-upload | Assigned volunteer or own shelter, P1 | 200 restricted upload policy |
@@ -168,7 +169,7 @@ Allocation confirmation:
 }
 ```
 
-Receive: expectedVersion and actualQuantity; walk-in: category, condition and quantity; create requirement: category, requestedQty, urgency and optional reason. Claim/release/arrival/cancel: expectedVersion. Pickup/verify: expectedVersion and actualQuantity. Actor identities and organization scopes come from server profiles. For every mutation header, use a fresh idempotency key representing the original action.
+Receive: expectedVersion and actualQuantity; walk-in: category, condition and quantity; create requirement: category, requestedQty, urgency and optional reason. Claim/release/arrival/cancel: expectedVersion. Pickup: expectedVersion and exact actualQuantity. Verify: expectedVersion, actualQuantity (0..dispatched) and discrepancyReason when short. Actor identities and organization scopes come from server profiles. For every mutation header, use a fresh idempotency key representing the original action.
 
 Success list envelope:
 
@@ -235,7 +236,8 @@ All body schemas are strict; unknown fields are rejected. The Zod request valida
 | POST /deliveries/{id}/cancel | expectedVersion | Admin only, AVAILABLE only |
 | POST /deliveries/{id}/pickup | expectedVersion, actualQuantity | Owning centre, exact reserved quantity |
 | POST /deliveries/{id}/arrive | expectedVersion | Assigned volunteer |
-| POST /deliveries/{id}/verify | expectedVersion, actualQuantity | Owning shelter, exact delivered quantity |
+| POST /deliveries/{id}/verify | expectedVersion, actualQuantity, discrepancyReason? | Owning shelter; integer 0..dispatched; meaningful reason required for shortage |
+| POST /deliveries/{id}/resolve-discrepancy | expectedVersion, confirmWriteOff:true, resolutionNotes | Active ADMIN; pending verified discrepancy; complete unrecoverable write-off |
 | POST /deliveries/{id}/proof-upload (P1) | contentType, sizeBytes | Validate owner/state, create short-lived policy and opaque uploadId |
 | POST /deliveries/{id}/proof-confirm (P1) | uploadId, expectedVersion | Validate same recorded uploader, object metadata and delivery scope |
 
@@ -253,7 +255,7 @@ Use success/error envelopes from Section 2. The following are recommended contra
 | PublicCentre | id, name, publicAddress, optional latitude/longitude | no private staff information |
 | Organization (admin) | id, type, name, publicAddress, active, version | coordinates if present |
 | Donation | id, centreId, category, unit, pledgedQty, receivedQty, condition, status, version, createdAt, updatedAt | donorId only if appropriate for authorized actor; receivedAt when received; origin PLEDGE/WALK_IN |
-| Inventory | centreId, category, unit, receivedTotal, available, reserved, inTransit, deliveredTotal, version, updatedAt | all quantities per category, no conflation |
+| Inventory | centreId, category, unit, receivedTotal, available, reserved, inTransit, deliveredTotal, unaccountedQty, writtenOffTotal, version, updatedAt | all quantities per category, no conflation |
 | Requirement | id, shelterId, category, unit, urgency, requestedQty, activeAllocatedQty, deliveredQty, remainingToDeliver, unallocatedNeed, overcommittedQty, status, version, updatedAt | reason only for authorized operations users |
 | Proposal | centreId, shelterId, requirementId, category, unit, quantity, urgency, distanceKm (nullable), reason, expectedInventoryVersion, expectedRequirementVersion | snapshot, not a committed task; re-preview between shared-row confirmations |
 | Delivery | id, centreId, shelterId, requirementId, category, unit, quantity, state, version, createdAt, updatedAt | volunteerId and authorized operational details only to participants/admin; timeline timestamps where applicable |
@@ -264,6 +266,8 @@ Use success/error envelopes from Section 2. The following are recommended contra
 | ProofRead (P1) | url, expiresAt | short-lived authorized GET |
 
 `GET /health` returns success with `data: { "status": "ok" }` and requestId, no account/region secrets. Allocation preview success data can use `{ "proposals": [...], "generatedAt": "...", "remainingUnallocated": [...] }` with remaining quantities grouped by requirement; use explicit proposal version fields. Lists return a data array plus meta.nextCursor. All errors follow Section 2; frontend must tolerate API Gateway's own error body. For optional proof-upload retries, return the same uploadId with a newly short-lived policy only while the existing authorization remains valid and unconfirmed; never cache signed links.
+
+Delivery detail reads project authorized operational locations as `centre` and `shelter`, each containing `id`, `name`, `publicAddress` and an optional latitude/longitude pair. These fields are returned only to the assigned volunteer, owning centre/shelter managers and campaign admin. Unclaimed-task volunteer reads retain the minimized AvailableDelivery DTO. Locations are read from existing organization records, never duplicated into the delivery record. Lists and mutation responses retain their existing DTO fields; verification actor identity is recorded in the immutable audit event.
 
 Use 409 reason codes consistently: DELIVERY_ALREADY_CLAIMED, STALE_VERSION, INSUFFICIENT_STOCK, REQUIREMENT_CHANGED, INVALID_TRANSITION, QUANTITY_MISMATCH, IDEMPOTENCY_KEY_REUSED. Map malformed values to VALIDATION_ERROR, forbidden to FORBIDDEN, absent/out-of-scope ID to NOT_FOUND, unsupported or too-large body to appropriate 400/413, and transient throttling to RATE_LIMITED. Gateway can produce a distinct body for 401/429; normalize in client.
 
@@ -291,3 +295,24 @@ The frontend sees only normal JSON HTTP responses; implementation never depends 
 Test every route with its allowed actor and a wrong-role/wrong-organization actor. Require actual access tokens for deployed tests and verify expired/ID tokens are rejected. Test stale versions, concurrent claim responses, idempotency key conflicts, invalid count, insufficient stock, changed requirements, pagination through filtered-empty pages and frontend cache invalidation. Test P1 presigned proof routes only if deployed; ensure no sensitive URLs in logs and no public object access. API documentation is a contract, not evidence of implementation.
 
 Official references: [API Gateway HTTP JWT authorization](https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html), [SAM JWT authorizer example](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-controlling-access-to-apis-oauth2-authorizer.html), [Cognito pricing](https://aws.amazon.com/cognito/pricing/).
+
+## Milestone 12.1 delivery discrepancies
+
+This section supersedes the former exact-count shelter verification rule only; collection-centre pickup remains exact. Cognito JWT, active profile, campaign/organization scope, strict bodies, HTTP envelopes, expected versions and persistent Idempotency-Key semantics remain. No automatic replacement allocations or volunteer penalties.
+
+| Route | Authorization / contract | Response |
+| --- | --- | --- |
+| POST /deliveries/{id}/verify | Owning active shelter manager, active centre/shelter, awaiting verification. `{expectedVersion,actualQuantity,discrepancyReason?}`; actualQuantity integer 0..dispatched quantity. Trimmed reason 5..1000 chars required if short. | 200 Delivery DTO with actualReceipt fields below |
+| GET /deliveries | Existing scopes; optional ADMIN-only `discrepancyStatus=PENDING_REVIEW` or `RESOLVED`, existing category/state/centre/shelter/limit/cursor. | Existing bounded list envelope; default 25/max 50 evaluated rows, possibly empty with continuation |
+| GET /allocations | ADMIN; same discrepancyStatus filter supported for existing workspace. | Existing bounded delivery list envelope |
+| POST /deliveries/{id}/resolve-discrepancy | Active ADMIN; `{expectedVersion,confirmWriteOff:true,resolutionNotes}`; trimmed notes 5..2000 chars. Pending verified discrepancy only, entire authoritative missing quantity. | 200 Delivery DTO with ADMIN resolution fields |
+
+Delivery DTO retains quantity as original allocation, and gains optional dispatchedQty, actualReceivedQty, missingQty, discrepancyReason, discrepancyStatus (NONE/PENDING_REVIEW/RESOLVED), verifiedBy, resolvedAt. ADMIN-only fields: resolutionNotes, resolvedBy. Existing timeline, version and location projections remain. Available volunteer task DTO is unchanged and minimized. Inventory DTO adds unaccountedQty and writtenOffTotal; valid legacy absence means zero. See DATABASE_SCHEMA.md for field conservation and safe arithmetic.
+
+New verification responses always include dispatchedQty, actualReceivedQty, missingQty, discrepancyStatus and verifiedBy. Historical exact VERIFIED read projections derive quantity as actual receipt; legacy saved idempotency responses remain valid without new attributes. No actual-receipt fallback is permitted for unverified records. Full/partial/zero receipt all result in VERIFIED; requirement fulfillment uses actualReceivedQty exclusively.
+
+Example: `{expectedVersion:4,actualQuantity:46,discrepancyReason:"Counted 46 jackets in the handover"}` for 50 dispatched records missingQty=4/PENDING_REVIEW. With target 60 and no other commitments, deliveredQty=46, activeAllocatedQty=0 and remainingToDeliver=unallocatedNeed=14. Server derives every inventory/requirement identity and missing quantity. Extra client-derived quantity/campaign/actor fields fail strict validation.
+
+Invalid count/reason/notes/confirmation returns 400 VALIDATION_ERROR. Unauthenticated requests follow existing 401; wrong-role/campaign/inactive actor 403, inaccessible manager delivery 404. Stale versions, repeated transition or concurrent inventory/delivery changes return 409 with existing conventions; changed idempotent payload is 409 IDEMPOTENCY_KEY_REUSED. Transactional failures leave no partial audit, stock, fulfillment or response records. Unknown outcomes retain body/key for same-submission retry. No raw reasons/notes are logged.
+
+Write-off transfers only unaccountedQty to writtenOffTotal. It leaves receivedTotal, available, reserved, inTransit, deliveredTotal and requirement deliveredQty unchanged. Cases may remain pending indefinitely; there is no auto-resolution, partial resolution, recovery, return, compensation or penalty endpoint.

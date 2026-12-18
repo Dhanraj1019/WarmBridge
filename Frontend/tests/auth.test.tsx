@@ -1,0 +1,470 @@
+import { Provider } from "react-redux";
+import { MemoryRouter, useLocation, useNavigate } from "react-router-dom";
+import { cleanup, render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { fetchAuthSession, signIn, signOut } from "aws-amplify/auth";
+import { store } from "../src/app/store";
+import { AppRoutes } from "../src/app/router";
+import { api } from "../src/services/api";
+import {
+  externalSessionChanged,
+  logIn,
+  logOut,
+  restoreSession,
+  watchAuthentication,
+} from "../src/features/auth/session";
+import { sessionActions } from "../src/features/auth/sessionSlice";
+import {
+  roleDetails,
+  type Profile,
+  type Role,
+} from "../src/features/auth/profile";
+import { environmentSchema } from "../src/lib/env";
+
+vi.mock("aws-amplify/auth", () => ({
+  fetchAuthSession: vi.fn(),
+  signIn: vi.fn(),
+  signOut: vi.fn(),
+}));
+vi.mock("aws-amplify/utils", () => ({
+  Hub: { listen: vi.fn(() => () => {}) },
+}));
+
+const credentials = {
+  email: "donor@warmbridge.example.com",
+  password: "test-only-input",
+};
+function profile(role: Role = "DONOR"): Profile {
+  const fields = {
+    userId: "sub-donor",
+    displayName: "Demo account",
+    campaignId: "winter-demo-2026",
+    active: true,
+  };
+  if (role === "CENTRE_MANAGER" || role === "SHELTER_MANAGER")
+    return {
+      ...fields,
+      role,
+      organizationId: role === "CENTRE_MANAGER" ? "centre-a" : "shelter-a",
+    };
+  return { ...fields, role };
+}
+function sdkSession(sub = "sub-donor") {
+  return {
+    tokens: {
+      accessToken: { payload: { sub }, toString: () => "test-access-token" },
+      idToken: { payload: { sub }, toString: () => "test-id-token" },
+    },
+  } as Awaited<ReturnType<typeof fetchAuthSession>>;
+}
+const response = (value: unknown = profile(), status = 200) =>
+  new Response(
+    JSON.stringify(
+      status === 200
+        ? { success: true, data: value, requestId: "request-test" }
+        : { message: "API failure" },
+    ),
+    { status, headers: { "Content-Type": "application/json" } },
+  );
+const mockFetch = vi.fn<typeof fetch>();
+
+function LocationProbe() {
+  const location = useLocation();
+  const navigate = useNavigate();
+  return (
+    <>
+      <span data-testid="location">{location.pathname}</span>
+      <button onClick={() => navigate(-1)}>Browser back</button>
+    </>
+  );
+}
+function renderRoutes(path = "/login") {
+  return render(
+    <Provider store={store}>
+      <MemoryRouter initialEntries={["/login", path]}>
+        <AppRoutes />
+        <LocationProbe />
+      </MemoryRouter>
+    </Provider>,
+  );
+}
+
+beforeEach(() => {
+  store.dispatch(sessionActions.forget({}));
+  store.dispatch(api.util.resetApiState());
+  vi.mocked(fetchAuthSession).mockResolvedValue(sdkSession());
+  vi.mocked(signIn).mockResolvedValue({
+    isSignedIn: true,
+    nextStep: { signInStep: "DONE" },
+  });
+  vi.mocked(signOut).mockResolvedValue(undefined);
+  mockFetch.mockReset().mockImplementation(async () => response());
+  vi.stubGlobal("fetch", mockFetch);
+});
+afterEach(async () => {
+  cleanup();
+  await store.dispatch(logOut());
+  vi.unstubAllGlobals();
+});
+
+describe("session lifecycle and API authorization", () => {
+  it("uses SRP, then waits for /me and sends only the access token", async () => {
+    await store.dispatch(logIn(credentials));
+    expect(signIn).toHaveBeenCalledWith({
+      username: credentials.email,
+      password: credentials.password,
+      options: { authFlowType: "USER_SRP_AUTH" },
+    });
+    const request = mockFetch.mock.calls[0]?.[0] as Request;
+    expect(request.url).toBe("https://warmbridge.test/me");
+    expect(request.headers.get("Authorization")).toBe(
+      "Bearer test-access-token",
+    );
+    expect(request.cache).toBe("no-store");
+    expect(store.getState().session.status).toBe("authenticated");
+    expect(store.getState().session.profile).toEqual(profile());
+    const state = JSON.stringify(store.getState());
+    expect(state).not.toContain(credentials.password);
+    expect(state).not.toContain("test-access-token");
+    expect(state).not.toContain("test-id-token");
+  });
+
+  it("keeps health public without checking Cognito", async () => {
+    const result = store.dispatch(api.endpoints.getHealth.initiate());
+    await result.unwrap();
+    result.unsubscribe();
+    expect(fetchAuthSession).not.toHaveBeenCalled();
+    expect(
+      (mockFetch.mock.calls[0]?.[0] as Request).headers.has("Authorization"),
+    ).toBe(false);
+  });
+
+  it("restores an existing session through /me", async () => {
+    await store.dispatch(restoreSession());
+    expect(store.getState().session.status).toBe("authenticated");
+    expect(mockFetch).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not fetch a profile without an existing session", async () => {
+    vi.mocked(fetchAuthSession).mockResolvedValue({});
+    await store.dispatch(restoreSession());
+    expect(store.getState().session.status).toBe("anonymous");
+    expect(mockFetch).not.toHaveBeenCalled();
+  });
+
+  it("handles an incorrect password without exposing service error details", async () => {
+    vi.mocked(signIn).mockRejectedValue(
+      Object.assign(new Error("private service detail"), {
+        name: "NotAuthorizedException",
+      }),
+    );
+    await store.dispatch(logIn(credentials));
+    expect(store.getState().session.status).toBe("anonymous");
+    expect(store.getState().session.message).toContain(
+      "email or password is incorrect",
+    );
+    expect(JSON.stringify(store.getState())).not.toContain(
+      "private service detail",
+    );
+    expect(mockFetch).not.toHaveBeenCalled();
+  });
+
+  it("does not authenticate incomplete sign-in challenges", async () => {
+    vi.mocked(signIn).mockResolvedValue({
+      isSignedIn: false,
+      nextStep: {
+        signInStep: "CONFIRM_SIGN_IN_WITH_NEW_PASSWORD_REQUIRED",
+        missingAttributes: [],
+      },
+    });
+    await store.dispatch(logIn(credentials));
+    expect(store.getState().session.status).toBe("anonymous");
+    expect(store.getState().session.message).toContain(
+      "additional sign-in step",
+    );
+    expect(signOut).toHaveBeenCalledTimes(2);
+    expect(mockFetch).not.toHaveBeenCalled();
+  });
+
+  it("allows only one forced refresh after a gateway 401", async () => {
+    mockFetch
+      .mockResolvedValueOnce(response(null, 401))
+      .mockResolvedValueOnce(response());
+    await store.dispatch(logIn(credentials));
+    expect(mockFetch).toHaveBeenCalledTimes(2);
+    expect(fetchAuthSession).toHaveBeenCalledWith({ forceRefresh: true });
+    expect(store.getState().session.status).toBe("authenticated");
+  });
+
+  it("expires the session after a repeated 401 without looping", async () => {
+    mockFetch.mockImplementation(async () => response(null, 401));
+    await store.dispatch(logIn(credentials));
+    expect(mockFetch).toHaveBeenCalledTimes(2);
+    expect(store.getState().session.status).toBe("anonymous");
+    expect(store.getState().session.profile).toBeNull();
+  });
+
+  it("does not refresh or retry a forbidden profile", async () => {
+    mockFetch.mockImplementation(async () => response(null, 403));
+    await store.dispatch(logIn(credentials));
+    expect(mockFetch).toHaveBeenCalledTimes(1);
+    expect(fetchAuthSession).toHaveBeenCalledTimes(1);
+    expect(store.getState().session.status).toBe("forbidden");
+    expect(store.getState().session.profile).toBeNull();
+  });
+
+  it.each([
+    { ...profile(), active: false },
+    { ...profile(), role: "SUPER_ADMIN" },
+    { ...profile(), role: "CENTRE_MANAGER" },
+    { ...profile(), organizationId: "unexpected" },
+    { ...profile(), userId: "other-account" },
+  ])(
+    "rejects inactive, malformed, or mismatched backend profiles",
+    async (value) => {
+      mockFetch.mockImplementation(async () => response(value));
+      await store.dispatch(logIn(credentials));
+      expect(store.getState().session.status).toBe("forbidden");
+      expect(store.getState().session.profile).toBeNull();
+    },
+  );
+
+  it.each([500, 503])(
+    "keeps a %s dependency failure distinct from sign-in failure",
+    async (status) => {
+      mockFetch.mockImplementation(async () => response(null, status));
+      await store.dispatch(logIn(credentials));
+      expect(store.getState().session.status).toBe("unavailable");
+      mockFetch.mockImplementation(async () => response());
+      await store.dispatch(restoreSession());
+      expect(store.getState().session.status).toBe("authenticated");
+    },
+  );
+
+  it("handles network interruption and expired SDK sessions separately", async () => {
+    vi.mocked(fetchAuthSession).mockRejectedValueOnce(
+      Object.assign(new Error("offline"), { name: "NetworkError" }),
+    );
+    await store.dispatch(restoreSession());
+    expect(store.getState().session.status).toBe("unavailable");
+    vi.mocked(fetchAuthSession).mockRejectedValueOnce(
+      Object.assign(new Error("expired"), { name: "NotAuthorizedException" }),
+    );
+    await store.dispatch(restoreSession());
+    expect(store.getState().session.status).toBe("anonymous");
+  });
+
+  it("clears metadata and the API cache on logout", async () => {
+    await store.dispatch(logIn(credentials));
+    await store.dispatch(logOut());
+    expect(store.getState().session.status).toBe("anonymous");
+    expect(store.getState().session.profile).toBeNull();
+    expect(store.getState().api.queries).toEqual({});
+  });
+
+  it("blocks access when SDK sign-out fails", async () => {
+    await store.dispatch(logIn(credentials));
+    vi.mocked(signOut).mockRejectedValueOnce(new Error("offline"));
+    await store.dispatch(logOut());
+    expect(store.getState().session.status).toBe("signOutFailed");
+    expect(store.getState().session.profile).toBeNull();
+    await store.dispatch(restoreSession());
+    expect(store.getState().session.status).toBe("signOutFailed");
+  });
+
+  it("never restores an old account from a response arriving after logout", async () => {
+    let complete!: (value: Response) => void;
+    mockFetch.mockImplementation(
+      () =>
+        new Promise((resolve) => {
+          complete = resolve;
+        }),
+    );
+    const pending = store.dispatch(logIn(credentials));
+    await waitFor(() => expect(mockFetch).toHaveBeenCalledTimes(1));
+    await store.dispatch(logOut());
+    complete(response());
+    await pending;
+    expect(store.getState().session.profile).toBeNull();
+    expect(store.getState().session.status).toBe("anonymous");
+  });
+
+  it("clears the previous account before loading another account", async () => {
+    await store.dispatch(logIn(credentials));
+    await store.dispatch(logOut());
+    const admin = {
+      ...profile("ADMIN"),
+      userId: "sub-admin",
+      displayName: "Demo administrator",
+    };
+    vi.mocked(fetchAuthSession).mockResolvedValue(sdkSession("sub-admin"));
+    mockFetch.mockImplementation(async () => response(admin));
+    await store.dispatch(
+      logIn({
+        email: "admin@warmbridge.example.com",
+        password: "second-test-only-input",
+      }),
+    );
+    expect(store.getState().session.profile).toEqual(admin);
+    expect(JSON.stringify(store.getState())).not.toContain("sub-donor");
+  });
+
+  it("reacts to an external sign-out by removing protected metadata", async () => {
+    await store.dispatch(logIn(credentials));
+    store.dispatch(externalSessionChanged(true));
+    expect(store.getState().session.status).toBe("anonymous");
+    expect(store.getState().session.profile).toBeNull();
+    expect(store.getState().api.queries).toEqual({});
+  });
+
+  it("preserves the login form on window focus and rechecks authenticated sessions", async () => {
+    const stopWatching = watchAuthentication(store.dispatch);
+    try {
+      window.dispatchEvent(new Event("focus"));
+      expect(fetchAuthSession).not.toHaveBeenCalled();
+      await store.dispatch(logIn(credentials));
+      const previousEpoch = store.getState().session.epoch;
+      window.dispatchEvent(new Event("focus"));
+      await waitFor(() => {
+        expect(store.getState().session.status).toBe("authenticated");
+        expect(store.getState().session.epoch).toBeGreaterThan(previousEpoch);
+      });
+    } finally {
+      stopWatching();
+    }
+  });
+});
+
+describe("forms, routing and navigation", () => {
+  it("provides labels, validation, keyboard navigation and a password toggle", async () => {
+    const user = userEvent.setup();
+    renderRoutes();
+    const email = screen.getByLabelText("Email address");
+    const password = screen.getByLabelText("Password", { exact: true });
+    await user.tab();
+    expect(email).toHaveFocus();
+    await user.tab();
+    expect(password).toHaveFocus();
+    expect(password).toHaveAttribute("type", "password");
+    await user.click(screen.getByRole("button", { name: "Show password" }));
+    expect(password).toHaveAttribute("type", "text");
+    await user.click(screen.getByRole("button", { name: "Sign in" }));
+    expect(
+      await screen.findByText("Enter a valid email address."),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Enter your password.")).toBeInTheDocument();
+    expect(email).toHaveAttribute("aria-invalid", "true");
+    expect(signIn).not.toHaveBeenCalled();
+    expect(screen.queryByText(/forgot password/i)).not.toBeInTheDocument();
+  });
+
+  it("submits an existing password without imposing creation complexity rules", async () => {
+    const user = userEvent.setup();
+    renderRoutes();
+    await user.type(screen.getByLabelText("Email address"), credentials.email);
+    await user.type(
+      screen.getByLabelText("Password", { exact: true }),
+      "short",
+    );
+    await user.click(screen.getByRole("button", { name: "Sign in" }));
+    expect(
+      await screen.findByRole("heading", { name: "Welcome, Demo account." }),
+    ).toBeInTheDocument();
+    expect(signIn).toHaveBeenCalledWith(
+      expect.objectContaining({ password: "short" }),
+    );
+  });
+
+  it.each(Object.keys(roleDetails) as Role[])(
+    "redirects %s to its own workspace",
+    async (role) => {
+      const value = profile(role);
+      store.dispatch(
+        sessionActions.complete({
+          epoch: store.getState().session.epoch,
+          status: "authenticated",
+          profile: value,
+        }),
+      );
+      renderRoutes();
+      expect(
+        await screen.findByLabelText(`${roleDetails[role].label} navigation`),
+      ).toBeInTheDocument();
+      expect(screen.getByTestId("location")).toHaveTextContent(
+        roleDetails[role].path,
+      );
+    },
+  );
+
+  it("denies cross-role navigation", async () => {
+    store.dispatch(
+      sessionActions.complete({
+        epoch: store.getState().session.epoch,
+        status: "authenticated",
+        profile: profile(),
+      }),
+    );
+    renderRoutes("/admin");
+    expect(
+      screen.getByRole("heading", { name: "Access denied" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("heading", { name: "Welcome, Demo account." }),
+    ).not.toBeInTheDocument();
+  });
+
+  it("does not flash protected content during restoration", () => {
+    store.dispatch(sessionActions.begin("checking"));
+    renderRoutes("/donor");
+    expect(
+      screen.getByRole("heading", { name: "Checking your session" }),
+    ).toBeInTheDocument();
+    expect(screen.queryByText("Demo account")).not.toBeInTheDocument();
+  });
+
+  it("redirects protected navigation to login after logout, including browser back", async () => {
+    const user = userEvent.setup();
+    store.dispatch(
+      sessionActions.complete({
+        epoch: store.getState().session.epoch,
+        status: "authenticated",
+        profile: profile(),
+      }),
+    );
+    renderRoutes("/donor");
+    await user.click(screen.getByRole("button", { name: "Sign out" }));
+    expect(
+      await screen.findByRole("heading", { name: "Sign in to your account" }),
+    ).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Browser back" }));
+    expect(
+      screen.queryByRole("heading", { name: "Welcome, Demo account." }),
+    ).not.toBeInTheDocument();
+    expect(store.getState().session.profile).toBeNull();
+  });
+});
+
+describe("public environment configuration", () => {
+  it("rejects missing config, insecure remote URLs and embedded credentials", () => {
+    expect(environmentSchema.safeParse({}).success).toBe(false);
+    const config = {
+      VITE_API_BASE_URL: "https://api.example.test",
+      VITE_COGNITO_USER_POOL_ID: "ap-south-1_TestPool",
+      VITE_COGNITO_USER_POOL_CLIENT_ID: "testclient123",
+    };
+    expect(environmentSchema.safeParse(config).success).toBe(true);
+    expect(
+      environmentSchema.safeParse({
+        ...config,
+        VITE_API_BASE_URL: "http://remote.example.test",
+      }).success,
+    ).toBe(false);
+    expect(
+      environmentSchema.safeParse({
+        ...config,
+        VITE_API_BASE_URL: "https://user:password@api.example.test",
+      }).success,
+    ).toBe(false);
+  });
+});

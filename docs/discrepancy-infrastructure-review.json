@@ -1,0 +1,126 @@
+{
+  "review": "Offline SAM transform; synthetic packaging/account placeholders, no live AWS calls.",
+  "existingResources": 53,
+  "resourceCount": 54,
+  "addedResources": {
+    "DeliveriesFunctionResolveDiscrepancyPermission": "AWS::Lambda::Permission"
+  },
+  "preservedAllExistingLogicalIds": true,
+  "newRoute": "POST /deliveries/{id}/resolve-discrepancy",
+  "JWT": "WarmBridgeJwtAuthorizer",
+  "IAM": "Unchanged; existing scoped query/read and transaction-only writes reused",
+  "DeliveriesIAM": [
+    {
+      "Effect": "Allow",
+      "Action": "dynamodb:Query",
+      "Resource": {
+        "Fn::GetAtt": [
+          "WarmBridgeTable",
+          "Arn"
+        ]
+      },
+      "Condition": {
+        "ForAllValues:StringLike": {
+          "dynamodb:LeadingKeys": [
+            "CAMP#*#DEL"
+          ]
+        }
+      }
+    },
+    {
+      "Effect": "Allow",
+      "Action": "dynamodb:GetItem",
+      "Resource": {
+        "Fn::GetAtt": [
+          "WarmBridgeTable",
+          "Arn"
+        ]
+      },
+      "Condition": {
+        "ForAllValues:StringLike": {
+          "dynamodb:LeadingKeys": [
+            "USER#*",
+            "CAMP#*#ORG",
+            "CAMP#*#INV",
+            "CAMP#*#REQ",
+            "CAMP#*#DEL",
+            "IDEMP#*"
+          ]
+        }
+      }
+    },
+    {
+      "Effect": "Allow",
+      "Action": "dynamodb:PutItem",
+      "Resource": {
+        "Fn::GetAtt": [
+          "WarmBridgeTable",
+          "Arn"
+        ]
+      },
+      "Condition": {
+        "ForAnyValue:StringEquals": {
+          "dynamodb:EnclosingOperation": [
+            "TransactWriteItems"
+          ]
+        },
+        "ForAllValues:StringLike": {
+          "dynamodb:LeadingKeys": [
+            "CAMP#*#AUDIT",
+            "IDEMP#*"
+          ]
+        }
+      }
+    },
+    {
+      "Effect": "Allow",
+      "Action": "dynamodb:UpdateItem",
+      "Resource": {
+        "Fn::GetAtt": [
+          "WarmBridgeTable",
+          "Arn"
+        ]
+      },
+      "Condition": {
+        "ForAnyValue:StringEquals": {
+          "dynamodb:EnclosingOperation": [
+            "TransactWriteItems"
+          ]
+        },
+        "ForAllValues:StringLike": {
+          "dynamodb:LeadingKeys": [
+            "CAMP#*#INV",
+            "CAMP#*#REQ",
+            "CAMP#*#DEL"
+          ]
+        }
+      }
+    },
+    {
+      "Effect": "Allow",
+      "Action": "dynamodb:ConditionCheckItem",
+      "Resource": {
+        "Fn::GetAtt": [
+          "WarmBridgeTable",
+          "Arn"
+        ]
+      },
+      "Condition": {
+        "ForAnyValue:StringEquals": {
+          "dynamodb:EnclosingOperation": [
+            "TransactWriteItems"
+          ]
+        },
+        "ForAllValues:StringLike": {
+          "dynamodb:LeadingKeys": [
+            "USER#*",
+            "CAMP#*#ORG"
+          ]
+        }
+      }
+    }
+  ],
+  "CORS_Cognito_Table_Logs_Throttling_PublicRoutes": "Unchanged",
+  "newTablesIndexesFunctionsServices": false,
+  "dependencyGraph": "acyclic"
+}

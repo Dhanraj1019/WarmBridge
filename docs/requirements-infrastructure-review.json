@@ -1,0 +1,112 @@
+{
+  "review": "Local SAM transform of built template; synthetic packaging/account placeholders; no AWS calls.",
+  "resourceCount": 38,
+  "addedResources": {
+    "RequirementsFunction": "AWS::Lambda::Function",
+    "RequirementsFunctionCreateRequirementPermission": "AWS::Lambda::Permission",
+    "RequirementsFunctionGetRequirementPermission": "AWS::Lambda::Permission",
+    "RequirementsFunctionListRequirementsPermission": "AWS::Lambda::Permission",
+    "RequirementsFunctionRole": "AWS::IAM::Role",
+    "RequirementsFunctionUpdateRequirementPermission": "AWS::Lambda::Permission",
+    "RequirementsLogGroup": "AWS::Logs::LogGroup"
+  },
+  "preservedResourceCount": 31,
+  "routes": {
+    "GET /me": [
+      {
+        "WarmBridgeJwtAuthorizer": []
+      }
+    ],
+    "GET /inventory": [
+      {
+        "WarmBridgeJwtAuthorizer": []
+      }
+    ],
+    "GET /donations/{id}": [
+      {
+        "WarmBridgeJwtAuthorizer": []
+      }
+    ],
+    "POST /donations/walk-in": [
+      {
+        "WarmBridgeJwtAuthorizer": []
+      }
+    ],
+    "POST /donations/{id}/cancel": [
+      {
+        "WarmBridgeJwtAuthorizer": []
+      }
+    ],
+    "POST /donations/{id}/receive": [
+      {
+        "WarmBridgeJwtAuthorizer": []
+      }
+    ],
+    "POST /donations": [
+      {
+        "WarmBridgeJwtAuthorizer": []
+      }
+    ],
+    "GET /donations": [
+      {
+        "WarmBridgeJwtAuthorizer": []
+      }
+    ],
+    "GET /requirements/{id}": [
+      {
+        "WarmBridgeJwtAuthorizer": []
+      }
+    ],
+    "PATCH /requirements/{id}": [
+      {
+        "WarmBridgeJwtAuthorizer": []
+      }
+    ],
+    "GET /health": [
+      {
+        "NONE": []
+      }
+    ],
+    "POST /requirements": [
+      {
+        "WarmBridgeJwtAuthorizer": []
+      }
+    ],
+    "GET /requirements": [
+      {
+        "WarmBridgeJwtAuthorizer": []
+      }
+    ],
+    "GET /collection-centres": [
+      {
+        "NONE": []
+      }
+    ]
+  },
+  "existingResourcePreservation": "passed (build-only packaging/metadata normalized)",
+  "requirementsIAM": {
+    "dynamodb:GetItem": [
+      "USER#*",
+      "CAMP#*#ORG",
+      "CAMP#*#REQ",
+      "IDEMP#*"
+    ],
+    "dynamodb:Query": [
+      "CAMP#*#REQ"
+    ],
+    "dynamodb:PutItem": [
+      "CAMP#*#REQ",
+      "CAMP#*#AUDIT",
+      "IDEMP#*"
+    ],
+    "dynamodb:UpdateItem": [
+      "CAMP#*#REQ"
+    ],
+    "dynamodb:ConditionCheckItem": [
+      "USER#*",
+      "CAMP#*#ORG"
+    ]
+  },
+  "inventoryAndDeliveryPermissions": "none",
+  "dependencyGraph": "acyclic"
+}

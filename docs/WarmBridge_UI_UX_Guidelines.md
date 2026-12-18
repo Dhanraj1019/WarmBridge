@@ -274,3 +274,9 @@ P0: working role workflows, responsive navigation, status feedback, inventory an
 ## 16. Decisions and assumptions
 
 This is a proposed design specification, not an implemented or accessibility-certified interface. The winter palette, no-gradient direction and PWA approach reflect the agreed project direction. Exact font, component dimensions, logo concept, breakpoints, navigation labels and feature priorities are proposed defaults. Five role experiences describe the product vision; donor accounts, advanced maps and detailed analytics may be reduced to fit the four-day deadline. Validate the final screen scope against the official problem statement and team capacity. Test color contrast, browser support and performance on the actual implementation.
+
+## Milestone 12.1 discrepancy presentation
+
+Keep the navy/amber palette, shared controls, responsive cards and existing modal review. VERIFIED means the shelter recorded actual receipt: visibly distinguish Fully received delivery, Partial verified receipt and Zero verified receipt. Display dispatched and actual quantities separately, factual observation and Pending review/Resolved discrepancy. Do not portray missing items as delivered or accuse volunteers. Inventory shows received/available/reserved/in-transit/delivered/unaccounted/written-off quantities; only available is allocatable. Use correct singular/plural item labels.
+
+Shelter forms require deliberate actual quantity (empty rejected), shortage observation, review and physical-count confirmation. Zero receipt carries a clear warning. Administrator review allows leaving a case pending and requires notes plus explicit confirmation of unrecoverable write-off. Explain the bucket transfer, unchanged availability/fulfillment and retained history before submission. Hide ADMIN notes from other roles. Preserve keyboard modality, accessible labels/errors, duplicate protection, uncertain-outcome retry and non-optimistic stock/fulfillment.

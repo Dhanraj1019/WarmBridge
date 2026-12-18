@@ -40,7 +40,7 @@ Defer fractional weights, money, sizing and condition-specific matching. Record 
 | Profile | USER#sub | PROFILE | Role, organization, campaign, active |
 | Organization | CAMP#campaignId#ORG | organizationId | Type CENTRE/SHELTER, name, public address, coordinates, active |
 | Donation | CAMP#campaignId#DONATION | donationId | origin, donorId if pledged, centreId, category, pledgedQty, receivedQty, condition, status |
-| Inventory | CAMP#campaignId#INV | centreId#category | receivedTotal, available, reserved, inTransit, deliveredTotal, version |
+| Inventory | CAMP#campaignId#INV | centreId#category | receivedTotal, available, reserved, inTransit, deliveredTotal, unaccountedQty, writtenOffTotal, version |
 | Requirement | CAMP#campaignId#REQ | requirementId | shelterId, category, requestedQty, activeAllocatedQty, deliveredQty, urgency, status, version |
 | Allocation / delivery | CAMP#campaignId#DEL | deliveryId | centreId, shelterId, requirementId, category, quantity, volunteerId, state, versions, timeline timestamps |
 | Audit event | CAMP#campaignId#AUDIT | occurredAt#uuid | actorId, action, entityId, quantity delta, requestId |
@@ -55,20 +55,20 @@ For P0, query the appropriate partition with optional server-side scope filter (
 Inventory is authoritative for stock:
 
 ```text
-receivedTotal = available + reserved + inTransit + deliveredTotal
+receivedTotal = available + reserved + inTransit + deliveredTotal + unaccountedQty + writtenOffTotal
 all quantities >= 0
 reserved = sum(quantity of AVAILABLE or ASSIGNED tasks for centre/category)
 inTransit = sum(quantity of IN_TRANSIT or AWAITING_VERIFICATION tasks)
-deliveredTotal = sum(quantity of VERIFIED tasks)
+deliveredTotal = sum(actualReceivedQty of VERIFIED tasks; historical exact VERIFIED records use quantity)
 ```
 
-`receivedTotal` and `deliveredTotal` are cumulative; stock currently at centre = available + reserved. A pledge is not stock. For MVP, damaged/lost/returned items after acceptance require supervised support outside ordinary flow; do not decrement counters by an unrelated public endpoint.
+`receivedTotal` and `deliveredTotal` are cumulative; stock currently at centre = available + reserved. A pledge is not stock. `unaccountedQty` is dispatched stock not received and awaiting administrator resolution. `writtenOffTotal` is explicitly confirmed unrecoverable stock. Neither is allocatable; neither reduces receivedTotal. Missing new counters default to zero for otherwise valid legacy records. All seven counters are nonnegative safe integers; compare the conservation sum with BigInt. Recovery, returns and general stock adjustment remain outside scope.
 
 Requirement:
 
 ```text
 activeAllocatedQty = sum(quantity of nonterminal, noncancelled tasks for requirement)
-deliveredQty = sum(quantity of VERIFIED tasks for requirement)
+deliveredQty = sum(actualReceivedQty of VERIFIED tasks for requirement; historical exact VERIFIED records use quantity)
 remainingToDeliver = max(0, requestedQty - deliveredQty)
 unallocatedNeed = max(0, requestedQty - deliveredQty - activeAllocatedQty)
 overcommittedQty = max(0, deliveredQty + activeAllocatedQty - requestedQty)
@@ -107,9 +107,9 @@ DynamoDB is schemaless beyond the physical keys; these logical schemas are enfor
 | Profile | userId: string, campaignId: string, role: enum, active: boolean, displayName: string, version: int | organizationId: string required for CENTRE_MANAGER/SHELTER_MANAGER, omitted for other roles |
 | Organization | id: string, campaignId: string, type: CENTRE/SHELTER, name: string, publicAddress: string, active: boolean, version: int | latitude, longitude: finite numbers or omitted as appropriate; coordinates are a pair |
 | Donation | id, campaignId, centreId: string, origin: PLEDGE/WALK_IN, category: enum, condition: NEW/GOOD, pledgedQty: int, receivedQty: int, status: enum, version: int | donorId required for PLEDGE; absent for WALK_IN (origin identifies walk-in). receivedAt only if RECEIVED; cancelledAt only if CANCELLED. Pledge quantity is 0 for walk-in; receivedQty records actual accepted units. Mismatch is derived for pledge as pledgedQty-receivedQty; do not treat walk-ins as mismatches. |
-| Inventory | campaignId, centreId: string, category: enum, receivedTotal, available, reserved, inTransit, deliveredTotal: nonnegative ints, version: int | no separate donated/reserved counter outside these buckets |
+| Inventory | campaignId, centreId: string, category: enum, receivedTotal, available, reserved, inTransit, deliveredTotal, unaccountedQty, writtenOffTotal: nonnegative safe ints, version: int | absent unaccountedQty/writtenOffTotal mean zero on legacy reads |
 | Requirement | id, campaignId, shelterId: string, category: enum, requestedQty, activeAllocatedQty, deliveredQty: nonnegative ints, urgency: enum, status: enum, version: int | reason: optional string ≤500 chars; computed remainingToDeliver, unallocatedNeed and overcommittedQty are not separate mutable counters |
-| Allocation/delivery | id, campaignId, centreId, shelterId, requirementId: string, category: enum, quantity: positive int, state: enum, version: int | volunteerId after claim; assignedAt, releasedAt, pickedUpAt, arrivedAt, verifiedAt, cancelledAt as applicable; optional proof reference only P1 |
+| Allocation/delivery | id, campaignId, centreId, shelterId, requirementId: string, category: enum, quantity: positive int, state: enum, version: int | volunteerId and existing timeline; dispatchedQty at exact pickup; actualReceivedQty, missingQty, discrepancyReason, discrepancyStatus, verifiedBy at verification; resolutionNotes, resolvedBy, resolvedAt at resolution; see M12.1 below |
 | Audit event | id, campaignId, actorId, actorRole, action, entityId, occurredAt, requestId: strings | safe quantity delta or status transition; immutable, no secrets/raw body |
 | Idempotency | actor/sub scope in key, campaignId, routeHash, requestHash: strings, responseStatus: int, responseSummary: object, createdAt: ISO string, expiresAt: epoch seconds integer | response projection only; TTL 7 days; don't store credentials or signed URLs |
 
@@ -168,7 +168,8 @@ Use SDK v3 `TransactWriteCommand` via `DynamoDBDocumentClient`. Transactions coo
 | Cancel reservation | Admin; delivery AVAILABLE; matching reserved/active quantities >= q | Delivery CANCELLED; inventory reserved -= q, available += q; requirement activeAllocatedQty -= q; audit + key |
 | Confirm pickup | Owning centre; delivery ASSIGNED, exact count; reserved >= q | Delivery IN_TRANSIT, pickedUpAt; inventory reserved -= q, inTransit += q; audit + key |
 | Record arrival | Assigned volunteer; IN_TRANSIT | Delivery AWAITING_VERIFICATION, arrivedAt; audit + key |
-| Verify delivery | Owning shelter; AWAITING_VERIFICATION, exact count; inTransit and activeAllocatedQty >= q | Delivery VERIFIED; inventory inTransit -= q, deliveredTotal += q; requirement activeAllocatedQty -= q, deliveredQty += q, derived status; audit + key |
+| Verify delivery | Owning shelter; AWAITING_VERIFICATION; integer actual a in 0..q, reason if a<q; inTransit and activeAllocatedQty >= q; actor/org/entity versions unchanged | Delivery VERIFIED with actual a, missing q−a, review status; inventory inTransit -= q, deliveredTotal += a, unaccountedQty += q−a; requirement activeAllocatedQty -= q, deliveredQty += a, derived status; audit + key |
+| Resolve discrepancy | Active ADMIN; explicit confirmation and notes; expected version; VERIFIED/PENDING_REVIEW with missing m>0; inventory unaccountedQty >= m | unaccountedQty -= m; writtenOffTotal += m; delivery RESOLVED with notes/actor/time; audit + key; no requirement or availability change |
 | Update requirement | Own shelter; valid quantity/urgency, expected version | Change target/urgency, recompute status; preserve activeAllocatedQty, deliveredQty; audit + key |
 
 Each mutable entity increments version in the transaction. Before building a transaction, use strongly consistent reads for impacted items, calculate exact expected next state using current values, and condition on versions/status plus lower bounds. Database expression arithmetic comparisons cannot be assumed to support arbitrary expressions: precompute allowed quantities from read values and condition on the observed version/counters, then update by bounded delta. A conflict aborts the entire transaction. On failure, re-read authoritative state and map expected business conflicts to 409.
@@ -242,7 +243,7 @@ No GSI is mandated initially; this is intentional for the single small demo camp
 
 ## 5. Analytics and audit
 
-Admin overview derives receivedTotal, available, reserved, inTransit, deliveredTotal from authoritative inventory counters. Requirements totals by category, unallocated shortages, critical counts and fulfillment are computed from current requirements; distinguish allocated vs verified. Count users/active volunteers and completed deliveries based on actual records, not placeholders. Scope manager dashboard to own center/shelter. Public impact can be omitted; if included show aggregated verified item counts and label sample data clearly.
+Admin overview derives receivedTotal, available, reserved, inTransit, deliveredTotal, unaccountedQty and writtenOffTotal from authoritative inventory counters. Requirements totals by category, unallocated shortages, critical counts and fulfillment are computed from current requirements; distinguish allocated vs verified. Count users/active volunteers and completed deliveries based on actual records, not placeholders. Scope manager dashboard to own center/shelter. Public impact can be omitted; if included show aggregated verified item counts and label sample data clearly.
 
 For small campaign queries, compute analytics using bounded paginated queries; avoid silent truncation. If exceeding processing bounds return an error/too-large signal, not a partial number shown as final. Overview is near-current reporting, not a transactionally consistent snapshot across all partitions. Include generatedAt; use per-record invariants for real stock decisions. Do not claim people served by counting blankets.
 
@@ -255,3 +256,13 @@ Reconcile the inventory counters against RECEIVED donation records and noncancel
 Required AWS integration tests: competing allocations against last stock, simultaneous volunteer claim, duplicate receipt/verification, claim versus cancel, requirement revision versus allocation confirmation, and retry after unknown result. The full test plan lives in [BACKEND_TECH_STACK.md](BACKEND_TECH_STACK.md). This data model is not an unlimited-volume production schema; application-enforced referential integrity, transaction conditions and load/privacy tests are required.
 
 Official references: [DynamoDB transactions](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_TransactWriteItems.html), [on-demand throughput](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/on-demand-capacity-mode-max-throughput.html), [transaction IAM](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis-iam.html), [DynamoDB pricing](https://aws.amazon.com/dynamodb/pricing/).
+
+## Milestone 12.1 storage and transaction details
+
+The combined delivery PK/SK, immutable quantity (original allocation), state and pickup timeline are preserved. Exact pickup writes dispatchedQty=quantity. Verification writes actualReceivedQty (0..dispatchedQty), missingQty=dispatchedQty-actualReceivedQty, verifiedBy and existing verifiedAt. discrepancyReason is trimmed 5..1000 characters when missing>0. discrepancyStatus is NONE for full receipt, PENDING_REVIEW for a shortage and RESOLVED only after explicit write-off. Resolution writes trimmed resolutionNotes (5..2000), resolvedBy and resolvedAt; all original counts/reason remain. Resolution notes and actor are ADMIN-only DTO fields. Historical exact VERIFIED deliveries may project actualReceivedQty=quantity and missingQty=0; unverified records never get this fallback. Stored historical records and persistent response summaries need no rewrite.
+
+Verification has eight distinct transaction items: actor check, centre check, shelter check, conditional delivery Update, conditional inventory Update, conditional requirement Update, immutable audit Put, idempotency Put. Actor/organization checks protect observed identity, type, campaign, active status, assignment and versions. Delivery protects original state/version/identity/quantity/assignee. Inventory protects identity, version and every observed counter; missing new counters may equal zero only via `(attribute_not_exists(field) OR field = :zero)`. Requirement protects version, identity, category, target, activeAllocatedQty, deliveredQty and status, preserving withdrawn behavior. Reads are strongly consistent, arithmetic safe, and any failed condition rolls back all writes.
+
+Resolution has five distinct items: active ADMIN check, conditional inventory Update, conditional VERIFIED/PENDING_REVIEW delivery Update, audit Put (DISCREPANCY_WRITTEN_OFF) and persistent response Put. It guards expected delivery version, original counts and identities, inventory version and all counters, and current administrator profile. It needs no organization-state dependency: an administrator can account for historical stock even if an organization is subsequently inactive. No requirement item is touched. Concurrent attempts have one winner; exact-key retries replay after current authorization, changed payloads conflict. Audit stores actor, request, action and authoritative original/actual/missing quantities.
+
+Receipt, walk-in, reserve/cancel and transport writes preserve and condition both new buckets. New inventory rows include zero counters; old rows are normalized on read without a destructive migration. Once nonzero buckets exist, old code using the former conservation invariant is incompatible. See DELIVERY_DISCREPANCY_MILESTONE.md for deployment sequencing and rollback limits.

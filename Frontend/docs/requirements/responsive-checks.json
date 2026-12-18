@@ -1,0 +1,852 @@
+{
+  "method": "Chrome rendered actual React DOM captured by mocked component tests with production CSS. All network blocked. No live AWS records created; interaction behavior covered separately by unit tests.",
+  "widths": [
+    375,
+    640,
+    768,
+    1024,
+    1440
+  ],
+  "results": [
+    {
+      "scene": "create",
+      "width": 375,
+      "contentWidth": 360,
+      "heading": "New requirement",
+      "brokenImages": 0,
+      "fields": [
+        {
+          "id": "new-category",
+          "height": 48,
+          "label": "Item category"
+        },
+        {
+          "id": "requestedQty",
+          "height": 48,
+          "label": "Target quantity"
+        },
+        {
+          "id": "urgency",
+          "height": 48,
+          "label": "Urgency"
+        },
+        {
+          "id": "reason",
+          "height": 122,
+          "label": "Reason (optional)"
+        }
+      ],
+      "sidebarWidth": null
+    },
+    {
+      "scene": "create",
+      "width": 640,
+      "contentWidth": 625,
+      "heading": "New requirement",
+      "brokenImages": 0,
+      "fields": [
+        {
+          "id": "new-category",
+          "height": 48,
+          "label": "Item category"
+        },
+        {
+          "id": "requestedQty",
+          "height": 48,
+          "label": "Target quantity"
+        },
+        {
+          "id": "urgency",
+          "height": 48,
+          "label": "Urgency"
+        },
+        {
+          "id": "reason",
+          "height": 122,
+          "label": "Reason (optional)"
+        }
+      ],
+      "sidebarWidth": null
+    },
+    {
+      "scene": "create",
+      "width": 768,
+      "contentWidth": 753,
+      "heading": "New requirement",
+      "brokenImages": 0,
+      "fields": [
+        {
+          "id": "new-category",
+          "height": 48,
+          "label": "Item category"
+        },
+        {
+          "id": "requestedQty",
+          "height": 48,
+          "label": "Target quantity"
+        },
+        {
+          "id": "urgency",
+          "height": 48,
+          "label": "Urgency"
+        },
+        {
+          "id": "reason",
+          "height": 122,
+          "label": "Reason (optional)"
+        }
+      ],
+      "sidebarWidth": null
+    },
+    {
+      "scene": "create",
+      "width": 1024,
+      "contentWidth": 1009,
+      "heading": "New requirement",
+      "brokenImages": 0,
+      "fields": [
+        {
+          "id": "new-category",
+          "height": 44,
+          "label": "Item category"
+        },
+        {
+          "id": "requestedQty",
+          "height": 44,
+          "label": "Target quantity"
+        },
+        {
+          "id": "urgency",
+          "height": 44,
+          "label": "Urgency"
+        },
+        {
+          "id": "reason",
+          "height": 122,
+          "label": "Reason (optional)"
+        }
+      ],
+      "sidebarWidth": 240
+    },
+    {
+      "scene": "create",
+      "width": 1440,
+      "contentWidth": 1425,
+      "heading": "New requirement",
+      "brokenImages": 0,
+      "fields": [
+        {
+          "id": "new-category",
+          "height": 44,
+          "label": "Item category"
+        },
+        {
+          "id": "requestedQty",
+          "height": 44,
+          "label": "Target quantity"
+        },
+        {
+          "id": "urgency",
+          "height": 44,
+          "label": "Urgency"
+        },
+        {
+          "id": "reason",
+          "height": 122,
+          "label": "Reason (optional)"
+        }
+      ],
+      "sidebarWidth": 240
+    },
+    {
+      "scene": "create-review",
+      "width": 375,
+      "contentWidth": 360,
+      "heading": "New requirement",
+      "brokenImages": 0,
+      "fields": [
+        {
+          "id": "new-category",
+          "height": 48,
+          "label": "Item category"
+        },
+        {
+          "id": "requestedQty",
+          "height": 48,
+          "label": "Target quantity (blankets)"
+        },
+        {
+          "id": "urgency",
+          "height": 48,
+          "label": "Urgency"
+        },
+        {
+          "id": "reason",
+          "height": 122,
+          "label": "Reason (optional)"
+        }
+      ],
+      "sidebarWidth": null
+    },
+    {
+      "scene": "create-review",
+      "width": 640,
+      "contentWidth": 625,
+      "heading": "New requirement",
+      "brokenImages": 0,
+      "fields": [
+        {
+          "id": "new-category",
+          "height": 48,
+          "label": "Item category"
+        },
+        {
+          "id": "requestedQty",
+          "height": 48,
+          "label": "Target quantity (blankets)"
+        },
+        {
+          "id": "urgency",
+          "height": 48,
+          "label": "Urgency"
+        },
+        {
+          "id": "reason",
+          "height": 122,
+          "label": "Reason (optional)"
+        }
+      ],
+      "sidebarWidth": null
+    },
+    {
+      "scene": "create-review",
+      "width": 768,
+      "contentWidth": 753,
+      "heading": "New requirement",
+      "brokenImages": 0,
+      "fields": [
+        {
+          "id": "new-category",
+          "height": 48,
+          "label": "Item category"
+        },
+        {
+          "id": "requestedQty",
+          "height": 48,
+          "label": "Target quantity (blankets)"
+        },
+        {
+          "id": "urgency",
+          "height": 48,
+          "label": "Urgency"
+        },
+        {
+          "id": "reason",
+          "height": 122,
+          "label": "Reason (optional)"
+        }
+      ],
+      "sidebarWidth": null
+    },
+    {
+      "scene": "create-review",
+      "width": 1024,
+      "contentWidth": 1009,
+      "heading": "New requirement",
+      "brokenImages": 0,
+      "fields": [
+        {
+          "id": "new-category",
+          "height": 44,
+          "label": "Item category"
+        },
+        {
+          "id": "requestedQty",
+          "height": 44,
+          "label": "Target quantity (blankets)"
+        },
+        {
+          "id": "urgency",
+          "height": 44,
+          "label": "Urgency"
+        },
+        {
+          "id": "reason",
+          "height": 122,
+          "label": "Reason (optional)"
+        }
+      ],
+      "sidebarWidth": 240
+    },
+    {
+      "scene": "create-review",
+      "width": 1440,
+      "contentWidth": 1425,
+      "heading": "New requirement",
+      "brokenImages": 0,
+      "fields": [
+        {
+          "id": "new-category",
+          "height": 44,
+          "label": "Item category"
+        },
+        {
+          "id": "requestedQty",
+          "height": 44,
+          "label": "Target quantity (blankets)"
+        },
+        {
+          "id": "urgency",
+          "height": 44,
+          "label": "Urgency"
+        },
+        {
+          "id": "reason",
+          "height": 122,
+          "label": "Reason (optional)"
+        }
+      ],
+      "sidebarWidth": 240
+    },
+    {
+      "scene": "list",
+      "width": 375,
+      "contentWidth": 360,
+      "heading": "Shelter requirements",
+      "brokenImages": 0,
+      "fields": [
+        {
+          "id": "requirement-category",
+          "height": 48,
+          "label": "Category"
+        },
+        {
+          "id": "requirement-status",
+          "height": 48,
+          "label": "Status"
+        }
+      ],
+      "sidebarWidth": null
+    },
+    {
+      "scene": "list",
+      "width": 640,
+      "contentWidth": 640,
+      "heading": "Shelter requirements",
+      "brokenImages": 0,
+      "fields": [
+        {
+          "id": "requirement-category",
+          "height": 48,
+          "label": "Category"
+        },
+        {
+          "id": "requirement-status",
+          "height": 48,
+          "label": "Status"
+        }
+      ],
+      "sidebarWidth": null
+    },
+    {
+      "scene": "list",
+      "width": 768,
+      "contentWidth": 768,
+      "heading": "Shelter requirements",
+      "brokenImages": 0,
+      "fields": [
+        {
+          "id": "requirement-category",
+          "height": 48,
+          "label": "Category"
+        },
+        {
+          "id": "requirement-status",
+          "height": 48,
+          "label": "Status"
+        }
+      ],
+      "sidebarWidth": null
+    },
+    {
+      "scene": "list",
+      "width": 1024,
+      "contentWidth": 1009,
+      "heading": "Shelter requirements",
+      "brokenImages": 0,
+      "fields": [
+        {
+          "id": "requirement-category",
+          "height": 44,
+          "label": "Category"
+        },
+        {
+          "id": "requirement-status",
+          "height": 44,
+          "label": "Status"
+        }
+      ],
+      "sidebarWidth": 240
+    },
+    {
+      "scene": "list",
+      "width": 1440,
+      "contentWidth": 1440,
+      "heading": "Shelter requirements",
+      "brokenImages": 0,
+      "fields": [
+        {
+          "id": "requirement-category",
+          "height": 44,
+          "label": "Category"
+        },
+        {
+          "id": "requirement-status",
+          "height": 44,
+          "label": "Status"
+        }
+      ],
+      "sidebarWidth": 240
+    },
+    {
+      "scene": "detail",
+      "width": 375,
+      "contentWidth": 360,
+      "heading": "Requirement details",
+      "brokenImages": 0,
+      "fields": [],
+      "sidebarWidth": null
+    },
+    {
+      "scene": "detail",
+      "width": 640,
+      "contentWidth": 625,
+      "heading": "Requirement details",
+      "brokenImages": 0,
+      "fields": [],
+      "sidebarWidth": null
+    },
+    {
+      "scene": "detail",
+      "width": 768,
+      "contentWidth": 768,
+      "heading": "Requirement details",
+      "brokenImages": 0,
+      "fields": [],
+      "sidebarWidth": null
+    },
+    {
+      "scene": "detail",
+      "width": 1024,
+      "contentWidth": 1009,
+      "heading": "Requirement details",
+      "brokenImages": 0,
+      "fields": [],
+      "sidebarWidth": 240
+    },
+    {
+      "scene": "detail",
+      "width": 1440,
+      "contentWidth": 1440,
+      "heading": "Requirement details",
+      "brokenImages": 0,
+      "fields": [],
+      "sidebarWidth": 240
+    },
+    {
+      "scene": "overcommitted",
+      "width": 375,
+      "contentWidth": 360,
+      "heading": "Requirement details",
+      "brokenImages": 0,
+      "fields": [],
+      "sidebarWidth": null
+    },
+    {
+      "scene": "overcommitted",
+      "width": 640,
+      "contentWidth": 625,
+      "heading": "Requirement details",
+      "brokenImages": 0,
+      "fields": [],
+      "sidebarWidth": null
+    },
+    {
+      "scene": "overcommitted",
+      "width": 768,
+      "contentWidth": 768,
+      "heading": "Requirement details",
+      "brokenImages": 0,
+      "fields": [],
+      "sidebarWidth": null
+    },
+    {
+      "scene": "overcommitted",
+      "width": 1024,
+      "contentWidth": 1009,
+      "heading": "Requirement details",
+      "brokenImages": 0,
+      "fields": [],
+      "sidebarWidth": 240
+    },
+    {
+      "scene": "overcommitted",
+      "width": 1440,
+      "contentWidth": 1425,
+      "heading": "Requirement details",
+      "brokenImages": 0,
+      "fields": [],
+      "sidebarWidth": 240
+    },
+    {
+      "scene": "admin",
+      "width": 375,
+      "contentWidth": 360,
+      "heading": "Campaign requirements",
+      "brokenImages": 0,
+      "fields": [
+        {
+          "id": "requirement-category",
+          "height": 48,
+          "label": "Category"
+        },
+        {
+          "id": "requirement-status",
+          "height": 48,
+          "label": "Status"
+        }
+      ],
+      "sidebarWidth": null
+    },
+    {
+      "scene": "admin",
+      "width": 640,
+      "contentWidth": 640,
+      "heading": "Campaign requirements",
+      "brokenImages": 0,
+      "fields": [
+        {
+          "id": "requirement-category",
+          "height": 48,
+          "label": "Category"
+        },
+        {
+          "id": "requirement-status",
+          "height": 48,
+          "label": "Status"
+        }
+      ],
+      "sidebarWidth": null
+    },
+    {
+      "scene": "admin",
+      "width": 768,
+      "contentWidth": 768,
+      "heading": "Campaign requirements",
+      "brokenImages": 0,
+      "fields": [
+        {
+          "id": "requirement-category",
+          "height": 48,
+          "label": "Category"
+        },
+        {
+          "id": "requirement-status",
+          "height": 48,
+          "label": "Status"
+        }
+      ],
+      "sidebarWidth": null
+    },
+    {
+      "scene": "admin",
+      "width": 1024,
+      "contentWidth": 1024,
+      "heading": "Campaign requirements",
+      "brokenImages": 0,
+      "fields": [
+        {
+          "id": "requirement-category",
+          "height": 44,
+          "label": "Category"
+        },
+        {
+          "id": "requirement-status",
+          "height": 44,
+          "label": "Status"
+        }
+      ],
+      "sidebarWidth": 240
+    },
+    {
+      "scene": "admin",
+      "width": 1440,
+      "contentWidth": 1440,
+      "heading": "Campaign requirements",
+      "brokenImages": 0,
+      "fields": [
+        {
+          "id": "requirement-category",
+          "height": 44,
+          "label": "Category"
+        },
+        {
+          "id": "requirement-status",
+          "height": 44,
+          "label": "Status"
+        }
+      ],
+      "sidebarWidth": 240
+    },
+    {
+      "scene": "edit",
+      "width": 375,
+      "contentWidth": 360,
+      "heading": "Edit requirement",
+      "brokenImages": 0,
+      "fields": [
+        {
+          "id": "requestedQty",
+          "height": 48,
+          "label": "Target quantity (blankets)"
+        },
+        {
+          "id": "urgency",
+          "height": 48,
+          "label": "Urgency"
+        },
+        {
+          "id": "reason",
+          "height": 122,
+          "label": "Reason (optional)"
+        }
+      ],
+      "sidebarWidth": null
+    },
+    {
+      "scene": "edit",
+      "width": 640,
+      "contentWidth": 625,
+      "heading": "Edit requirement",
+      "brokenImages": 0,
+      "fields": [
+        {
+          "id": "requestedQty",
+          "height": 48,
+          "label": "Target quantity (blankets)"
+        },
+        {
+          "id": "urgency",
+          "height": 48,
+          "label": "Urgency"
+        },
+        {
+          "id": "reason",
+          "height": 122,
+          "label": "Reason (optional)"
+        }
+      ],
+      "sidebarWidth": null
+    },
+    {
+      "scene": "edit",
+      "width": 768,
+      "contentWidth": 753,
+      "heading": "Edit requirement",
+      "brokenImages": 0,
+      "fields": [
+        {
+          "id": "requestedQty",
+          "height": 48,
+          "label": "Target quantity (blankets)"
+        },
+        {
+          "id": "urgency",
+          "height": 48,
+          "label": "Urgency"
+        },
+        {
+          "id": "reason",
+          "height": 122,
+          "label": "Reason (optional)"
+        }
+      ],
+      "sidebarWidth": null
+    },
+    {
+      "scene": "edit",
+      "width": 1024,
+      "contentWidth": 1009,
+      "heading": "Edit requirement",
+      "brokenImages": 0,
+      "fields": [
+        {
+          "id": "requestedQty",
+          "height": 44,
+          "label": "Target quantity (blankets)"
+        },
+        {
+          "id": "urgency",
+          "height": 44,
+          "label": "Urgency"
+        },
+        {
+          "id": "reason",
+          "height": 122,
+          "label": "Reason (optional)"
+        }
+      ],
+      "sidebarWidth": 240
+    },
+    {
+      "scene": "edit",
+      "width": 1440,
+      "contentWidth": 1425,
+      "heading": "Edit requirement",
+      "brokenImages": 0,
+      "fields": [
+        {
+          "id": "requestedQty",
+          "height": 44,
+          "label": "Target quantity (blankets)"
+        },
+        {
+          "id": "urgency",
+          "height": 44,
+          "label": "Urgency"
+        },
+        {
+          "id": "reason",
+          "height": 122,
+          "label": "Reason (optional)"
+        }
+      ],
+      "sidebarWidth": 240
+    },
+    {
+      "scene": "withdrawal",
+      "width": 375,
+      "contentWidth": 360,
+      "heading": "Edit requirement",
+      "brokenImages": 0,
+      "fields": [
+        {
+          "id": "requestedQty",
+          "height": 48,
+          "label": "Target quantity (blankets)"
+        },
+        {
+          "id": "urgency",
+          "height": 48,
+          "label": "Urgency"
+        },
+        {
+          "id": "reason",
+          "height": 122,
+          "label": "Reason (optional)"
+        }
+      ],
+      "sidebarWidth": null
+    },
+    {
+      "scene": "withdrawal",
+      "width": 640,
+      "contentWidth": 625,
+      "heading": "Edit requirement",
+      "brokenImages": 0,
+      "fields": [
+        {
+          "id": "requestedQty",
+          "height": 48,
+          "label": "Target quantity (blankets)"
+        },
+        {
+          "id": "urgency",
+          "height": 48,
+          "label": "Urgency"
+        },
+        {
+          "id": "reason",
+          "height": 122,
+          "label": "Reason (optional)"
+        }
+      ],
+      "sidebarWidth": null
+    },
+    {
+      "scene": "withdrawal",
+      "width": 768,
+      "contentWidth": 753,
+      "heading": "Edit requirement",
+      "brokenImages": 0,
+      "fields": [
+        {
+          "id": "requestedQty",
+          "height": 48,
+          "label": "Target quantity (blankets)"
+        },
+        {
+          "id": "urgency",
+          "height": 48,
+          "label": "Urgency"
+        },
+        {
+          "id": "reason",
+          "height": 122,
+          "label": "Reason (optional)"
+        }
+      ],
+      "sidebarWidth": null
+    },
+    {
+      "scene": "withdrawal",
+      "width": 1024,
+      "contentWidth": 1009,
+      "heading": "Edit requirement",
+      "brokenImages": 0,
+      "fields": [
+        {
+          "id": "requestedQty",
+          "height": 44,
+          "label": "Target quantity (blankets)"
+        },
+        {
+          "id": "urgency",
+          "height": 44,
+          "label": "Urgency"
+        },
+        {
+          "id": "reason",
+          "height": 122,
+          "label": "Reason (optional)"
+        }
+      ],
+      "sidebarWidth": 240
+    },
+    {
+      "scene": "withdrawal",
+      "width": 1440,
+      "contentWidth": 1425,
+      "heading": "Edit requirement",
+      "brokenImages": 0,
+      "fields": [
+        {
+          "id": "requestedQty",
+          "height": 44,
+          "label": "Target quantity (blankets)"
+        },
+        {
+          "id": "urgency",
+          "height": 44,
+          "label": "Urgency"
+        },
+        {
+          "id": "reason",
+          "height": 122,
+          "label": "Reason (optional)"
+        }
+      ],
+      "sidebarWidth": 240
+    }
+  ]
+}

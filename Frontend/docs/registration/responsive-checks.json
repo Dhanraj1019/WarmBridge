@@ -1,0 +1,410 @@
+{
+  "awsRequestsBlocked": true,
+  "method": "Live local frontend, empty-form validation only; no users created or verification emails sent.",
+  "results": [
+    {
+      "route": "login",
+      "width": 320,
+      "contentWidth": 320,
+      "heading": "Sign in to your account",
+      "brokenImages": 0,
+      "inputs": [
+        {
+          "id": "email",
+          "height": 48,
+          "label": "Email address"
+        },
+        {
+          "id": "password",
+          "height": 48,
+          "label": "Password"
+        }
+      ],
+      "submitHeight": 48,
+      "formBottom": 506.65625,
+      "footerTop": 650.65625
+    },
+    {
+      "route": "login",
+      "width": 375,
+      "contentWidth": 375,
+      "heading": "Sign in to your account",
+      "brokenImages": 0,
+      "inputs": [
+        {
+          "id": "email",
+          "height": 48,
+          "label": "Email address"
+        },
+        {
+          "id": "password",
+          "height": 48,
+          "label": "Password"
+        }
+      ],
+      "submitHeight": 48,
+      "formBottom": 567.328125,
+      "footerTop": 752
+    },
+    {
+      "route": "login",
+      "width": 768,
+      "contentWidth": 768,
+      "heading": "Sign in to your account",
+      "brokenImages": 0,
+      "inputs": [
+        {
+          "id": "email",
+          "height": 48,
+          "label": "Email address"
+        },
+        {
+          "id": "password",
+          "height": 48,
+          "label": "Password"
+        }
+      ],
+      "submitHeight": 48,
+      "formBottom": 682.328125,
+      "footerTop": 982
+    },
+    {
+      "route": "login",
+      "width": 1024,
+      "contentWidth": 1024,
+      "heading": "Sign in to your account",
+      "brokenImages": 0,
+      "inputs": [
+        {
+          "id": "email",
+          "height": 44,
+          "label": "Email address"
+        },
+        {
+          "id": "password",
+          "height": 44,
+          "label": "Password"
+        }
+      ],
+      "submitHeight": 40,
+      "formBottom": 500,
+      "footerTop": 718
+    },
+    {
+      "route": "login",
+      "width": 1440,
+      "contentWidth": 1440,
+      "heading": "Sign in to your account",
+      "brokenImages": 0,
+      "inputs": [
+        {
+          "id": "email",
+          "height": 44,
+          "label": "Email address"
+        },
+        {
+          "id": "password",
+          "height": 44,
+          "label": "Password"
+        }
+      ],
+      "submitHeight": 40,
+      "formBottom": 566,
+      "footerTop": 850
+    },
+    {
+      "route": "login",
+      "invalidSubmission": {
+        "alerts": 2,
+        "focused": "email",
+        "contentWidth": 320
+      }
+    },
+    {
+      "route": "signup",
+      "width": 320,
+      "contentWidth": 320,
+      "heading": "Create your donor account",
+      "brokenImages": 0,
+      "inputs": [
+        {
+          "id": "fullName",
+          "height": 48,
+          "label": "Full name"
+        },
+        {
+          "id": "email",
+          "height": 48,
+          "label": "Email address"
+        },
+        {
+          "id": "password",
+          "height": 48,
+          "label": "Password"
+        },
+        {
+          "id": "confirmPassword",
+          "height": 48,
+          "label": "Confirm password"
+        }
+      ],
+      "submitHeight": 48,
+      "formBottom": 774.65625,
+      "footerTop": 954.65625
+    },
+    {
+      "route": "signup",
+      "width": 375,
+      "contentWidth": 360,
+      "heading": "Create your donor account",
+      "brokenImages": 0,
+      "inputs": [
+        {
+          "id": "fullName",
+          "height": 48,
+          "label": "Full name"
+        },
+        {
+          "id": "email",
+          "height": 48,
+          "label": "Email address"
+        },
+        {
+          "id": "password",
+          "height": 48,
+          "label": "Password"
+        },
+        {
+          "id": "confirmPassword",
+          "height": 48,
+          "label": "Confirm password"
+        }
+      ],
+      "submitHeight": 48,
+      "formBottom": 742.65625,
+      "footerTop": 922.65625
+    },
+    {
+      "route": "signup",
+      "width": 768,
+      "contentWidth": 768,
+      "heading": "Create your donor account",
+      "brokenImages": 0,
+      "inputs": [
+        {
+          "id": "fullName",
+          "height": 48,
+          "label": "Full name"
+        },
+        {
+          "id": "email",
+          "height": 48,
+          "label": "Email address"
+        },
+        {
+          "id": "password",
+          "height": 48,
+          "label": "Password"
+        },
+        {
+          "id": "confirmPassword",
+          "height": 48,
+          "label": "Confirm password"
+        }
+      ],
+      "submitHeight": 48,
+      "formBottom": 772.328125,
+      "footerTop": 982
+    },
+    {
+      "route": "signup",
+      "width": 1024,
+      "contentWidth": 1009,
+      "heading": "Create your donor account",
+      "brokenImages": 0,
+      "inputs": [
+        {
+          "id": "fullName",
+          "height": 44,
+          "label": "Full name"
+        },
+        {
+          "id": "email",
+          "height": 44,
+          "label": "Email address"
+        },
+        {
+          "id": "password",
+          "height": 44,
+          "label": "Password"
+        },
+        {
+          "id": "confirmPassword",
+          "height": 44,
+          "label": "Confirm password"
+        }
+      ],
+      "submitHeight": 40,
+      "formBottom": 656,
+      "footerTop": 860
+    },
+    {
+      "route": "signup",
+      "width": 1440,
+      "contentWidth": 1425,
+      "heading": "Create your donor account",
+      "brokenImages": 0,
+      "inputs": [
+        {
+          "id": "fullName",
+          "height": 44,
+          "label": "Full name"
+        },
+        {
+          "id": "email",
+          "height": 44,
+          "label": "Email address"
+        },
+        {
+          "id": "password",
+          "height": 44,
+          "label": "Password"
+        },
+        {
+          "id": "confirmPassword",
+          "height": 44,
+          "label": "Confirm password"
+        }
+      ],
+      "submitHeight": 40,
+      "formBottom": 656,
+      "footerTop": 860
+    },
+    {
+      "route": "signup",
+      "invalidSubmission": {
+        "alerts": 4,
+        "focused": "fullName",
+        "contentWidth": 320
+      }
+    },
+    {
+      "route": "verify-email",
+      "width": 320,
+      "contentWidth": 320,
+      "heading": "Verify your email",
+      "brokenImages": 0,
+      "inputs": [
+        {
+          "id": "email",
+          "height": 48,
+          "label": "Email address"
+        },
+        {
+          "id": "code",
+          "height": 48,
+          "label": "Verification code"
+        }
+      ],
+      "submitHeight": 48,
+      "formBottom": 556.65625,
+      "footerTop": 780.65625
+    },
+    {
+      "route": "verify-email",
+      "width": 375,
+      "contentWidth": 360,
+      "heading": "Verify your email",
+      "brokenImages": 0,
+      "inputs": [
+        {
+          "id": "email",
+          "height": 48,
+          "label": "Email address"
+        },
+        {
+          "id": "code",
+          "height": 48,
+          "label": "Verification code"
+        }
+      ],
+      "submitHeight": 48,
+      "formBottom": 556.65625,
+      "footerTop": 780.65625
+    },
+    {
+      "route": "verify-email",
+      "width": 768,
+      "contentWidth": 768,
+      "heading": "Verify your email",
+      "brokenImages": 0,
+      "inputs": [
+        {
+          "id": "email",
+          "height": 48,
+          "label": "Email address"
+        },
+        {
+          "id": "code",
+          "height": 48,
+          "label": "Verification code"
+        }
+      ],
+      "submitHeight": 48,
+      "formBottom": 645.328125,
+      "footerTop": 982
+    },
+    {
+      "route": "verify-email",
+      "width": 1024,
+      "contentWidth": 1024,
+      "heading": "Verify your email",
+      "brokenImages": 0,
+      "inputs": [
+        {
+          "id": "email",
+          "height": 44,
+          "label": "Email address"
+        },
+        {
+          "id": "code",
+          "height": 44,
+          "label": "Verification code"
+        }
+      ],
+      "submitHeight": 40,
+      "formBottom": 467,
+      "footerTop": 718
+    },
+    {
+      "route": "verify-email",
+      "width": 1440,
+      "contentWidth": 1440,
+      "heading": "Verify your email",
+      "brokenImages": 0,
+      "inputs": [
+        {
+          "id": "email",
+          "height": 44,
+          "label": "Email address"
+        },
+        {
+          "id": "code",
+          "height": 44,
+          "label": "Verification code"
+        }
+      ],
+      "submitHeight": 40,
+      "formBottom": 533,
+      "footerTop": 850
+    },
+    {
+      "route": "verify-email",
+      "invalidSubmission": {
+        "alerts": 2,
+        "focused": "email",
+        "contentWidth": 320
+      }
+    }
+  ]
+}
