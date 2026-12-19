@@ -1,3 +1,4 @@
+import { locationSchema } from "../maps/location";
 import { z } from "zod";
 import { categories, categoryUnits } from "../donations/contracts";
 import { urgencies } from "../requirements/contracts";
@@ -39,6 +40,8 @@ export const deliveryDtoSchema = z
     arrivedAt: z.iso.datetime().optional(),
     verifiedAt: z.iso.datetime().optional(),
     cancelledAt: z.iso.datetime().optional(),
+    centre: locationSchema.optional(),
+    shelter: locationSchema.optional(),
     dispatchedQty: quantity.optional(),
     actualReceivedQty: z.number().int().min(0).max(1000).optional(),
     missingQty: z.number().int().min(0).max(1000).optional(),
@@ -52,17 +55,29 @@ export const deliveryDtoSchema = z
     resolvedAt: z.iso.datetime().optional(),
   })
   .refine((row) => row.unit === categoryUnits[row.category])
-  .refine(validDeliveryReceipt);
+  .refine(validDeliveryReceipt)
+  .refine(
+    (row) =>
+      (row.centre === undefined && row.shelter === undefined) ||
+      (row.centre?.id === row.centreId && row.shelter?.id === row.shelterId),
+  );
 const proposal = z
   .strictObject({
     ...item,
     urgency: z.enum(urgencies),
     distanceKm: z.number().finite().nonnegative().nullable(),
     reason: z.string().min(1),
+    centre: locationSchema.optional(),
+    shelter: locationSchema.optional(),
     expectedInventoryVersion: version,
     expectedRequirementVersion: version,
   })
-  .refine((row) => row.unit === categoryUnits[row.category]);
+  .refine((row) => row.unit === categoryUnits[row.category])
+  .refine(
+    (row) =>
+      (row.centre === undefined && row.shelter === undefined) ||
+      (row.centre?.id === row.centreId && row.shelter?.id === row.shelterId),
+  );
 const remaining = z
   .strictObject({
     requirementId: id,

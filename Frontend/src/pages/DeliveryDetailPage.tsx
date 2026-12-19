@@ -1,3 +1,4 @@
+import { DeliveryConnections } from "../features/maps/DeliveryConnections";
 import { DiscrepancyReview } from "../features/deliveries/DiscrepancyReview";
 import { quantityLabel } from "../features/deliveries/contracts";
 import { useState } from "react";
@@ -161,7 +162,7 @@ export default function DeliveryDetailPage() {
     <PageEntrance>
       <PageHeader
         title="Delivery details"
-        description="Follow the recorded state. Volunteer arrival is a submission for shelter verification, not verified fulfillment."
+        description="Review the delivery and complete your next action. Shelter verification confirms actual receipt."
       />
       <Link
         className="mt-4 inline-flex min-h-11 items-center underline"
@@ -178,7 +179,7 @@ export default function DeliveryDetailPage() {
           {notice}
         </p>
       )}
-      <div className="mt-5 grid gap-5 xl:grid-cols-2">
+      <div className="mt-5 grid gap-5 xl:grid-cols-[minmax(0,2fr)_minmax(18rem,1fr)]">
         {query.isFetching && !review && !row ? (
           <Card>
             <p role="status">Loading delivery…</p>
@@ -193,37 +194,12 @@ export default function DeliveryDetailPage() {
         ) : (
           row && (
             <>
-              <div className="space-y-5">
+              <div className="min-w-0 space-y-5">
                 <DeliverySummary
                   row={row}
                   base={deliveryBase(profile.role)}
                   details
                 />
-                {"centre" in row && "shelter" in row && (
-                  <Card>
-                    <h2 className="font-semibold">
-                      Authorized pickup and destination
-                    </h2>
-                    <dl className="mt-4 space-y-4 text-sm/6">
-                      <div>
-                        <dt className="font-medium">
-                          Collection centre · {row.centre.name}
-                        </dt>
-                        <dd className="mt-1 whitespace-pre-wrap break-words">
-                          {row.centre.publicAddress}
-                        </dd>
-                      </div>
-                      <div>
-                        <dt className="font-medium">
-                          Destination shelter · {row.shelter.name}
-                        </dt>
-                        <dd className="mt-1 whitespace-pre-wrap break-words">
-                          {row.shelter.publicAddress}
-                        </dd>
-                      </div>
-                    </dl>
-                  </Card>
-                )}
                 {!("createdAt" in row) && (
                   <Card>
                     <p className="text-sm/6 text-muted-foreground">
@@ -233,9 +209,8 @@ export default function DeliveryDetailPage() {
                     </p>
                   </Card>
                 )}
-                <DeliveryTimeline row={row} />
               </div>
-              <div className="space-y-5">
+              <div className="min-w-0 space-y-5">
                 <Card>
                   <h2 className="font-semibold">Next authorized action</h2>
                   {action ? (
@@ -391,6 +366,10 @@ export default function DeliveryDetailPage() {
           )
         )}
       </div>
+      {row && "createdAt" in row && row.centre && row.shelter && (
+        <DeliveryConnections key={row.id + row.state} rows={[row]} base={deliveryBase(profile.role)} history details />
+      )}
+      {row && <DeliveryTimeline row={row} />}
       {review && (
         <ActionConfirmation<DeliveryActionRequest, DeliveryDto>
           title={actionTitles[review.action]}

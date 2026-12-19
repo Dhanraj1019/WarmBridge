@@ -619,7 +619,8 @@ describe("role-specific delivery workspace", () => {
       verifiedAt: now,
     });
     routes("/volunteer/deliveries");
-    await screen.findByText("Blankets · 40 blankets");
+    await userEvent.click(await screen.findByRole("tab", { name: "History" }));
+    await screen.findByRole("list", { name: "Delivery records" });
     await userEvent.selectOptions(
       screen.getByLabelText("Delivery state"),
       "VERIFIED",
@@ -630,7 +631,7 @@ describe("role-specific delivery workspace", () => {
     await userEvent.click(
       screen.getByRole("button", { name: "Refresh deliveries" }),
     );
-    await screen.findByText("No deliveries on this page");
+    await screen.findByText("No results matching filters on this page");
     await userEvent.click(
       screen.getByRole("button", { name: "Next deliveries" }),
     );
@@ -677,7 +678,18 @@ describe("role-specific delivery workspace", () => {
       row = delivery({ state: "ASSIGNED", volunteerId: "volunteer-a" });
       const base = role === "CENTRE_MANAGER" ? "/centre" : "/shelter";
       routes(`${base}/deliveries`);
-      await screen.findByText("Blankets · 40 blankets");
+      if (role === "CENTRE_MANAGER")
+        await screen.findByRole("heading", {
+          name: "Blankets / 40 blankets allocated",
+        });
+      else {
+        await userEvent.click(
+          await screen.findByRole("tab", { name: "Incoming" }),
+        );
+        await screen.findByRole("heading", {
+          name: "Blankets / 40 blankets allocated",
+        });
+      }
       expect(
         screen.getByRole("heading", {
           name:
@@ -692,7 +704,10 @@ describe("role-specific delivery workspace", () => {
         ),
       ).toBe(false);
       expect(
-        screen.getByRole("link", { name: "View delivery" }),
+        within(screen.getByRole("list", { name: "Delivery records" })).getByRole(
+          "link",
+          { name: "View delivery" },
+        ),
       ).toHaveAttribute("href", `${base}/deliveries/delivery-a`);
       await capture(role === "CENTRE_MANAGER" ? "outgoing" : "incoming");
     },

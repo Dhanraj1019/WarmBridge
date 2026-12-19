@@ -1,3 +1,4 @@
+import { addDeliveryLocations } from "./organization-map.repository.js";
 import { GetCommand, QueryCommand } from "@aws-sdk/lib-dynamodb";
 import { documentClient } from "../config/dynamodb.js";
 import { getEnvironment } from "../config/env.js";
@@ -180,6 +181,7 @@ export async function listDeliveries(
   if (available && actor.role !== "VOLUNTEER") throw forbidden();
   if ((query.centreId || query.shelterId) && actor.role !== "ADMIN")
     throw invalidRequest();
+  if (available && query.includeLocations) throw invalidRequest();
   if (available && query.state && query.state !== "AVAILABLE")
     throw invalidRequest();
   const state = available ? "AVAILABLE" : query.state;
@@ -195,6 +197,7 @@ export async function listDeliveries(
       query.centreId ?? null,
       query.shelterId ?? null,
       query.discrepancyStatus ?? null,
+      ...(query.includeLocations ? ["locations-v1"] : []),
     ]),
   );
   const after = decodeCursor(query.cursor, scope),
@@ -278,7 +281,11 @@ export async function listDeliveries(
     ? (await Promise.all(rows.map((row) => availableDto(row, context)))).filter(
         (row) => row !== null,
       )
-    : rows.map((row) => toDeliveryDto(row, actor.role === "ADMIN"));
+    : query.includeLocations
+      ? await addDeliveryLocations(
+          rows.map((row) => toDeliveryDto(row, actor.role === "ADMIN")),
+        )
+      : rows.map((row) => toDeliveryDto(row, actor.role === "ADMIN"));
   return {
     data,
     nextCursor: result.LastEvaluatedKey

@@ -1,5 +1,6 @@
 import {
   GetCommand,
+  BatchGetCommand,
   QueryCommand,
   TransactWriteCommand,
   type TransactWriteCommandInput,
@@ -12,7 +13,9 @@ const keyOf = (item: Item) => JSON.stringify([item.PK, item.SK]);
 /** A small mocked expression evaluator, never an AWS integration-test substitute. */
 export function memoryDatabase() {
   const records = new Map<string, Item>();
-  const calls: (GetCommand | QueryCommand | TransactWriteCommand)[] = [];
+  const calls: (
+    GetCommand | QueryCommand | BatchGetCommand | TransactWriteCommand
+  )[] = [];
   const save = (item: Item) => records.set(keyOf(item), structuredClone(item));
   const read = (key: Item) => {
     const item = records.get(keyOf(key));
@@ -50,8 +53,22 @@ export function memoryDatabase() {
     failure: undefined as unknown,
     queryResult: undefined as
       undefined | { Items?: Item[]; LastEvaluatedKey?: Item },
-    send: async (command: GetCommand | QueryCommand | TransactWriteCommand) => {
+    send: async (
+      command:
+        GetCommand | QueryCommand | BatchGetCommand | TransactWriteCommand,
+    ) => {
       calls.push(command);
+      if (command instanceof BatchGetCommand)
+        return {
+          Responses: Object.fromEntries(
+            Object.entries(command.input.RequestItems!).map(
+              ([table, request]) => [
+                table,
+                (request.Keys ?? []).map((key) => read(key)).filter(Boolean),
+              ],
+            ),
+          ),
+        };
       if (command instanceof GetCommand)
         return { Item: read(command.input.Key!), $metadata: {} };
       if (command instanceof QueryCommand) {

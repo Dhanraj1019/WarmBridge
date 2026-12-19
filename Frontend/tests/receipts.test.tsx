@@ -495,9 +495,9 @@ describe("donor cancellation and receipt history", () => {
     authenticate("DONOR");
     current = received;
     routes("/donor/donations");
-    await screen.findByText(/Quantity difference: 2/);
+    await screen.findByText("2 blankets fewer than pledged");
     await capture("donor-history");
-    await userEvent.click(screen.getByRole("link", { name: pledge.id }));
+    await userEvent.click(screen.getByRole("link", { name: "View donation" }));
     await screen.findByText(/Received on/);
     expect(
       screen.queryByRole("button", { name: "Cancel pledge" }),

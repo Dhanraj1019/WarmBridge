@@ -1,0 +1,74 @@
+[
+  {
+    "scene": "loading",
+    "page": "donations",
+    "width": 375,
+    "map": "closed",
+    "overflow": false,
+    "columns": null,
+    "errors": []
+  },
+  {
+    "scene": "loading",
+    "page": "donations",
+    "width": 1440,
+    "map": "closed",
+    "overflow": false,
+    "columns": null,
+    "errors": []
+  },
+  {
+    "scene": "loading",
+    "page": "centres",
+    "width": 375,
+    "map": "closed",
+    "overflow": false,
+    "columns": null,
+    "errors": []
+  },
+  {
+    "scene": "loading",
+    "page": "centres",
+    "width": 1440,
+    "map": "closed",
+    "overflow": false,
+    "columns": null,
+    "errors": []
+  },
+  {
+    "scene": "error",
+    "page": "donations",
+    "width": 375,
+    "map": "closed",
+    "overflow": false,
+    "columns": null,
+    "errors": []
+  },
+  {
+    "scene": "error",
+    "page": "donations",
+    "width": 1440,
+    "map": "closed",
+    "overflow": false,
+    "columns": null,
+    "errors": []
+  },
+  {
+    "scene": "error",
+    "page": "centres",
+    "width": 375,
+    "map": "closed",
+    "overflow": false,
+    "columns": null,
+    "errors": []
+  },
+  {
+    "scene": "error",
+    "page": "centres",
+    "width": 1440,
+    "map": "closed",
+    "overflow": false,
+    "columns": null,
+    "errors": []
+  }
+]

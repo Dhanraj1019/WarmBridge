@@ -249,6 +249,7 @@ beforeEach(() => {
     }
     gets.push(url.pathname + url.search);
     if (url.pathname === "/me") return ok(activeProfile);
+    if (url.pathname === "/organizations") return ok([], true);
     if (url.pathname === "/inventory") return inventoryResponse();
     if (url.pathname === "/requirements") return requirementsResponse();
     if (url.pathname === "/allocations") return history(url);
@@ -304,6 +305,105 @@ describe("admin allocation workspace", () => {
       expect(writes).toHaveLength(0);
     },
   );
+  it("preserves preview, reference drafts, applied filters, pagination and selection across keyboard tabs without new writes", async () => {
+    rows = [delivery(), delivery({ id: "delivery-second", state: "ASSIGNED" })];
+    history = (url) =>
+      ok(rows, true, url.searchParams.has("cursor") ? null : "next-page");
+    routes();
+    await generatePreview();
+    const planner = screen.getByRole("tab", { name: "Allocation planner" });
+    planner.focus();
+    await userEvent.keyboard("{ArrowRight}");
+    expect(
+      screen.getByRole("tab", { name: "Confirmed allocations" }),
+    ).toHaveFocus();
+    await userEvent.selectOptions(
+      screen.getByLabelText("Delivery state"),
+      "ASSIGNED",
+    );
+    await userEvent.type(screen.getByLabelText("Centre reference"), "centre-a");
+    await userEvent.click(
+      screen.getByRole("button", { name: "Apply references" }),
+    );
+    await screen.findByRole("table", { name: "Delivery records" });
+    await userEvent.click(
+      screen.getByRole("button", { name: "Next allocations" }),
+    );
+    await waitFor(() => expect(gets.at(-1)).toContain("cursor=next-page"));
+    const table = await screen.findByRole("table", {
+      name: "Delivery records",
+    });
+    await userEvent.click(
+      within(table).getByRole("button", {
+        name: "Select delivery delivery-second",
+      }),
+    );
+    await userEvent.click(screen.getByRole("tab", { name: "Supply & demand" }));
+    await userEvent.click(
+      screen.getByRole("tab", { name: "Allocation planner" }),
+    );
+    expect(
+      screen.getByRole("button", { name: "Review proposal 1" }),
+    ).toBeVisible();
+    expect(writes).toHaveLength(1);
+    await userEvent.click(
+      screen.getByRole("tab", { name: "Confirmed allocations" }),
+    );
+    expect(screen.getByLabelText("Delivery state")).toHaveValue("ASSIGNED");
+    expect(screen.getByLabelText("Centre reference")).toHaveValue("centre-a");
+    expect(
+      within(screen.getByRole("table")).getByRole("button", {
+        name: "Select delivery delivery-second",
+      }),
+    ).toHaveAttribute("aria-pressed", "true");
+    expect(
+      screen.getByRole("button", { name: "Previous allocations" }),
+    ).toBeEnabled();
+  });
+  it("breaks summary quantities down by category instead of combining incompatible units", async () => {
+    preview.proposals.push({
+      ...proposal,
+      category: "SOCKS",
+      unit: "pair",
+      quantity: 7,
+      centreId: "other",
+    });
+    routes();
+    await generatePreview();
+    const summary = screen.getByLabelText("Preview summary");
+    expect(summary).toHaveTextContent("Blankets: 40 blankets · Socks: 7 pairs");
+    expect(summary).toHaveTextContent("Unmet demandBlankets: 20 blankets");
+  });
+  it("keeps unavailable quantities distinct from a recorded zero and long references collapsed", async () => {
+    rows = [
+      delivery({
+        id: "a".repeat(100),
+        state: "VERIFIED",
+        dispatchedQty: 30,
+        actualReceivedQty: 0,
+        missingQty: 30,
+        discrepancyStatus: "PENDING_REVIEW",
+        discrepancyReason: "Nothing received during handover",
+      }),
+    ];
+    routes();
+    await userEvent.click(
+      await screen.findByRole("tab", { name: "Confirmed allocations" }),
+    );
+    const panel = await screen.findByRole("region", {
+      name: "Selected delivery",
+    });
+    expect(panel).toHaveTextContent("0 blankets");
+    expect(
+      within(panel).getByText("Additional information").parentElement,
+    ).not.toHaveAttribute("open");
+    expect(
+      within(panel).getByRole("link", { name: "Review discrepancy" }),
+    ).toHaveAttribute("href", `/admin/deliveries/${"a".repeat(100)}`);
+    expect(
+      within(panel).queryByRole("button", { name: "Review cancellation" }),
+    ).not.toBeInTheDocument();
+  });
   it("redirects anonymous access to sign-in", async () => {
     store.dispatch(sessionActions.forget({}));
     routes();
@@ -319,7 +419,10 @@ describe("admin allocation workspace", () => {
       "BLANKET",
     );
     await generatePreview();
-    expect(await writes[0]!.json()).toEqual({ category: "BLANKET" });
+    expect(await writes[0]!.json()).toEqual({
+      category: "BLANKET",
+      includeLocations: true,
+    });
     expect(writes[0]!.headers.has("idempotency-key")).toBe(false);
     expect(
       screen.getByText("12.3 km straight-line distance"),
@@ -329,8 +432,8 @@ describe("admin allocation workspace", () => {
     ).toBeInTheDocument();
     expect(screen.getByText(/20 blanket still needed/)).toBeInTheDocument();
     expect(
-      screen.getAllByText(/CRITICAL urgency; oldest need first/),
-    ).toHaveLength(2);
+      screen.getByText(/Urgency first, then oldest need and nearest centre/),
+    ).toBeInTheDocument();
     expect(writes).toHaveLength(1);
     await capture("proposals");
   });
@@ -511,18 +614,24 @@ describe("admin allocation workspace", () => {
       delivery({ id: "verified", state: "VERIFIED" }),
     ];
     routes();
-    await screen.findByText("Delivery verified");
+    await userEvent.click(
+      screen.getByRole("tab", { name: "Confirmed allocations" }),
+    );
+    await screen.findAllByText("Verified", { selector: "span" });
     expect(
       screen.getAllByRole("button", { name: "Review cancellation" }),
     ).toHaveLength(1);
     expect(
-      screen.getByText("Assigned", { selector: "span" }),
-    ).toBeInTheDocument();
+      screen.getAllByText("Assigned", { selector: "span" }).length,
+    ).toBeGreaterThan(0);
     await capture("history");
   });
   it("confirms cancellation, sends only expectedVersion, refreshes all data and clears proposals", async () => {
     routes();
     await generatePreview();
+    await userEvent.click(
+      screen.getByRole("tab", { name: "Confirmed allocations" }),
+    );
     await userEvent.click(
       screen.getByRole("button", { name: "Review cancellation" }),
     );
@@ -556,6 +665,9 @@ describe("admin allocation workspace", () => {
       gets.slice(before).some((url) => url.startsWith("/requirements")),
     ).toBe(true);
     await capture("cancelled");
+    await userEvent.click(
+      screen.getByRole("tab", { name: "Allocation planner" }),
+    );
     await generatePreview();
     expect(writes).toHaveLength(3);
   });
@@ -563,6 +675,9 @@ describe("admin allocation workspace", () => {
     mutate = async () => failure(409, "INVALID_TRANSITION");
     routes();
     await generatePreview();
+    await userEvent.click(
+      screen.getByRole("tab", { name: "Confirmed allocations" }),
+    );
     await userEvent.click(
       screen.getByRole("button", { name: "Review cancellation" }),
     );
@@ -581,7 +696,10 @@ describe("admin allocation workspace", () => {
     history = (url) =>
       ok(rows, true, url.searchParams.has("cursor") ? null : "opaque-next");
     routes();
-    await screen.findByText("Delivery delivery-a");
+    await userEvent.click(
+      screen.getByRole("tab", { name: "Confirmed allocations" }),
+    );
+    await screen.findByRole("table", { name: "Delivery records" });
     await userEvent.click(
       screen.getByRole("button", { name: "Next allocations" }),
     );
@@ -611,6 +729,9 @@ describe("admin allocation workspace", () => {
     expect(
       await screen.findByText(/No confirmed allocations on this page/),
     ).toBeInTheDocument();
+    await userEvent.click(
+      screen.getByRole("tab", { name: "Confirmed allocations" }),
+    );
     expect(
       screen.getByRole("button", { name: "Next allocations" }),
     ).toBeEnabled();
@@ -625,6 +746,9 @@ describe("admin allocation workspace", () => {
     await screen.findByText("Allocation history could not be loaded.");
     history = () => ok([], true);
     await userEvent.click(
+      screen.getByRole("tab", { name: "Confirmed allocations" }),
+    );
+    await userEvent.click(
       screen.getByRole("button", { name: "Retry history" }),
     );
     await screen.findByText(/No confirmed allocations on this page/);
@@ -632,6 +756,9 @@ describe("admin allocation workspace", () => {
   it("manual refresh clears stale previews and performs no mutation", async () => {
     routes();
     await generatePreview();
+    await userEvent.click(
+      screen.getByRole("tab", { name: "Confirmed allocations" }),
+    );
     await userEvent.click(
       screen.getByRole("button", { name: "Refresh current records" }),
     );

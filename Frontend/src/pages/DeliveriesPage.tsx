@@ -1,3 +1,7 @@
+import { ShelterDeliveries } from "../features/shelter/ShelterDeliveries";
+import { CentreDeliveries } from "../features/centre/CentreDeliveries";
+import { VolunteerDeliveries } from "../features/volunteer/VolunteerDeliveries";
+import { DeliveryConnections } from "../features/maps/DeliveryConnections";
 import { useState } from "react";
 import { useAppSelector } from "../app/hooks";
 import {
@@ -15,7 +19,7 @@ import { Card } from "../components/ui/Card";
 import { Button } from "../components/ui/Button";
 import { Label } from "../components/ui/Label";
 import { Select } from "../components/ui/Select";
-export default function DeliveriesPage({
+function RoleDeliveriesPage({
   available = false,
 }: {
   available?: boolean;
@@ -28,7 +32,11 @@ export default function DeliveriesPage({
     refetchOnReconnect: true,
     refetchOnMountOrArgChange: true,
   };
-  const params = { ...filters, cursor: pages.at(-1) };
+  const params = {
+    ...filters,
+    ...(!available ? { includeLocations: true as const } : {}),
+    cursor: pages.at(-1),
+  };
   const availableQuery = useGetAvailableDeliveriesQuery(params, {
     ...options,
     skip: !available,
@@ -51,11 +59,11 @@ export default function DeliveriesPage({
         title={title}
         description={
           available
-            ? "Review a reserved task and explicitly claim it. Pickup is confirmed by the collection centre; arrival still requires shelter verification."
-            : "Current tasks and history in your authorized scope. Filter by state to review verified deliveries. These pages are not campaign totals."
+            ? "Choose a task to review and claim. Pickup and shelter receipt are confirmed separately."
+            : "Review your deliveries. Choose a state or category to find a task; results are limited to this page."
         }
       />
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
+      <div className="workspace-toolbar">
         <div>
           <Label htmlFor="delivery-category">Item category</Label>
           <Select
@@ -119,13 +127,9 @@ export default function DeliveriesPage({
           </Card>
         ) : (
           <>
-            {query.currentData?.data.map((row) => (
-              <DeliverySummary
-                key={row.id}
-                row={row}
-                base={deliveryBase(profile.role)}
-              />
-            ))}
+            {available ? <div className="record-grid">{availableQuery.currentData?.data.map((row) => (
+              <DeliverySummary key={row.id} row={row} base={deliveryBase(profile.role)} />
+            ))}</div> : <DeliveryConnections rows={scopedQuery.currentData?.data ?? []} base={deliveryBase(profile.role)} history={!!filters.state} />}
             {!query.currentData?.data.length && (
               <Card>
                 <h2 className="font-semibold">No deliveries on this page</h2>
@@ -162,4 +166,11 @@ export default function DeliveriesPage({
       </div>
     </PageEntrance>
   );
+}
+
+export default function DeliveriesPage({ available = false }: { available?: boolean }) {
+  const profile = useAppSelector(state => state.session.profile)!;
+  if (profile.role === "SHELTER_MANAGER" && !available) return <ShelterDeliveries />;
+  if (profile.role === "CENTRE_MANAGER" && !available) return <CentreDeliveries />;
+  return profile.role === "VOLUNTEER" && !available ? <VolunteerDeliveries /> : <RoleDeliveriesPage available={available} />;
 }

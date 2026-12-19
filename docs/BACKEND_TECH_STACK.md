@@ -536,3 +536,9 @@ Modularization also makes explicit the original walk-in origin distinction, comm
 ## Milestone 12.1 infrastructure and release
 
 Delivery discrepancy review reuses DeliveriesFunction, HTTP API JWT authorization, existing scoped DynamoDB reads/queries and transaction-only writes. Add only POST /deliveries/{id}/resolve-discrepancy and its SAM-generated Lambda invoke permission. Preserve all existing logical IDs, IAM policies, CORS/public OPTIONS, runtime Node.js 22, budgets, throttling and logs. No table/index/function/service is added. Deploy all inventory-aware backend functions before enabling the frontend; the seven-counter invariant makes old backend rollback unsafe after discrepancies are recorded. Details and manual-only deployment/live checks are in DELIVERY_DISCREPANCY_MILESTONE.md.
+
+## Milestone 13 map reads and operators
+
+The documented ADMIN-only GET /organizations is implemented in OperationsFunction. Optional delivery map projections use one bounded strongly consistent BatchGet of organization endpoints after existing role/resource filtering. OperationsFunctionRole and DeliveriesFunctionRole gain only table-scoped BatchGetItem on CAMP#*#ORG. No new service/table/index/function or runtime organization-write grant. Existing IDs, JWT, CORS, writes, budgets and Node.js 22 configuration remain. Backend redeployment is required before frontend publication.
+
+Operator configure-location.ts reuses seed target checks and defaults to dry-run. Explicit campaign/organization/version, displayed proposal and typed apply confirmation precede a conditional coordinates-only update plus immutable OPERATOR audit. Optional Nominatim suggestions require genuine approved public input and one designated workstation/account with lock/cache. No runtime geocoding or public editing endpoint. See [MAPS_LOCATION_MILESTONE.md](MAPS_LOCATION_MILESTONE.md) for exact IAM, validation, provider restrictions and manual commands.

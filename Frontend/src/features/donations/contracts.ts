@@ -14,13 +14,8 @@ export type {
   ListResponse,
   ApiResponse,
 } from "../../../../Backend/src/types/donations";
-export const publicCentreSchema = z.strictObject({
-  id: z.string().min(1),
-  name: z.string().min(1),
-  publicAddress: z.string().min(1),
-  latitude: z.number().min(-90).max(90).optional(),
-  longitude: z.number().min(-180).max(180).optional(),
-});
+import { locationSchema } from "../maps/location";
+export const publicCentreSchema = locationSchema;
 export const pledgeFormSchema = z.strictObject({
   centreId: z.string().min(1, "Choose a collection centre."),
   category: z.enum(categories, "Choose an item category."),

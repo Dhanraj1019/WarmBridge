@@ -207,3 +207,9 @@ seven records together. These temporary key files contain only non-secret lookup
 keys, never passwords or tokens. Use the existing authenticated `/me` verification
 flow to check each role after provisioning. Nothing needs to be deployed for this
 script milestone.
+
+## Milestone 13 organization coordinates
+
+configure-location.ts --help documents the operator-only extension. Default is read-only dry-run. Supply expected account, campaign winter-demo-2026, organization ID, current version and both coordinates. --apply requires the displayed typed phrase, rereads target/record and atomically updates coordinates plus audit. Existing fields and active state remain. No agent-run live changes are authorized.
+
+Optional --geocode --public-address-approved --contact-url HTTPS --output FILE requests genuine public-address suggestions only, from the single designated workstation/account with shared lock/cache. It cannot combine with --apply. Review the file, then --reviewed-result FILE --candidate INDEX starts a separate dry-run/approved save. Synthetic seed or restricted addresses require manually authorized coordinates. See [commands, IAM and provider policies](../../docs/MAPS_LOCATION_MILESTONE.md).

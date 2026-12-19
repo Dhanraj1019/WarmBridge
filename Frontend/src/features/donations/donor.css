@@ -1,0 +1,172 @@
+/* Scoped to donor history and the authenticated centre directory. */
+.donor-workspace {
+  min-width: 0;
+}
+.donor-workspace :is(h1, h2, h3, p, a, button, dd, span) {
+  overflow-wrap: anywhere;
+}
+.donor-scope {
+  font-size: 0.8125rem;
+  line-height: 1.4rem;
+  color: var(--muted-foreground);
+  margin: 0.75rem 0;
+}
+.donor-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.donor-metrics > div {
+  padding: 0.875rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--card);
+  min-width: 0;
+}
+.donor-metrics dt {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+.donor-metrics dd {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-top: 0.25rem;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.donor-history-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 1.5rem 0 0.75rem;
+}
+.donor-history-heading h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.donor-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: end;
+}
+.donor-filters > div {
+  flex: 1 1 9rem;
+  min-width: 0;
+  max-width: 14rem;
+}
+.donor-donation-card {
+  padding: 1rem;
+  display: grid;
+  gap: 0.75rem;
+}
+.donor-quantities {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: 0.75rem;
+  font-size: 0.875rem;
+}
+.donor-quantities dt {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+.donor-quantities dd {
+  margin-top: 0.25rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.donor-record-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.donor-text-link {
+  display: inline-flex;
+  gap: 0.25rem;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.donor-centre-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 0.75rem;
+}
+.donor-centre-grid > li {
+  min-width: 0;
+}
+.donor-centre-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  height: 100%;
+  padding: 1rem;
+}
+.donor-centre-card[data-selected="true"] {
+  border-color: var(--primary);
+}
+.donor-centre-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+}
+.donor-demo {
+  font-size: 0.8125rem;
+  line-height: 1.4rem;
+  padding: 0.75rem;
+  border-radius: 0.375rem;
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+.donor-centre-map > section {
+  margin-top: 0;
+  padding: 1rem;
+}
+.donor-centre-map
+  > section:has(> header button[aria-expanded="false"])
+  > :not(header) {
+  display: none;
+}
+.donor-centre-map .map-workspace-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+.donor-centre-map .map-workspace-visual {
+  order: 1;
+}
+.donor-centre-map .map-workspace-aside {
+  order: 2;
+  border: 0;
+  padding: 0;
+}
+.donor-workspace .donor-centre-map .wb-map {
+  height: 20rem;
+  min-height: 0;
+}
+@media (min-width: 640px) {
+  .donor-workspace .donor-centre-map .wb-map {
+    height: 25rem;
+  }
+}
+@media (min-width: 1280px) {
+  .donor-centre-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .donor-centre-map .map-workspace-grid {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  }
+}
+
+.donor-metrics .donor-metric-placeholder {
+  font-size: 0.8125rem;
+  line-height: 1.5rem;
+  font-weight: 400;
+}

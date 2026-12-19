@@ -1,3 +1,5 @@
+import { RecordDetails, shortReference } from "../../components/shared/RecordDetails";
+import { StatusBadge } from "../../components/shared/StatusBadge";
 import { Link } from "react-router-dom";
 import { AlertTriangle } from "lucide-react";
 import { Card } from "../../components/ui/Card";
@@ -34,12 +36,6 @@ export function RequirementSummary({
   preview?: boolean;
 }) {
   const base = admin ? "/admin/requirements" : "/shelter/requirements";
-  const colors = {
-    OPEN: "bg-info-bg text-info",
-    PARTIALLY_FULFILLED: "bg-warning-bg text-warning",
-    FULFILLED: "bg-success-bg text-success",
-    CANCELLED: "bg-neutral-bg text-neutral",
-  };
   return (
     <Card className="min-w-0 space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -48,20 +44,12 @@ export function RequirementSummary({
             {categoryLabel(row.category)}
           </h2>
           <p className="mt-1 text-xs/5 break-all text-muted-foreground">
-            Shelter: {row.shelterId}
+            Shelter: {shortReference(row.shelterId)}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <span
-            className={`rounded-full px-3 py-1 text-xs/5 font-medium ${row.urgency === "CRITICAL" ? "bg-error-bg text-error" : row.urgency === "HIGH" ? "bg-warning-bg text-warning" : "bg-neutral-bg text-neutral"}`}
-          >
-            {row.urgency[0] + row.urgency.slice(1).toLowerCase()}
-          </span>
-          <span
-            className={`rounded-full px-3 py-1 text-xs/5 font-medium ${colors[row.status]}`}
-          >
-            {requirementStatusLabels[row.status]}
-          </span>
+          <StatusBadge tone={row.urgency === "CRITICAL" ? "error" : row.urgency === "HIGH" ? "warning" : "neutral"}>{row.urgency[0] + row.urgency.slice(1).toLowerCase()}</StatusBadge>
+          <StatusBadge tone={row.status === "FULFILLED" ? "success" : row.status === "CANCELLED" ? "neutral" : "info"}>{requirementStatusLabels[row.status]}</StatusBadge>
         </div>
       </div>
       <dl className="grid grid-cols-2 gap-4 text-sm/6 sm:grid-cols-3 [&_dt]:text-xs/5 [&_dt]:text-muted-foreground [&_dd]:mt-1 [&_dd]:font-medium [&_dd]:break-words">
@@ -111,11 +99,10 @@ export function RequirementSummary({
               {row.reason || "No reason provided."}
             </p>
           </div>
-          <p className="text-xs/5 break-all text-muted-foreground">
-            Reference: {row.id} · Version {row.version}
-          </p>
+
         </>
       )}
+      {!preview && <RecordDetails items={[{ label: "Requirement reference", value: row.id }, { label: "Shelter reference", value: row.shelterId }, { label: "Record version", value: row.version }]} />}
       {!preview && (
         <div className="flex flex-wrap gap-4">
           {!details && (

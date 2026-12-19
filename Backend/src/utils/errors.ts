@@ -14,7 +14,8 @@ export class InvalidProfileError extends Error {
 }
 
 export interface DatabaseDiagnostic {
-  operation: "PutItem" | "GetItem" | "Query" | "TransactWriteItems";
+  operation:
+    "PutItem" | "GetItem" | "BatchGetItem" | "Query" | "TransactWriteItems";
   errorCode: string;
 }
 

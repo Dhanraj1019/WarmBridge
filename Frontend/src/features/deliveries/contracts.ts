@@ -1,3 +1,4 @@
+import { locationSchema } from "../maps/location";
 import { z } from "zod";
 import { deliveryDtoSchema } from "../allocations/contracts";
 import { categories, categoryUnits } from "../donations/contracts";
@@ -18,18 +19,6 @@ export type {
   DeliveryAction,
   DeliveryActionRequest,
 } from "../../../../Backend/src/types/allocations";
-const locationSchema = z
-  .strictObject({
-    id: z.string().min(1),
-    name: z.string().min(1),
-    publicAddress: z.string().min(1),
-    latitude: z.number().finite().min(-90).max(90).optional(),
-    longitude: z.number().finite().min(-180).max(180).optional(),
-  })
-  .refine(
-    (location) =>
-      (location.latitude === undefined) === (location.longitude === undefined),
-  );
 export const authorizedDeliveryDetailSchema = deliveryDtoSchema
   .safeExtend({
     centre: locationSchema.optional(),

@@ -1,8 +1,10 @@
+import { listOrganizations } from "../repositories/organization-map.repository.js";
 import type { APIGatewayProxyHandlerV2WithJWTAuthorizer } from "aws-lambda";
 import { authenticate, requireRole } from "../middleware/auth.js";
 import { listInventory } from "../repositories/inventory.repository.js";
 import {
   allocationsQuery,
+  listQuery,
   header,
   inventoryQuery,
   jsonBody,
@@ -26,6 +28,7 @@ export const lambdaHandler: APIGatewayProxyHandlerV2WithJWTAuthorizer = async (
     if (
       ![
         "GET /inventory",
+        "GET /organizations",
         "GET /allocations",
         "POST /allocations/generate",
         "POST /allocations/confirm",
@@ -39,6 +42,10 @@ export const lambdaHandler: APIGatewayProxyHandlerV2WithJWTAuthorizer = async (
       return listResponse(result.data, result.nextCursor, requestId);
     }
     requireRole(actor, ["ADMIN"]);
+    if (event.routeKey === "GET /organizations") {
+      const result = await listOrganizations(actor, listQuery(event));
+      return listResponse(result.data, result.nextCursor, requestId);
+    }
     if (event.routeKey === "GET /allocations") {
       const result = await listAllocations(actor, allocationsQuery(event));
       return listResponse(result.data, result.nextCursor, requestId);

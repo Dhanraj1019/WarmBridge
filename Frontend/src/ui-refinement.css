@@ -1,0 +1,27 @@
+.info-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem 1.25rem; font-size: .875rem; line-height: 1.5rem; }
+.info-grid dt { color: var(--muted-foreground); }
+.info-grid dd { margin-top: .125rem; font-weight: 500; overflow-wrap: anywhere; }
+.record-details { border-top: 1px solid var(--border); padding-top: .75rem; font-size: .875rem; line-height: 1.5rem; }
+.record-details summary { cursor: pointer; color: var(--muted-foreground); padding-block: .25rem; min-height: 2.75rem; display: list-item; }
+.record-details[open] > .info-grid { margin-top: .75rem; }
+.workspace-toolbar { display: grid; gap: 1rem; align-items: end; padding: 1rem; background: var(--card); border: 1px solid var(--border); border-radius: .5rem; margin-top: 1.5rem; }
+.record-grid { display: grid; gap: 1rem; }
+.delivery-picker { display: grid; gap: .5rem; grid-template-columns: minmax(0,1fr); }
+.delivery-picker button { width: 100%; min-width: 0; text-align: left; border: 1px solid var(--border); border-radius: .375rem; padding: .875rem; }
+.delivery-picker button[aria-pressed="true"] { border-color: var(--primary); background: var(--secondary); box-shadow: inset 3px 0 var(--primary); }
+.delivery-picker button:focus-visible, .record-details summary:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+.map-workspace-grid { display: grid; gap: 1.25rem; align-items: start; }
+.map-workspace-visual { min-width: 0; order: 2; }
+.map-workspace-aside { min-width: 0; order: 1; }
+.location-picker { display: flex; gap: .5rem; flex-wrap: wrap; }
+.location-picker button { min-height: 2.75rem; padding: .5rem .75rem; border: 1px solid var(--border); border-radius: .375rem; font-size: .875rem; text-align: left; }
+.location-picker button[aria-pressed="true"] { background: var(--secondary); border-color: var(--primary); }
+@media (min-width: 640px) {
+ .workspace-toolbar { grid-template-columns: repeat(auto-fit,minmax(12rem,1fr)); }
+ .record-grid, .delivery-picker { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (min-width: 1024px) {
+ .map-workspace-grid { grid-template-columns: minmax(0,1.7fr) minmax(16rem,1fr); }
+ .map-workspace-visual { order: 1; }
+ .map-workspace-aside { order: 2; border-left: 1px solid var(--border); padding-left: 1.25rem; }
+}

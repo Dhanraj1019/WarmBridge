@@ -69,6 +69,39 @@ export const deliveriesApi = api.injectEndpoints({
         key: string;
       }
     >({
+      async onQueryStarted(
+        { id, action },
+        { dispatch, getState, queryFulfilled },
+      ): Promise<void> {
+        try {
+          const result = await queryFulfilled;
+          if (action === "release") {
+            // Remove restricted locations immediately after confirmed release, before the refetch.
+            dispatch(
+              deliveriesApi.util.updateQueryData("getDelivery", id, (draft) => {
+                draft.data = result.data.data;
+              }),
+            );
+            for (const entry of api.util.selectInvalidatedBy(
+              getState() as Parameters<typeof api.util.selectInvalidatedBy>[0],
+              ["Deliveries"],
+            )) {
+              if (entry.endpointName === "getDeliveries")
+                dispatch(
+                  deliveriesApi.util.updateQueryData(
+                    "getDeliveries",
+                    entry.originalArgs as AllocationsParams,
+                    (draft) => {
+                      draft.data = draft.data.filter((row) => row.id !== id);
+                    },
+                  ),
+                );
+            }
+          }
+        } catch {
+          /* Failed/uncertain operations retain their reviewed snapshot. */
+        }
+      },
       query: ({ id, action, body, key }) => ({
         url: `/deliveries/${encodeURIComponent(id)}/${action}`,
         method: "POST",

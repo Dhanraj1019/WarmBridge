@@ -1,90 +1,64 @@
 import { quantityLabel, receiptLabel, discrepancyLabels } from "./contracts";
 import { Link } from "react-router-dom";
-import { ArrowRight, CheckCircle2, Circle, Truck } from "lucide-react";
+import { CheckCircle2, Circle } from "lucide-react";
 import { Card } from "../../components/ui/Card";
-import { categoryLabel } from "../donations/contracts";
+import { InfoGrid, RecordDetails, shortReference } from "../../components/shared/RecordDetails";
+import { StatusBadge } from "../../components/shared/StatusBadge";
 import { stateLabels } from "../allocations/contracts";
 import { requirementDate } from "../requirements/contracts";
 import type { AvailableDeliveryDto, DeliveryDto } from "./contracts";
-export function DeliverySummary({
-  row,
-  base,
-  details = false,
-}: {
-  row: AvailableDeliveryDto | DeliveryDto;
-  base: string;
-  details?: boolean;
+export function DeliveryState({ state }: { state: DeliveryDto["state"] }) {
+  return <StatusBadge tone={state === "VERIFIED" ? "success" : state === "CANCELLED" ? "neutral" : "info"}>{stateLabels[state]}</StatusBadge>;
+}
+export function deliveryLocationNames(row: Pick<AvailableDeliveryDto, "centreId" | "shelterId"> & Partial<Pick<DeliveryDto, "centre" | "shelter">>) {
+  return {
+    centre: ("centre" in row && row.centre?.name) || `Centre ${shortReference(row.centreId)}`,
+    shelter: ("shelter" in row && row.shelter?.name) || `Shelter ${shortReference(row.shelterId)}`,
+  };
+}
+export function DeliveryInfo({ row, base, details = false }: {
+  row: AvailableDeliveryDto | DeliveryDto; base: string; details?: boolean;
 }) {
-  const colors =
-    row.state === "VERIFIED"
-      ? "bg-success-bg text-success"
-      : row.state === "IN_TRANSIT" ||
-          row.state === "AWAITING_VERIFICATION" ||
-          row.state === "ASSIGNED"
-        ? "bg-info-bg text-info"
-        : "bg-neutral-bg text-neutral";
-  return (
-    <Card className="min-w-0 space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="flex items-center gap-2 font-semibold">
-          <Truck size={20} aria-hidden="true" />
-          {categoryLabel(row.category)} ·{" "}
-          {quantityLabel(row.quantity, row.unit)}
-        </h2>
-        <span className={`rounded-md px-3 py-1 text-sm font-medium ${colors}`}>
-          {stateLabels[row.state]}
-        </span>
-      </div>
-      <div className="flex flex-wrap items-center gap-2 text-sm/6">
-        <span className="break-all">Centre {row.centreId}</span>
-        <ArrowRight size={16} aria-hidden="true" />
-        <span className="break-all">Shelter {row.shelterId}</span>
-      </div>
-      <p className="break-all text-xs/5 text-muted-foreground">
-        Delivery {row.id} · version {row.version}
-      </p>
-      {"createdAt" in row && row.state === "VERIFIED" && (
-        <div className="space-y-2 text-sm/6">
-          <p className="font-medium">{receiptLabel(row)}</p>
-          <p>
-            Dispatched:{" "}
-            {quantityLabel(row.dispatchedQty ?? row.quantity, row.unit)}
-          </p>
-          <p>
-            Actual verified receipt:{" "}
-            {quantityLabel(row.actualReceivedQty ?? row.quantity, row.unit)}
-          </p>
-          <p>
-            Missing quantity: {quantityLabel(row.missingQty ?? 0, row.unit)}
-          </p>
-          <p>
-            Review status: {discrepancyLabels[row.discrepancyStatus ?? "NONE"]}
-          </p>
-          {row.discrepancyReason && (
-            <p className="whitespace-pre-wrap break-words">
-              Observation: {row.discrepancyReason}
-            </p>
-          )}
-        </div>
-      )}
-      {"urgency" in row && (
-        <p className="text-sm/6">Requirement urgency: {row.urgency}</p>
-      )}
-      {"volunteerId" in row && row.volunteerId && (
-        <p className="break-all text-sm/6">
-          Assigned volunteer reference: {row.volunteerId}
-        </p>
-      )}
-      {!details && (
-        <Link
-          className="inline-flex min-h-11 items-center underline"
-          to={`${base}/deliveries/${encodeURIComponent(row.id)}`}
-        >
-          View delivery
-        </Link>
-      )}
-    </Card>
-  );
+  const names = deliveryLocationNames(row);
+  const full = "createdAt" in row ? row : undefined;
+  const items = [
+    { label: "Collection centre", value: names.centre },
+    { label: "Destination shelter", value: names.shelter },
+    { label: "Assigned volunteer", value: full?.volunteerId ? `Volunteer ${shortReference(full.volunteerId)}` : "Unassigned" },
+    { label: "Allocated", value: quantityLabel(row.quantity, row.unit) },
+    ...(full?.dispatchedQty !== undefined || ["IN_TRANSIT", "AWAITING_VERIFICATION", "VERIFIED"].includes(row.state)
+      ? [{ label: "Dispatched", value: quantityLabel(full?.dispatchedQty ?? row.quantity, row.unit) }] : []),
+    ...(full?.state === "VERIFIED" ? [
+      { label: "Verified receipt", value: `${full.actualReceivedQty ?? full.quantity} of ${quantityLabel(full.dispatchedQty ?? full.quantity, full.unit)}` },
+      { label: "Missing quantity", value: quantityLabel(full.missingQty ?? 0, full.unit) },
+      { label: "Discrepancy", value: discrepancyLabels[full.discrepancyStatus ?? "NONE"] },
+    ] : []),
+    ...("urgency" in row ? [{ label: "Requirement urgency", value: row.urgency[0] + row.urgency.slice(1).toLowerCase() }] : []),
+  ];
+  return <div className="space-y-4" data-delivery-summary>
+    <div className="flex flex-wrap items-start justify-between gap-2">
+      <div><h2 className="text-lg/7 font-semibold">{quantityLabel(row.quantity, row.unit)}</h2>
+        <p className="mt-1 text-sm/6 text-muted-foreground">Delivery {shortReference(row.id)}</p>
+      </div><DeliveryState state={row.state} />
+    </div>
+    {full?.state === "VERIFIED" && <p className={full.missingQty ? "text-sm/6 font-medium text-warning" : "text-sm/6 font-medium text-success"}>{receiptLabel(full)}</p>}
+    <InfoGrid items={items} />
+    {full?.discrepancyReason && <p className="break-words text-sm/6"><span className="font-medium">Observation: </span>{full.discrepancyReason}</p>}
+    {full && <p className="text-sm/6 text-muted-foreground">Updated <time dateTime={full.updatedAt}>{requirementDate(full.updatedAt)} IST</time></p>}
+    {!details && <Link className="inline-flex min-h-11 items-center font-medium underline" to={`${base}/deliveries/${encodeURIComponent(row.id)}`}>
+      {row.state === "AVAILABLE" ? "Review delivery" : full?.discrepancyStatus === "PENDING_REVIEW" && base === "/admin" ? "Review discrepancy" : "View delivery"}
+    </Link>}
+    <RecordDetails items={[
+      { label: "Delivery reference", value: row.id },
+      { label: "Centre reference", value: row.centreId },
+      { label: "Shelter reference", value: row.shelterId },
+      ...(full ? [{ label: "Requirement reference", value: full.requirementId }, ...(full.volunteerId ? [{ label: "Volunteer reference", value: full.volunteerId }] : [])] : []),
+      { label: "Record version", value: row.version },
+    ]} />
+  </div>;
+}
+export function DeliverySummary(props: Parameters<typeof DeliveryInfo>[0]) {
+  return <Card className="min-w-0"><DeliveryInfo {...props} /></Card>;
 }
 export function DeliveryTimeline({
   row,
@@ -118,8 +92,8 @@ export function DeliveryTimeline({
     .filter((entry): entry is [string, string] => !!entry[1])
     .sort((a, b) => Date.parse(a[1]) - Date.parse(b[1]));
   return (
-    <Card>
-      <h2 className="font-semibold">Recorded delivery timeline</h2>
+    <details className="record-details mt-6 rounded-lg border border-border bg-card p-4 sm:p-6">
+      <summary className="font-semibold text-foreground">Recorded delivery timeline</summary>
       <ol className="mt-5 space-y-5">
         {stored.map(([label, time]) => (
           <li className="flex gap-3" key={label}>
@@ -144,6 +118,6 @@ export function DeliveryTimeline({
           records actual receipt.
         </p>
       )}
-    </Card>
+    </details>
   );
 }

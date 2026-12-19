@@ -25,8 +25,8 @@ Build a responsive, installable React web application for donors, collection cen
 | clsx / tailwind-merge | Conditional styling; shadcn utility | Recommended |
 | date-fns | Date formatting | Recommended |
 | recharts | Operational dashboard charts | Optional |
-| leaflet / react-leaflet | Collection centre and shelter maps | Optional |
-| @types/leaflet | Leaflet TypeScript definitions | Optional dev dependency |
+| leaflet / react-leaflet | M13 public centre and authorized operational connection maps | Approved M13 |
+| @types/leaflet | Leaflet TypeScript definitions | M13 dev dependency |
 | motion | Restrained UI transitions | Optional |
 | vite-plugin-pwa | Manifest and service worker | Recommended after core workflow |
 | ESLint | Linting, TypeScript and React Hooks rules | Core dev tool |
@@ -257,3 +257,9 @@ TypeScript, shadcn/ui, RTK Query and native Lambda integration are proposed defa
 Existing React/TypeScript/Tailwind/shared primitives and single RTK Query API remain. Shelter delivery details accept explicit integers 0..dispatched with valueAsNumber (empty is NaN, not zero), show shortage and require a trimmed factual reason for partial/zero receipt. Review snapshots state dispatched, actual and missing quantities; zero receipt has an explicit warning. The existing physical-count checkbox and locked same-key retry protect duplicate and uncertain submissions. Successful verification invalidates Deliveries/Allocations/Inventory/Requirements and derives fulfillment from the authoritative response/refetch.
 
 Administrator allocation history has pending/resolved discrepancy filters, actual/missing counts and review links. Delivery details expose notes and explicit reviewed write-off confirmation only to ADMIN. Resolution invalidates Deliveries/Allocations/Inventory; fulfillment is unchanged. Seven inventory counters remain distinct. Strict Zod schemas accept valid legacy inventory defaults/verified delivery DTOs while checking new conservation and receipt relationships. Logout/session isolation, imports, routing and API error handling remain. See DELIVERY_DISCREPANCY_MILESTONE.md for verification evidence and rollout.
+
+## Milestone 13 maps
+
+Approved pinned dependencies: Leaflet 1.9.4, React Leaflet 5.0.0, @types/leaflet 1.9.21. Existing RTK Query/role architecture remains. Shared source-owned maps provide lazy CSS/JS, explicit dimensions, C/S DivIcons, paired validation, bounds/refit on resize, disposed listeners, error/loading states and complete lists. Selection keeps each delivery identity even when endpoints overlap. Public runtime configuration is public/map-config.json, with no provider secrets or offline tile cache. Public centre maps retain tiles. Operational maps default to private vectors, with an exact campaign/ID/type/coordinate allowlist for the two approved Jaipur demo points. Provider responses are scoped, aborted requests ignored, and the canvas is replaced on scope changes before fitting a private viewport. Responsive viewport-based heights and a wider delivery-detail column use dashboard space without changing action forms.
+
+Existing cache invalidation/focus/manual refresh remains authoritative; confirmed release also removes exact-location caches immediately. No GPS, instant cross-user sync or road routing. Explicit Google links suppress synthetic destinations. Separate tests/browser fixtures substitute only local synthetic API/auth on an isolated server; production does not import them. See [MAPS_LOCATION_MILESTONE.md](MAPS_LOCATION_MILESTONE.md) for policies, evidence and rollout.

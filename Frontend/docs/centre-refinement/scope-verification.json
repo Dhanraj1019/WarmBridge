@@ -1,0 +1,25 @@
+{
+  "changedExistingFiles": [
+    "src/pages/DashboardPage.tsx",
+    "src/pages/DeliveriesPage.tsx"
+  ],
+  "addedFiles": [
+    "src/features/centre/centre.css",
+    "src/features/centre/CentreConnectionMap.tsx",
+    "src/features/centre/CentreDeliveries.tsx",
+    "src/features/centre/CentreDeliveryCard.tsx",
+    "src/features/centre/CentreOverview.tsx",
+    "src/features/centre/delivery-view.ts",
+    "tests/centre-workspace.test.tsx",
+    "tests/browser/centre-harness.tsx",
+    "tests/browser/centre.html",
+    "tests/browser/check-centre-before.mjs",
+    "tests/browser/check-centre-interactions.mjs",
+    "tests/browser/check-centre.mjs"
+  ],
+  "whitespaceIssues": [],
+  "unchangedOtherRoleBranches": {
+    "DashboardPage": true,
+    "DeliveriesPage": true
+  }
+}

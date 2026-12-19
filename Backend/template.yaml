@@ -385,6 +385,12 @@ Resources:
         - Version: "2012-10-17"
           Statement:
             - Effect: Allow
+              Action: dynamodb:BatchGetItem
+              Resource: !GetAtt WarmBridgeTable.Arn
+              Condition:
+                ForAllValues:StringLike:
+                  dynamodb:LeadingKeys: ["CAMP#*#ORG"]
+            - Effect: Allow
               Action: dynamodb:GetItem
               Resource: !GetAtt WarmBridgeTable.Arn
               Condition:
@@ -430,6 +436,14 @@ Resources:
                 ForAllValues:StringLike:
                   dynamodb:LeadingKeys: ["USER#*", "CAMP#*#ORG"]
       Events:
+        ListOrganizations:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /organizations
+            Method: GET
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
         GenerateAllocations:
           Type: HttpApi
           Properties:
@@ -489,6 +503,12 @@ Resources:
       Policies:
         - Version: "2012-10-17"
           Statement:
+            - Effect: Allow
+              Action: dynamodb:BatchGetItem
+              Resource: !GetAtt WarmBridgeTable.Arn
+              Condition:
+                ForAllValues:StringLike:
+                  dynamodb:LeadingKeys: ["CAMP#*#ORG"]
             - Effect: Allow
               Action: dynamodb:Query
               Resource: !GetAtt WarmBridgeTable.Arn

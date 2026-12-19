@@ -1,0 +1,279 @@
+/* Only the collection centre overview and outgoing delivery workspace. */
+.centre-workspace {
+  min-width: 0;
+}
+.centre-workspace :is(h1, h2, h3, p, a, button, span, dd, option) {
+  overflow-wrap: anywhere;
+}
+.centre-scope {
+  font-size: 0.8125rem;
+  line-height: 1.4rem;
+  color: var(--muted-foreground);
+  margin: 0.75rem 0;
+}
+.centre-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.centre-metrics > div {
+  min-width: 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 0.875rem;
+}
+.centre-metrics dt {
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+.centre-metrics dd {
+  font-size: 1.5rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  margin: 0.25rem 0;
+}
+.centre-metrics .centre-metric-placeholder {
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+.centre-metrics small {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+.centre-quick-actions {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.centre-quick-actions a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: start;
+  background: var(--secondary);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 0.875rem;
+}
+.centre-quick-actions a:hover {
+  border-color: var(--primary);
+}
+.centre-quick-actions strong {
+  font-size: 0.875rem;
+  display: block;
+}
+.centre-quick-actions span span {
+  display: block;
+  font-size: 0.8125rem;
+  line-height: 1.4rem;
+  margin-top: 0.25rem;
+  color: var(--muted-foreground);
+}
+.centre-section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+.centre-section-heading h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.centre-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 2.75rem;
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.centre-delivery-grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+.centre-delivery-grid > li {
+  min-width: 0;
+}
+.centre-delivery-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 46rem;
+  height: 100%;
+  padding: 1rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.4rem;
+}
+.centre-delivery-card[data-selected="true"] {
+  border-left: 3px solid var(--primary);
+}
+.centre-delivery-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.centre-delivery-facts dt {
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+.centre-delivery-facts dd {
+  margin-top: 0.25rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.centre-pickup-guidance {
+  padding: 0.625rem 0.75rem;
+  background: var(--secondary);
+  border-radius: 0.375rem;
+}
+.centre-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+}
+.centre-map-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 2.75rem;
+  padding: 0.25rem;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+}
+.centre-map-select[aria-pressed="true"] {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.centre-state,
+.centre-map-fallback {
+  padding: 1rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+.centre-tabs {
+  display: flex;
+  gap: 0.25rem;
+  margin: 1.25rem 0 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+.centre-tabs button {
+  flex: 1;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.625rem 0.375rem;
+  font-size: 0.8125rem;
+  border-bottom: 3px solid transparent;
+  color: var(--muted-foreground);
+}
+.centre-tabs [aria-selected="true"] {
+  background: var(--secondary);
+  border-color: var(--accent);
+  color: var(--primary);
+  font-weight: 600;
+}
+.centre-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: end;
+  padding: 1rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+.centre-toolbar > div {
+  flex: 1 1 9rem;
+  min-width: 0;
+}
+.centre-toolbar-count {
+  order: 4;
+  flex: 1 1 100%;
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+.centre-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+.centre-workspace :is(a, button):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+.centre-connection-map {
+  margin-top: 1.25rem;
+}
+.centre-connection-map > section {
+  margin-top: 0;
+  padding: 1rem;
+}
+.centre-connection-map
+  > section:has(> header button[aria-expanded="false"])
+  > :not(header) {
+  display: none;
+}
+.centre-connection-map .map-workspace-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+.centre-connection-map .map-workspace-visual {
+  order: 1;
+}
+.centre-connection-map .map-workspace-aside {
+  order: 2;
+  border: 0;
+  padding: 0;
+}
+.centre-workspace .centre-connection-map .wb-map {
+  height: 20rem;
+  min-height: 0;
+}
+@media (min-width: 640px) {
+  .centre-quick-actions a {
+    flex-direction: row;
+  }
+  .centre-metrics {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .centre-tabs button {
+    flex: initial;
+    padding-inline: 1rem;
+    font-size: 0.875rem;
+  }
+  .centre-toolbar > div {
+    flex: 0 1 11rem;
+  }
+  .centre-toolbar > button {
+    margin-left: auto;
+  }
+  .centre-workspace .centre-connection-map .wb-map {
+    height: 25rem;
+  }
+}
+@media (min-width: 1280px) {
+  .centre-toolbar-count {
+    order: 0;
+    flex: 1 1 10rem;
+  }
+  .centre-quick-actions {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .centre-connection-map .map-workspace-grid {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  }
+}

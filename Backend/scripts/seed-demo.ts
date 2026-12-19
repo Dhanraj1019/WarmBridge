@@ -212,7 +212,7 @@ function attributes(
   return result;
 }
 
-async function inspectTarget(
+export async function inspectTarget(
   options: SeedOptions,
   dependencies: SeedDependencies,
 ): Promise<TargetContext> {
@@ -843,7 +843,7 @@ export async function seedDemo(
   }
 }
 
-function createClients(): SeedDependencies["clients"] {
+export function createClients(): SeedDependencies["clients"] {
   // Operator credential provider chain only. Ignore endpoint overrides from shared config.
   const options = { region: TARGET.region, ignoreConfiguredEndpointUrls: true };
   return {
@@ -857,7 +857,7 @@ function createClients(): SeedDependencies["clients"] {
   };
 }
 
-async function confirm(phrase: string): Promise<boolean> {
+export async function confirm(phrase: string): Promise<boolean> {
   requireCondition(
     process.stdin.isTTY && process.stdout.isTTY,
     "Apply requires an interactive local terminal.",

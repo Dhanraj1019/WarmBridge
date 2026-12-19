@@ -15,6 +15,7 @@ import { urgencySchema } from "./requirement.js";
 export const deliveryStateSchema = z.enum(deliveryStates);
 export const generateAllocationSchema = z.strictObject({
   category: categorySchema.optional(),
+  includeLocations: z.literal(true).optional(),
 });
 export const confirmAllocationSchema = z.strictObject({
   centreId: domainIdSchema,

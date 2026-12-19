@@ -328,12 +328,12 @@ describe("history, detail and cache", () => {
   it("renders history quantities, status, centre and donation detail", async () => {
     routes("/donor/donations");
     expect(
-      await screen.findByRole("link", { name: donation.id }),
+      await screen.findByRole("link", { name: "View donation" }),
     ).toBeVisible();
     await capture("history");
     expect(screen.getByText("10 blankets")).toBeVisible();
-    expect(screen.getByText("0 blankets")).toBeVisible();
-    await userEvent.click(screen.getByRole("link", { name: donation.id }));
+    expect(screen.getAllByText("Awaiting receipt").length).toBeGreaterThan(0);
+    await userEvent.click(screen.getByRole("link", { name: "View donation" }));
     expect(
       await screen.findByRole("heading", { name: "Donation details" }),
     ).toBeVisible();
@@ -373,7 +373,7 @@ describe("history, detail and cache", () => {
     await userEvent.click(
       screen.getByRole("button", { name: "Next donations" }),
     );
-    await screen.findByRole("link", { name: donation.id });
+    await screen.findByRole("link", { name: "View donation" });
     expect(
       mockFetch.mock.calls.some(([request]) => {
         const url = new URL((request as Request).url);

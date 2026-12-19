@@ -1,3 +1,4 @@
+import { locationDto } from "../repositories/organization-map.repository.js";
 import { randomUUID } from "node:crypto";
 import { getEnvironment } from "../config/env.js";
 import {
@@ -79,8 +80,19 @@ export async function generateAllocations(actor: Actor, raw: unknown) {
   const filter = validateRequest(generateAllocationSchema, raw);
   const inputs = await loadAllocationInputs();
   try {
+    const plan = planAllocations({ ...inputs, ...filter });
+    const organizations = new Map(
+      inputs.organizations.map((org) => [org.id, org]),
+    );
     return {
-      ...planAllocations({ ...inputs, ...filter }),
+      ...plan,
+      proposals: filter.includeLocations
+        ? plan.proposals.map((row) => ({
+            ...row,
+            centre: locationDto(organizations.get(row.centreId)!),
+            shelter: locationDto(organizations.get(row.shelterId)!),
+          }))
+        : plan.proposals,
       generatedAt: new Date().toISOString(),
     };
   } catch (error) {

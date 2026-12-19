@@ -1,11 +1,15 @@
 import {
-  quantityLabel,
-  receiptLabel,
-  discrepancyLabels,
-} from "../features/deliveries/contracts";
+  RecordDetails,
+  shortReference,
+} from "../components/shared/RecordDetails";
+import { deliveryLocationNames } from "../features/deliveries/DeliverySummary";
+import { OrganizationOverview } from "../features/maps/OrganizationOverview";
+import { AllocationHistory } from "../features/allocations/AllocationHistory";
+import "../features/allocations/allocations.css";
+import { ProposalMap } from "../features/maps/ProposalMap";
+import { quantityLabel } from "../features/deliveries/contracts";
 import { useState } from "react";
-import { Link } from "react-router-dom";
-import { ArrowRight, Boxes, Route } from "lucide-react";
+import { ArrowRight, Boxes, Route, RefreshCw } from "lucide-react";
 import { useAppDispatch } from "../app/hooks";
 import { PageEntrance } from "../components/shared/PageEntrance";
 import { PageHeader } from "../components/shared/PageHeader";
@@ -86,7 +90,7 @@ function SupplyDemand({ category }: { category?: Category }) {
       <Card>
         <h2 className="flex items-center gap-2 font-semibold">
           <Boxes size={20} aria-hidden="true" />
-          Available inventory
+          Collection centres & available supply
         </h2>
         <p className="mt-2 text-sm/6 text-muted-foreground">
           Current page only, up to 25 evaluated records. Quantities are
@@ -112,7 +116,7 @@ function SupplyDemand({ category }: { category?: Category }) {
                   key={`${row.centreId}-${row.category}`}
                 >
                   <p className="break-words font-medium">
-                    Centre {row.centreId}
+                    Centre {shortReference(row.centreId)}
                   </p>
                   {categoryLabel(row.category)} · {row.available} {row.unit}{" "}
                   available
@@ -140,7 +144,7 @@ function SupplyDemand({ category }: { category?: Category }) {
         )}
       </Card>
       <Card>
-        <h2 className="font-semibold">Unallocated shelter demand</h2>
+        <h2 className="font-semibold">Shelter requirements & unmet demand</h2>
         <p className="mt-2 text-sm/6 text-muted-foreground">
           Current page only, up to 25 evaluated records. Active commitments and
           verified deliveries are already deducted.
@@ -162,12 +166,13 @@ function SupplyDemand({ category }: { category?: Category }) {
               {demand.currentData?.data.map((row) => (
                 <li key={row.id} className="py-3 text-sm/6">
                   <p className="break-words font-medium">
-                    Shelter {row.shelterId} · {row.urgency}
+                    Shelter {shortReference(row.shelterId)} ·{" "}
+                    {row.urgency[0] + row.urgency.slice(1).toLowerCase()}
                   </p>
                   {categoryLabel(row.category)} · {row.unallocatedNeed}{" "}
                   {row.unit} unallocated
                   <p className="break-words text-muted-foreground">
-                    Requirement {row.id}
+                    Requirement {shortReference(row.id)}
                   </p>
                 </li>
               ))}
@@ -196,24 +201,75 @@ function SupplyDemand({ category }: { category?: Category }) {
   );
 }
 function Journey({ row }: { row: AllocationProposal | DeliveryDto }) {
+  const names = deliveryLocationNames(row);
   return (
-    <>
-      <div className="flex flex-wrap items-center gap-2 text-sm/6">
-        <span className="break-all">Centre {row.centreId}</span>
+    <div className="space-y-2">
+      <h3 className="text-base/6 font-semibold">
+        {categoryLabel(row.category)} · {quantityLabel(row.quantity, row.unit)}
+      </h3>
+      <p className="flex flex-wrap items-center gap-2 text-sm/6">
+        <span>{names.centre}</span>
         <ArrowRight size={16} aria-hidden="true" />
-        <span className="break-all">Shelter {row.shelterId}</span>
-      </div>
-      <p className="mt-2 font-semibold">
-        {row.quantity} {row.unit} · {categoryLabel(row.category)}
+        <span>{names.shelter}</span>
       </p>
-      <p className="mt-1 break-all text-sm/6 text-muted-foreground">
-        Requirement {row.requirementId}
-      </p>
-    </>
+      <RecordDetails
+        items={[
+          { label: "Requirement reference", value: row.requirementId },
+          { label: "Centre reference", value: row.centreId },
+          { label: "Shelter reference", value: row.shelterId },
+        ]}
+      />
+    </div>
+  );
+}
+function PreviewSummary({ preview }: { preview: AllocationPreview }) {
+  function breakdown(
+    rows: { category: Category; quantity: number; unit: string }[],
+  ) {
+    const groups = new Map<Category, { quantity: number; unit: string }>();
+    for (const row of rows)
+      groups.set(row.category, {
+        quantity: (groups.get(row.category)?.quantity ?? 0) + row.quantity,
+        unit: row.unit,
+      });
+    return groups.size
+      ? [...groups]
+          .map(
+            ([category, value]) =>
+              `${categoryLabel(category)}: ${quantityLabel(value.quantity, value.unit)}`,
+          )
+          .join(" · ")
+      : "None";
+  }
+  return (
+    <div className="allocation-metrics" aria-label="Preview summary">
+      <Card>
+        <p className="text-sm text-muted-foreground">Proposed allocations</p>
+        <p className="mt-2 text-2xl font-semibold">
+          {preview.proposals.length}
+        </p>
+      </Card>
+      <Card>
+        <p className="text-sm text-muted-foreground">Proposed quantity</p>
+        <p className="mt-2 font-semibold">{breakdown(preview.proposals)}</p>
+      </Card>
+      <Card>
+        <p className="text-sm text-muted-foreground">Unmet demand</p>
+        <p className="mt-2 font-semibold">
+          {breakdown(preview.remainingUnallocated)}
+        </p>
+      </Card>
+    </div>
   );
 }
 export default function AllocationsPage() {
   const dispatch = useAppDispatch();
+  const [tab, setTab] = useState("planner");
+  const tabs = [
+    ["planner", "Allocation planner"],
+    ["confirmed", "Confirmed allocations"],
+    ["supply", "Supply & demand"],
+  ];
   const [category, setCategory] = useState<Category>(),
     [preview, setPreview] = useState<AllocationPreview>(),
     [notice, setNotice] = useState(""),
@@ -230,6 +286,7 @@ export default function AllocationsPage() {
   const history = useGetAllocationsQuery(
     {
       ...filters,
+      includeLocations: true,
       category,
       cursor: pages.at(-1),
     },
@@ -255,7 +312,15 @@ export default function AllocationsPage() {
   async function generatePreview() {
     clearPreview("");
     try {
-      setPreview((await generate(category ? { category } : {}).unwrap()).data);
+      setPreview(
+        (
+          await generate(
+            category
+              ? { category, includeLocations: true }
+              : { includeLocations: true },
+          ).unwrap()
+        ).data,
+      );
     } catch (error) {
       setPreviewError(allocationError(error, true));
     }
@@ -270,326 +335,205 @@ export default function AllocationsPage() {
       }
     : undefined;
   return (
-    <PageEntrance>
+    <PageEntrance className="allocations-workspace">
       <PageHeader
-        title="Allocation workspace"
-        description="Match available supplies to shelter needs. Review one proposal at a time; confirmation reserves stock and creates an unclaimed delivery task."
+        title="Allocations"
+        description="Match supplies to shelter needs and manage confirmed deliveries."
       />
-      <div className="mt-6 flex flex-wrap items-end gap-4">
-        <div className="w-full sm:w-64">
-          <Label htmlFor="allocation-category">Item category</Label>
-          <Select
-            id="allocation-category"
-            disabled={generating}
-            value={category ?? ""}
-            onChange={(event) => {
-              setCategory((event.target.value as Category) || undefined);
-              setPages([]);
-              clearPreview(
-                "Category changed. Generate a new preview when ready.",
-              );
-            }}
+      <div
+        role="tablist"
+        aria-label="Allocation workspace"
+        className="allocation-tabs"
+        onKeyDown={(event) => {
+          const index = tabs.findIndex(([id]) => id === tab);
+          const next =
+            event.key === "ArrowRight"
+              ? (index + 1) % tabs.length
+              : event.key === "ArrowLeft"
+                ? (index + tabs.length - 1) % tabs.length
+                : event.key === "Home"
+                  ? 0
+                  : event.key === "End"
+                    ? tabs.length - 1
+                    : -1;
+          if (next < 0) return;
+          event.preventDefault();
+          setTab(tabs[next][0]);
+          document.getElementById(`allocation-tab-${tabs[next][0]}`)?.focus();
+        }}
+      >
+        {tabs.map(([id, label]) => (
+          <button
+            key={id}
+            id={`allocation-tab-${id}`}
+            role="tab"
+            aria-selected={tab === id}
+            aria-controls={`allocation-panel-${id}`}
+            tabIndex={tab === id ? 0 : -1}
+            onClick={() => setTab(id)}
           >
-            <option value="">All categories</option>
-            {categories.map((value) => (
-              <option value={value} key={value}>
-                {categoryLabel(value)}
-              </option>
-            ))}
-          </Select>
-        </div>
-        <Button disabled={generating} onClick={() => void generatePreview()}>
-          <Route size={18} aria-hidden="true" />
-          {generating ? "Generating preview…" : "Generate allocation preview"}
-        </Button>
+            {label}
+          </button>
+        ))}
       </div>
-      <SupplyDemand key={category ?? "all"} category={category} />
       {notice && (
-        <p
-          role="status"
-          className="mt-6 rounded-md border border-border bg-secondary p-4 text-sm/6"
-        >
+        <p role="status" className="allocation-notice">
           {notice}
         </p>
       )}
       <section
-        aria-label="Allocation proposals"
-        className="mt-8 space-y-4"
-        aria-busy={generating}
+        role="tabpanel"
+        id="allocation-panel-planner"
+        aria-labelledby="allocation-tab-planner"
+        hidden={tab !== "planner"}
+        tabIndex={0}
       >
-        <h2 className="text-xl font-semibold">Proposed allocations</h2>
-        <p className="text-sm/6 text-muted-foreground">
-          Urgency first, then oldest need; nearer centres are preferred using
-          straight-line distance. Preview generation changes no stock.
-          Confirmation always checks current records.
-        </p>
-        {generating && (
-          <Card>
-            <p role="status">
-              Reading campaign inventory, requirements and organizations…
-            </p>
-          </Card>
-        )}
-        {previewError && (
-          <Card>
-            <p role="alert">{previewError}</p>
-          </Card>
-        )}
-        {!preview && !generating && !previewError && (
-          <Card>
-            <p>Generate a preview to see eligible matches and unmet demand.</p>
-          </Card>
-        )}
-        {preview && (
-          <>
-            <p className="text-sm/6 text-muted-foreground">
-              Generated {requirementDate(preview.generatedAt)} IST. Confirming
-              any proposal clears this entire snapshot.
-            </p>
-            {!preview.proposals.length && (
-              <Card>
-                <h3 className="font-semibold">No eligible matches</h3>
-                <p className="mt-2 text-sm/6">
-                  There may be insufficient available stock or no eligible
-                  unallocated requirements. Review supply and demand before
-                  replanning.
-                </p>
-              </Card>
-            )}
-            {preview.proposals.map((row, index) => (
-              <Card key={`${row.requirementId}-${row.centreId}`}>
-                <Journey row={row} />
-                <p className="mt-3 text-sm/6">Urgency: {row.urgency}</p>
-                <p className="text-sm/6">
-                  {row.distanceKm === null
-                    ? "Straight-line distance unavailable"
-                    : `${row.distanceKm.toFixed(1)} km straight-line distance`}
-                </p>
-                <p className="mt-2 text-sm/6 text-muted-foreground">
-                  {row.reason}
-                </p>
-                <Button
-                  className="mt-4"
-                  aria-label={`Review proposal ${index + 1}`}
-                  onClick={() => setSelected(row)}
-                >
-                  Review proposal
-                </Button>
-              </Card>
-            ))}
-            <Card>
-              <h3 className="font-semibold">
-                Remaining unmet demand after this preview
-              </h3>
-              {preview.remainingUnallocated.length ? (
-                <ul className="mt-3 space-y-3">
-                  {preview.remainingUnallocated.map((row) => (
-                    <li
-                      className="break-words text-sm/6"
-                      key={row.requirementId}
-                    >
-                      Shelter {row.shelterId} · {categoryLabel(row.category)} ·{" "}
-                      {row.quantity} {row.unit} still needed
-                      <span className="block text-muted-foreground">
-                        Requirement {row.requirementId}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="mt-2 text-sm/6">
-                  All eligible demand can be covered by these proposals. Stock
-                  remains unreserved until each proposal is confirmed.
-                </p>
-              )}
-            </Card>
-          </>
-        )}
-      </section>
-      <section aria-label="Allocation history" className="mt-10 space-y-4">
-        <h2 className="text-xl font-semibold">Confirmed allocation history</h2>
-        <p className="text-sm/6 text-muted-foreground">
-          Actual delivery records, ordered by stable delivery ID. Each page
-          evaluates up to 25 records before filters; empty pages may have a
-          continuation.
-        </p>
-        <form
-          className="grid items-end gap-4 sm:grid-cols-2 xl:grid-cols-4"
-          onSubmit={(event) => {
-            event.preventDefault();
-            setFilters({
-              ...filters,
-              ...{
-                centreId: references.centreId.trim() || undefined,
-                shelterId: references.shelterId.trim() || undefined,
-              },
-            });
-            setPages([]);
-          }}
-        >
-          <div>
-            <Label htmlFor="discrepancy-filter">
-              Discrepancy review status
-            </Label>
+        <div className="allocation-planner-toolbar">
+          <div className="w-full sm:w-64">
+            <Label htmlFor="allocation-category">Item category</Label>
             <Select
-              id="discrepancy-filter"
-              value={filters.discrepancyStatus ?? ""}
+              id="allocation-category"
+              disabled={generating}
+              value={category ?? ""}
               onChange={(event) => {
-                setFilters({
-                  ...filters,
-                  discrepancyStatus: (event.target.value ||
-                    undefined) as AllocationsParams["discrepancyStatus"],
-                });
+                setCategory((event.target.value as Category) || undefined);
                 setPages([]);
+                clearPreview(
+                  "Category changed. Generate a new preview when ready.",
+                );
               }}
             >
-              <option value="">All review statuses</option>
-              <option value="PENDING_REVIEW">Pending discrepancies</option>
-              <option value="RESOLVED">Resolved discrepancies</option>
-            </Select>
-          </div>
-          <div>
-            <Label htmlFor="allocation-state">Delivery state</Label>
-            <Select
-              id="allocation-state"
-              value={filters.state ?? ""}
-              onChange={(event) => {
-                setFilters({
-                  ...filters,
-                  state:
-                    (event.target.value as DeliveryDto["state"]) || undefined,
-                });
-                setPages([]);
-              }}
-            >
-              <option value="">All states</option>
-              {deliveryStates.map((state) => (
-                <option key={state} value={state}>
-                  {stateLabels[state]}
+              <option value="">All categories</option>
+              {categories.map((value) => (
+                <option value={value} key={value}>
+                  {categoryLabel(value)}
                 </option>
               ))}
             </Select>
           </div>
-          <div>
-            <Label htmlFor="allocation-centre">Centre reference</Label>
-            <Input
-              id="allocation-centre"
-              value={references.centreId}
-              maxLength={128}
-              pattern="[A-Za-z0-9][A-Za-z0-9_-]*"
-              onChange={(event) =>
-                setReferences({ ...references, centreId: event.target.value })
-              }
-            />
+          <Button disabled={generating} onClick={() => void generatePreview()}>
+            <Route size={18} aria-hidden="true" />
+            {generating ? "Generating preview…" : "Generate allocation preview"}
+          </Button>
+        </div>
+        {preview && (
+          <div className="mt-4">
+            <PreviewSummary preview={preview} />
           </div>
-          <div>
-            <Label htmlFor="allocation-shelter">Shelter reference</Label>
-            <Input
-              id="allocation-shelter"
-              value={references.shelterId}
-              maxLength={128}
-              pattern="[A-Za-z0-9][A-Za-z0-9_-]*"
-              onChange={(event) =>
-                setReferences({ ...references, shelterId: event.target.value })
-              }
-            />
-          </div>
-          <Button type="submit">Apply references</Button>
-        </form>
-        {history.isFetching ? (
-          <Card>
-            <p role="status">Loading allocation history…</p>
-          </Card>
-        ) : history.isError ? (
-          <Card>
-            <p role="alert">Allocation history could not be loaded.</p>
-            <Button className="mt-3" onClick={() => void history.refetch()}>
-              Retry history
-            </Button>
-          </Card>
-        ) : (
-          <>
-            {history.currentData?.data.map((row) => (
-              <Card key={row.id}>
-                <div className="flex flex-wrap justify-between gap-3">
-                  <p className="break-all text-sm/6 text-muted-foreground">
-                    Delivery {row.id}
+        )}
+        <section
+          aria-label="Allocation proposals"
+          className="mt-5 space-y-4"
+          aria-busy={generating}
+        >
+          <h2 className="text-xl font-semibold">Proposed allocations</h2>
+          <p className="text-sm/6 text-muted-foreground">
+            Urgency first, then oldest need and nearest centre. A preview does
+            not reserve stock; confirmation checks current records.
+          </p>
+          {generating && (
+            <Card>
+              <p role="status">
+                Reading campaign inventory, requirements and organizations…
+              </p>
+            </Card>
+          )}
+          {previewError && (
+            <Card>
+              <p role="alert">{previewError}</p>
+            </Card>
+          )}
+          {!preview && !generating && !previewError && (
+            <Card>
+              <p>
+                Generate a preview to see eligible matches and unmet demand.
+              </p>
+            </Card>
+          )}
+          {preview && (
+            <>
+              <p className="text-sm/6 text-muted-foreground">
+                Generated {requirementDate(preview.generatedAt)} IST. Confirming
+                any proposal clears this entire snapshot.
+              </p>
+              {!preview.proposals.length && (
+                <Card>
+                  <h3 className="font-semibold">No eligible matches</h3>
+                  <p className="mt-2 text-sm/6">
+                    There may be insufficient available stock or no eligible
+                    unallocated requirements. Review supply and demand before
+                    replanning.
                   </p>
-                  <span className="rounded-md bg-secondary px-3 py-1 text-sm font-medium">
-                    {stateLabels[row.state]}
-                  </span>
-                </div>
-                <div className="mt-3">
-                  <Journey row={row} />
-                </div>
-                <p className="mt-3 text-sm/6 text-muted-foreground">
-                  Updated {requirementDate(row.updatedAt)} IST · version{" "}
-                  {row.version}
-                </p>
-                {row.state === "VERIFIED" && (
-                  <div className="mt-3 space-y-1 text-sm/6">
-                    <p>{receiptLabel(row)}</p>
-                    <p>
-                      Dispatched:{" "}
-                      {quantityLabel(
-                        row.dispatchedQty ?? row.quantity,
-                        row.unit,
-                      )}{" "}
-                      ? Actual received:{" "}
-                      {quantityLabel(
-                        row.actualReceivedQty ?? row.quantity,
-                        row.unit,
-                      )}
+                </Card>
+              )}
+              <div className="allocation-proposals">
+                {preview.proposals.map((row, index) => (
+                  <Card key={`${row.requirementId}-${row.centreId}`}>
+                    <Journey row={row} />
+                    <p className="mt-3 text-sm/6">
+                      Urgency:{" "}
+                      {row.urgency[0] + row.urgency.slice(1).toLowerCase()}
                     </p>
-                    <p>
-                      Missing: {quantityLabel(row.missingQty ?? 0, row.unit)} ?{" "}
-                      {discrepancyLabels[row.discrepancyStatus ?? "NONE"]}
+                    <p className="text-sm/6">
+                      {row.distanceKm === null
+                        ? "Straight-line distance unavailable"
+                        : `${row.distanceKm.toFixed(1)} km straight-line distance`}
                     </p>
-                    {row.discrepancyReason && (
-                      <p className="break-words whitespace-pre-wrap">
-                        Observation: {row.discrepancyReason}
-                      </p>
-                    )}
-                  </div>
-                )}
-                {row.state === "AVAILABLE" && row.volunteerId === undefined && (
-                  <Button
-                    className="mt-4"
-                    variant="secondary"
-                    onClick={() => setCancelling(row)}
-                  >
-                    Review cancellation
-                  </Button>
-                )}
-                <Link
-                  className="mt-3 flex min-h-11 w-fit items-center underline"
-                  to={`/admin/deliveries/${encodeURIComponent(row.id)}`}
-                >
-                  {row.discrepancyStatus === "PENDING_REVIEW"
-                    ? "Review discrepancy"
-                    : "View delivery"}
-                </Link>
-              </Card>
-            ))}
-            {!history.currentData?.data.length && (
+
+                    <Button
+                      className="mt-4"
+                      aria-label={`Review proposal ${index + 1}`}
+                      onClick={() => setSelected(row)}
+                    >
+                      Review proposal
+                    </Button>
+                  </Card>
+                ))}
+              </div>
               <Card>
-                <p>
-                  No confirmed allocations on this page. Check the next page if
-                  available.
-                </p>
+                <h3 className="font-semibold">
+                  Remaining unmet demand after this preview
+                </h3>
+                {preview.remainingUnallocated.length ? (
+                  <ul className="mt-3 space-y-3">
+                    {preview.remainingUnallocated.map((row) => (
+                      <li
+                        className="break-words text-sm/6"
+                        key={row.requirementId}
+                      >
+                        Shelter {shortReference(row.shelterId)} ·{" "}
+                        {categoryLabel(row.category)} · {row.quantity}{" "}
+                        {row.unit} still needed
+                        <span className="block text-muted-foreground">
+                          Requirement {shortReference(row.requirementId)}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="mt-2 text-sm/6">
+                    All eligible demand can be covered by these proposals. Stock
+                    remains unreserved until each proposal is confirmed.
+                  </p>
+                )}
               </Card>
-            )}
-            <Pages
-              name="allocations"
-              hasPrevious={!!pages.length}
-              hasNext={!!history.currentData?.meta.nextCursor}
-              previous={() => setPages(pages.slice(0, -1))}
-              next={() =>
-                setPages([...pages, history.currentData!.meta.nextCursor!])
-              }
-            />
+            </>
+          )}
+        </section>
+      </section>
+      <section
+        role="tabpanel"
+        id="allocation-panel-confirmed"
+        aria-labelledby="allocation-tab-confirmed"
+        hidden={tab !== "confirmed"}
+        tabIndex={0}
+      >
+        <section aria-label="Allocation history" className="mt-5 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="text-xl font-semibold">Delivery history</h2>
             <Button
-              variant="quiet"
+              variant="secondary"
+              disabled={history.isFetching}
               onClick={() => {
                 clearPreview(
                   "Records refreshed. Generate a new preview to replan.",
@@ -603,10 +547,152 @@ export default function AllocationsPage() {
                 );
               }}
             >
+              <RefreshCw size={16} aria-hidden="true" />
               Refresh current records
             </Button>
-          </>
-        )}
+          </div>
+          <p className="text-sm/6 text-muted-foreground">
+            Select a delivery to review its status or discrepancy. Results cover
+            this page only; more records may be available.
+          </p>
+          <form
+            className="allocation-filters"
+            onSubmit={(event) => {
+              event.preventDefault();
+              setFilters({
+                ...filters,
+                ...{
+                  centreId: references.centreId.trim() || undefined,
+                  shelterId: references.shelterId.trim() || undefined,
+                },
+              });
+              setPages([]);
+            }}
+          >
+            <div>
+              <Label htmlFor="discrepancy-filter">
+                Discrepancy review status
+              </Label>
+              <Select
+                id="discrepancy-filter"
+                value={filters.discrepancyStatus ?? ""}
+                onChange={(event) => {
+                  setFilters({
+                    ...filters,
+                    discrepancyStatus: (event.target.value ||
+                      undefined) as AllocationsParams["discrepancyStatus"],
+                  });
+                  setPages([]);
+                }}
+              >
+                <option value="">All review statuses</option>
+                <option value="PENDING_REVIEW">Pending discrepancies</option>
+                <option value="RESOLVED">Resolved discrepancies</option>
+              </Select>
+            </div>
+            <div>
+              <Label htmlFor="allocation-state">Delivery state</Label>
+              <Select
+                id="allocation-state"
+                value={filters.state ?? ""}
+                onChange={(event) => {
+                  setFilters({
+                    ...filters,
+                    state:
+                      (event.target.value as DeliveryDto["state"]) || undefined,
+                  });
+                  setPages([]);
+                }}
+              >
+                <option value="">All states</option>
+                {deliveryStates.map((state) => (
+                  <option key={state} value={state}>
+                    {stateLabels[state]}
+                  </option>
+                ))}
+              </Select>
+            </div>
+            <div>
+              <Label htmlFor="allocation-centre">Centre reference</Label>
+              <Input
+                id="allocation-centre"
+                value={references.centreId}
+                maxLength={128}
+                pattern="[A-Za-z0-9][A-Za-z0-9_-]*"
+                onChange={(event) =>
+                  setReferences({ ...references, centreId: event.target.value })
+                }
+              />
+            </div>
+            <div>
+              <Label htmlFor="allocation-shelter">Shelter reference</Label>
+              <Input
+                id="allocation-shelter"
+                value={references.shelterId}
+                maxLength={128}
+                pattern="[A-Za-z0-9][A-Za-z0-9_-]*"
+                onChange={(event) =>
+                  setReferences({
+                    ...references,
+                    shelterId: event.target.value,
+                  })
+                }
+              />
+            </div>
+            <Button type="submit">Apply references</Button>
+          </form>
+          {history.isFetching ? (
+            <Card>
+              <p role="status">Loading allocation history…</p>
+            </Card>
+          ) : history.isError ? (
+            <Card>
+              <p role="alert">Allocation history could not be loaded.</p>
+              <Button className="mt-3" onClick={() => void history.refetch()}>
+                Retry history
+              </Button>
+            </Card>
+          ) : (
+            <>
+              <AllocationHistory
+                rows={history.currentData?.data ?? []}
+                onReviewCancellation={setCancelling}
+                pagination={
+                  <Pages
+                    name="allocations"
+                    hasPrevious={!!pages.length}
+                    hasNext={!!history.currentData?.meta.nextCursor}
+                    previous={() => setPages(pages.slice(0, -1))}
+                    next={() =>
+                      setPages([
+                        ...pages,
+                        history.currentData!.meta.nextCursor!,
+                      ])
+                    }
+                  />
+                }
+              />
+              {!history.currentData?.data.length && (
+                <Card>
+                  <p>
+                    No confirmed allocations on this page. Check the next page
+                    if available.
+                  </p>
+                </Card>
+              )}
+            </>
+          )}
+        </section>
+      </section>
+      <section
+        role="tabpanel"
+        id="allocation-panel-supply"
+        aria-labelledby="allocation-tab-supply"
+        hidden={tab !== "supply"}
+        tabIndex={0}
+      >
+        <SupplyDemand key={category ?? "all"} category={category} />
+        <OrganizationOverview />
       </section>
       {selected && body && (
         <ActionConfirmation<ConfirmAllocationRequest, DeliveryDto>
@@ -625,6 +711,12 @@ export default function AllocationsPage() {
           reviewAfterError={allocationRejection}
         >
           <Journey row={selected} />
+          <details className="record-details">
+            <summary>Proposed allocation locations &amp; map</summary>
+            <div className="allocation-review-content">
+              <ProposalMap proposal={selected} />
+            </div>
+          </details>
           <p className="text-sm/6">
             This reserves {selected.quantity} {selected.unit}, increases the
             requirement’s active commitment and creates one available delivery

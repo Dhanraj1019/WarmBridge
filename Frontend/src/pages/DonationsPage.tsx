@@ -10,7 +10,9 @@ import {
   categoryLabel,
   donationStatuses,
 } from "../features/donations/contracts";
-import { DonationSummary } from "../features/donations/DonationSummary";
+import { DonorDonationCard } from "../features/donations/DonorDonationCard";
+import "../features/donations/donor.css";
+import { RefreshCw, Plus } from "lucide-react";
 import { PageHeader } from "../components/shared/PageHeader";
 import { PageEntrance } from "../components/shared/PageEntrance";
 import { Card } from "../components/ui/Card";
@@ -24,17 +26,64 @@ export default function DonationsPage() {
   const query = useGetDonationsQuery({ ...filters, cursor: cursors.at(-1) });
   const centres = useGetCollectionCentresQuery({ limit: 50 });
   return (
-    <PageEntrance>
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <PageHeader
-          title="My donations"
-          description="Your pledges and confirmed receipts, with quantities kept separate."
-        />
-        <Link className={buttonStyles()} to="/donor/donate">
-          New pledge
-        </Link>
+    <PageEntrance className="donor-workspace">
+      <PageHeader
+        title="My donations"
+        description="Track your contributions and their receipt status."
+      />
+      <p className="donor-scope">
+        Counts on this page, with current filters applied.
+      </p>
+      <dl className="donor-metrics" aria-label="Donation summary on this page">
+        {[
+          ["Donations", query.currentData?.data.length],
+          [
+            "Awaiting receipt",
+            query.currentData?.data.filter((d) => d.status === "PLEDGED")
+              .length,
+          ],
+          [
+            "Received",
+            query.currentData?.data.filter((d) => d.status === "RECEIVED")
+              .length,
+          ],
+        ].map(([label, count]) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd
+              className={
+                query.isFetching || query.isError || !query.currentData
+                  ? "donor-metric-placeholder"
+                  : undefined
+              }
+            >
+              {query.isFetching
+                ? "Loading"
+                : query.isError
+                  ? "Unavailable"
+                  : (count ?? "Unavailable")}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <div className="donor-history-heading">
+        <h2>Donation history</h2>
+        <div className="flex flex-wrap gap-2">
+          <Link className={buttonStyles()} to="/donor/donate">
+            <Plus size={16} aria-hidden="true" />
+            New donation
+          </Link>
+          <Button
+            variant="secondary"
+            disabled={query.isFetching}
+            onClick={() => void query.refetch()}
+          >
+            <RefreshCw size={16} aria-hidden="true" />
+            Refresh
+          </Button>
+        </div>
       </div>
-      <div className="mt-6 grid gap-4 sm:grid-cols-3">
+      <div className="donor-filters">
         <div>
           <Label htmlFor="category-filter">Category</Label>
           <Select
@@ -109,13 +158,12 @@ export default function DonationsPage() {
         ) : (
           <>
             {query.currentData?.data.map((donation) => (
-              <DonationSummary
+              <DonorDonationCard
                 key={donation.id}
                 donation={donation}
                 centre={centres.currentData?.data.find(
                   (entry) => entry.id === donation.centreId,
                 )}
-                link
               />
             ))}
             {!query.currentData?.data.length && (
@@ -133,6 +181,9 @@ export default function DonationsPage() {
                     ? "More records may be available on the next page."
                     : "Create a pledge or try different filters."}
                 </p>
+                <Link className="donor-text-link" to="/donor/donate">
+                  New donation
+                </Link>
               </Card>
             )}
             <div className="flex flex-wrap gap-3">
@@ -151,9 +202,6 @@ export default function DonationsPage() {
                 }
               >
                 Next donations
-              </Button>
-              <Button variant="quiet" onClick={() => void query.refetch()}>
-                Refresh
               </Button>
             </div>
           </>

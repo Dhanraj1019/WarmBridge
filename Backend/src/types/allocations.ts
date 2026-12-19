@@ -36,6 +36,8 @@ export interface DeliveryDto {
   resolutionNotes?: string;
   resolvedBy?: string;
   resolvedAt?: string;
+  centre?: DeliveryLocation;
+  shelter?: DeliveryLocation;
 }
 /** Optional authorized operational details, projected on detail reads only. */
 export interface DeliveryLocation {
@@ -81,6 +83,8 @@ export interface AllocationProposal extends ConfirmAllocationRequest {
   urgency: Urgency;
   distanceKm: number | null;
   reason: string;
+  centre?: DeliveryLocation;
+  shelter?: DeliveryLocation;
 }
 export interface AllocationPlan {
   proposals: AllocationProposal[];

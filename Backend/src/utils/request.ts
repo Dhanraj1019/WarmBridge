@@ -77,6 +77,10 @@ const requirementsQuerySchema = directoryQuery.extend({
 const allocationsQuerySchema = directoryQuery.extend({
   category: categorySchema.optional(),
   state: deliveryStateSchema.optional(),
+  includeLocations: z
+    .literal("true")
+    .transform(() => true as const)
+    .optional(),
   discrepancyStatus: z.enum(["PENDING_REVIEW", "RESOLVED"]).optional(),
   centreId: domainIdSchema.optional(),
   shelterId: domainIdSchema.optional(),

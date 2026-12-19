@@ -1,0 +1,325 @@
+﻿/* Volunteer overview and My deliveries only. */
+.volunteer-workspace {
+  min-width: 0;
+}
+.volunteer-workspace :is(p, h1, h2, h3, a, button, dd, option, span) {
+  overflow-wrap: anywhere;
+}
+.volunteer-overview-content {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.25rem;
+}
+.volunteer-scope {
+  margin: 0.75rem 0;
+  font-size: 0.8125rem;
+  line-height: 1.35rem;
+  color: var(--muted-foreground);
+}
+.volunteer-section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+.volunteer-section-heading h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+.volunteer-text-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.volunteer-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.volunteer-metrics > div {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--card);
+  padding: 0.875rem;
+}
+.volunteer-metrics > div:first-child {
+  grid-column: 1/-1;
+  background: var(--secondary);
+}
+.volunteer-metrics dt {
+  display: flex;
+  align-items: start;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+.volunteer-metrics svg {
+  flex-shrink: 0;
+}
+.volunteer-metrics dd {
+  margin-top: 0.5rem;
+  font-size: 1.5rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.volunteer-delivery-grid,
+.volunteer-history-list {
+  display: grid;
+  gap: 0.75rem;
+}
+.volunteer-delivery-grid > li,
+.volunteer-history-list > li {
+  min-width: 0;
+}
+.volunteer-delivery-card {
+  height: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--card);
+  font-size: 0.875rem;
+  line-height: 1.4rem;
+}
+.volunteer-delivery-card[data-selected="true"] {
+  border-left: 3px solid var(--primary);
+}
+.volunteer-journey {
+  display: grid;
+  gap: 0.5rem;
+}
+.volunteer-journey > svg {
+  display: none;
+}
+.volunteer-journey dt {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+.volunteer-journey dd {
+  font-weight: 500;
+}
+.volunteer-next-step {
+  padding: 0.625rem 0.75rem;
+  background: var(--secondary);
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+}
+.volunteer-card-footer {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.volunteer-map-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  min-height: 2.75rem;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+}
+.volunteer-map-select[aria-pressed="true"] {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.volunteer-receipt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+}
+.volunteer-task-shortcut {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  background: var(--secondary);
+  border-radius: 0.5rem;
+}
+.volunteer-task-shortcut h2 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+.volunteer-task-shortcut p {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+.volunteer-state,
+.volunteer-map-fallback {
+  padding: 1rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+.volunteer-tabs {
+  display: flex;
+  gap: 0.25rem;
+  margin: 1.25rem 0 1rem;
+  border-bottom: 1px solid var(--border);
+}
+.volunteer-tabs button {
+  flex: 1;
+  padding: 0.625rem 0.5rem;
+  min-height: 2.75rem;
+  border-bottom: 3px solid transparent;
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+.volunteer-tabs button[aria-selected="true"] {
+  background: var(--secondary);
+  color: var(--primary);
+  border-color: var(--accent);
+  font-weight: 500;
+}
+.volunteer-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: end;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  border-radius: 0.5rem;
+}
+.volunteer-toolbar > div {
+  flex: 1 1 8rem;
+  min-width: 0;
+}
+.volunteer-toolbar > button {
+  min-height: 2.75rem;
+}
+.volunteer-results {
+  margin-bottom: 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+.volunteer-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+.volunteer-workspace :is(button, a):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+/* Keep only a compact header until the user explicitly opens the existing map. */
+.volunteer-connection-map > section {
+  margin-top: 0;
+  padding: 1rem;
+}
+.volunteer-connection-map
+  > section:has(> header button[aria-expanded="false"])
+  > :not(header) {
+  display: none;
+}
+.volunteer-connection-map .map-workspace-grid {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+.volunteer-connection-map .map-workspace-aside {
+  order: 2;
+  padding: 0;
+  border: 0;
+}
+.volunteer-connection-map .map-workspace-visual {
+  order: 1;
+}
+.volunteer-workspace .volunteer-connection-map .wb-map {
+  height: 20rem;
+  min-height: 0;
+}
+@media (min-width: 640px) {
+  .volunteer-toolbar > div {
+    flex: 0 1 11rem;
+  }
+  .volunteer-toolbar > button {
+    margin-left: auto;
+  }
+  .volunteer-tabs button {
+    flex: initial;
+    padding-inline: 1.5rem;
+  }
+  .volunteer-journey {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+  }
+  .volunteer-journey > svg {
+    display: block;
+  }
+  .volunteer-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .volunteer-metrics > div:first-child {
+    grid-column: auto;
+  }
+  .volunteer-workspace .volunteer-connection-map .wb-map {
+    height: 25rem;
+  }
+}
+@media (min-width: 1280px) {
+  .volunteer-metrics {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .volunteer-connection-map .map-workspace-grid {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  }
+  .volunteer-connection-map .map-workspace-aside {
+    order: 2;
+    border-left: 1px solid var(--border);
+    padding-left: 1rem;
+  }
+  .volunteer-delivery-compact {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: center;
+  }
+  .volunteer-delivery-compact .volunteer-card-footer {
+    grid-column: 1/-1;
+  }
+}
+
+@media (min-width: 768px) {
+  .volunteer-delivery-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  }
+}
+
+.volunteer-toolbar-count {
+  order: 4;
+  flex: 1 1 100%;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  color: var(--muted-foreground);
+}
+@media (min-width: 768px) {
+  .volunteer-toolbar-count {
+    order: 0;
+    flex: 0 1 9rem;
+  }
+}
+
+.volunteer-delivery-grid .volunteer-delivery-card {
+  max-width: 42rem;
+}

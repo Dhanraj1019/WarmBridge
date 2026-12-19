@@ -1,3 +1,4 @@
+import { RecordDetails, shortReference } from "../components/shared/RecordDetails";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useForm, useWatch } from "react-hook-form";
@@ -118,8 +119,9 @@ export default function RequirementFormPage({
         <Card className="max-w-[640px]">
           <p className="text-xs/5 text-muted-foreground">Assigned shelter</p>
           <p className="mt-1 font-medium break-words">
-            {profile.organizationId}
+            {shortReference(profile.organizationId ?? "Unassigned")}
           </p>
+          <RecordDetails title="Organization references" items={[{ label: "Organization reference", value: profile.organizationId }]} />
           {current && (
             <p className="mt-2 text-sm/6">
               {categoryLabel(current.category)} · Original target:{" "}
@@ -333,7 +335,7 @@ export default function RequirementFormPage({
           <p className="text-sm/6">
             {current
               ? `Original target: ${current.requestedQty}. Proposed target: ${review.requestedQty ?? current.requestedQty}.`
-              : `${review.requestedQty} ${category ? categoryUnits[category] : "item"}s for shelter ${profile.organizationId}.`}{" "}
+              : `${review.requestedQty} ${category ? categoryUnits[category] : "item"}s for shelter ${shortReference(profile.organizationId ?? "Unassigned")}.`}{" "}
             Priority: {review.urgency ?? current?.urgency}.
           </p>
           {"reason" in review && (

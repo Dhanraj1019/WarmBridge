@@ -160,6 +160,7 @@ export const api = createApi({
     "Requirements",
     "Allocations",
     "Deliveries",
+    "Organizations",
   ],
 
   endpoints: (builder) => ({

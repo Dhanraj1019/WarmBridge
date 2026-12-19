@@ -1,3 +1,4 @@
+import { RecordDetails, shortReference } from "../components/shared/RecordDetails";
 import { useState } from "react";
 import { useAppSelector } from "../app/hooks";
 import {
@@ -39,10 +40,10 @@ export default function InventoryPage() {
         description={
           admin
             ? "Read-only stock across registered collection centres in your campaign."
-            : `Physical stock at your assigned centre: ${profile.organizationId}.`
+            : "Physical stock at your assigned collection centre."
         }
       />
-      <Card className="mt-6">
+      <details className="record-details mt-6 rounded-lg border border-border bg-card p-4"><summary>How inventory is counted</summary>
         <p className="text-sm/6 text-muted-foreground">
           Available is stock ready for use. Received total is the cumulative
           count of physically received items, including stock reserved, in
@@ -50,8 +51,8 @@ export default function InventoryPage() {
           can be allocated. Pledges do not enter inventory. Stock is pooled by
           centre and category.
         </p>
-      </Card>
-      <div className="mt-6 grid items-end gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      </details>
+      <div className="workspace-toolbar">
         {admin && (
           <form
             className="space-y-2"
@@ -122,7 +123,7 @@ export default function InventoryPage() {
           <>
             {query.currentData?.data.map((row) => (
               <Card
-                key={`${row.centreId}#${row.category}`}
+                key={`${shortReference(row.centreId)}#${row.category}`}
                 className="space-y-4"
               >
                 <div className="flex flex-wrap items-start justify-between gap-3">
@@ -131,14 +132,14 @@ export default function InventoryPage() {
                       {categoryLabel(row.category)}
                     </h2>
                     <p className="mt-1 text-xs/5 break-all text-muted-foreground">
-                      {row.centreId} · {row.unit}s
+                      {shortReference(row.centreId)} · {row.unit}s
                     </p>
                   </div>
                   <span className="text-xs/5 text-muted-foreground">
                     Updated {donationDate(row.updatedAt)} · IST
                   </span>
                 </div>
-                <dl className="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-5">
+                <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4 xl:grid-cols-7">
                   {counters.map(([key, label]) => (
                     <div
                       key={key}
@@ -155,6 +156,7 @@ export default function InventoryPage() {
                     </div>
                   ))}
                 </dl>
+                <RecordDetails items={[{ label: "Centre reference", value: row.centreId }, { label: "Record version", value: row.version }]} />
               </Card>
             ))}
             {!query.currentData?.data.length && (

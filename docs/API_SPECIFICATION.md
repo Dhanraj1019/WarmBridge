@@ -316,3 +316,16 @@ Example: `{expectedVersion:4,actualQuantity:46,discrepancyReason:"Counted 46 jac
 Invalid count/reason/notes/confirmation returns 400 VALIDATION_ERROR. Unauthenticated requests follow existing 401; wrong-role/campaign/inactive actor 403, inaccessible manager delivery 404. Stale versions, repeated transition or concurrent inventory/delivery changes return 409 with existing conventions; changed idempotent payload is 409 IDEMPOTENCY_KEY_REUSED. Transactional failures leave no partial audit, stock, fulfillment or response records. Unknown outcomes retain body/key for same-submission retry. No raw reasons/notes are logged.
 
 Write-off transfers only unaccountedQty to writtenOffTotal. It leaves receivedTotal, available, reserved, inTransit, deliveredTotal and requirement deliveredQty unchanged. Cases may remain pending indefinitely; there is no auto-resolution, partial resolution, recovery, return, compensation or penalty endpoint.
+
+## Milestone 13 location contracts
+
+| Route | Addition | Authorization/result |
+| --- | --- | --- |
+| GET /organizations | Existing documented route now implemented; limit/cursor | Active campaign ADMIN; active organizations; 25 default/50 max evaluated rows |
+| GET /deliveries and /allocations | Optional query includeLocations=true | Existing authorized scopes; read-time centre/shelter projections using one bounded BatchGet |
+| GET /deliveries/available | No location extension | Location mode rejected; minimized volunteer DTO unchanged |
+| POST /allocations/generate | Optional JSON includeLocations:true | ADMIN; locations from existing planner organization snapshot; former shape by default |
+
+Organization DTO: strictly id/name/publicAddress/type(CENTRE or SHELTER)/active/version/updatedAt and optional paired latitude/longitude. Location projection: id/name/publicAddress/optional coordinates; endpoint IDs match centreId/shelterId. Coordinate values are finite and within geographic bounds, zero valid. No storage keys/private profiles. PublicCentre access/fields remain active public centres only.
+
+Location-mode cursors are separately scoped; ordinary legacy cursor hashes are preserved. Assigned volunteers/owning managers receive endpoints only for authorized deliveries. Release removes previous exact-location caches before refetch. Strict frontend Zod validators accept the new optional projections and reject incomplete pairs. Existing mutation/confirmation DTOs, response envelopes, errors, JWT/CORS and persistent responses are unchanged. No public geocoding or organization-editing endpoint. See [MAPS_LOCATION_MILESTONE.md](MAPS_LOCATION_MILESTONE.md).

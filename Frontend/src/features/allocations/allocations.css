@@ -1,0 +1,269 @@
+﻿/* Scoped to /admin/allocations; shared map and dashboard styles stay intact. */
+.allocations-workspace {
+  min-width: 0;
+}
+.allocations-workspace [hidden] {
+  display: none !important;
+}
+.allocations-workspace :is(p, span, th, td, dd, h3, a) {
+  overflow-wrap: anywhere;
+}
+.allocation-tabs {
+  display: flex;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--border);
+  margin: 1.25rem 0;
+}
+.allocation-tabs button {
+  min-height: 2.75rem;
+  flex: 1;
+  padding: 0.625rem 0.5rem;
+  border-bottom: 3px solid transparent;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.allocation-tabs button[aria-selected="true"] {
+  border-color: var(--accent);
+  color: var(--primary);
+  background: var(--secondary);
+}
+.allocation-tabs button:focus-visible,
+.allocation-select:focus-visible,
+.allocation-link:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.allocation-planner-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--card);
+}
+.allocation-notice {
+  margin: 1rem 0;
+  padding: 0.75rem;
+  background: var(--secondary);
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+}
+.allocation-metrics,
+.allocation-proposals {
+  display: grid;
+  gap: 0.75rem;
+}
+.allocations-workspace .allocation-metrics > *,
+.allocations-workspace .allocation-proposals > * {
+  padding: 1rem;
+  min-width: 0;
+}
+.allocation-filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+.allocation-table-wrap {
+  display: none;
+}
+.allocation-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+  line-height: 1.35rem;
+}
+.allocation-table th,
+.allocation-table td {
+  text-align: left;
+  padding: 0.75rem 0.625rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.allocation-table thead {
+  background: var(--secondary);
+  color: var(--muted-foreground);
+}
+.allocation-table :is(th, td):last-child {
+  width: 14%;
+}
+.allocation-table tbody tr[data-selected="true"],
+.allocation-delivery-cards [data-selected="true"] {
+  background: var(--secondary);
+  box-shadow: inset 3px 0 var(--primary);
+}
+.allocation-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  font-size: 0.8125rem;
+}
+.allocation-select,
+.allocation-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 500;
+}
+.allocation-select {
+  padding: 0 0.375rem;
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+  text-decoration: none;
+}
+.allocation-select[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.allocation-delivery-cards {
+  display: grid;
+  gap: 0.75rem;
+}
+.allocation-delivery-cards > li {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  background: var(--card);
+}
+.allocation-detail {
+  display: grid;
+  gap: 1rem;
+  font-size: 0.875rem;
+}
+.allocation-detail-label {
+  font-weight: 600;
+  margin: 0.5rem 0;
+}
+.allocations-workspace .info-grid {
+  gap: 0.5rem 1rem;
+}
+/* Closed maps have no visual placeholder, reserved height, or empty column. */
+:is(.allocations-workspace, .allocation-review-content)
+  [aria-label]:has(> header button[aria-expanded="false"])
+  .map-workspace-visual {
+  display: none;
+}
+:is(.allocations-workspace, .allocation-review-content) .map-workspace-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+:is(.allocations-workspace, .allocation-review-content) .map-workspace-aside {
+  order: 1;
+  border: 0;
+  padding: 0;
+}
+:is(.allocations-workspace, .allocation-review-content) .map-workspace-visual {
+  order: 2;
+}
+:is(.allocations-workspace, .allocation-review-content)
+  .map-workspace-visual
+  > .min-h-28 {
+  min-height: 0;
+  padding: 0.5rem;
+}
+:is(.allocations-workspace, .allocation-review-content) .wb-map {
+  height: clamp(18rem, 45vh, 28rem);
+  min-height: 0;
+}
+@media (min-width: 640px) {
+  .allocation-tabs {
+    justify-content: start;
+  }
+  .allocation-tabs button {
+    flex: initial;
+    padding-inline: 1.25rem;
+  }
+  .allocation-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .allocation-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .allocation-detail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .allocation-detail-locations,
+  .allocation-detail-extra {
+    grid-column: 1/-1;
+  }
+}
+@media (min-width: 1024px) {
+  .allocation-filters {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  }
+  .allocation-table-wrap {
+    display: block;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    overflow: hidden;
+    background: var(--card);
+  }
+  .allocation-delivery-cards {
+    display: none;
+  }
+  .allocation-proposals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1280px) {
+  .allocation-selected .map-workspace-grid:has(button) {
+    align-items: start;
+  }
+  .allocation-selected
+    [aria-label="Delivery connections"]:has(
+      > header button[aria-expanded="true"]
+    )
+    .map-workspace-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .allocation-selected .map-workspace-visual {
+    order: 2;
+  }
+}
+@media (min-width: 1024px) {
+  .allocation-table :is(th, td):last-child {
+    width: 19%;
+  }
+  .allocation-table .allocation-row-actions {
+    gap: 0.25rem 0.5rem;
+  }
+}
+
+.allocation-filters > button {
+  grid-column: 1/-1;
+}
+.allocation-planner-toolbar > button {
+  min-height: 2.75rem;
+}
+@media (min-width: 1024px) {
+  .allocation-filters > button {
+    grid-column: auto;
+  }
+}
+
+.allocations-workspace .location-picker button {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.allocation-review-content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.allocation-review-content .location-picker button {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}

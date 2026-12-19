@@ -1,3 +1,4 @@
+import { addDeliveryLocations } from "./organization-map.repository.js";
 import { GetCommand, QueryCommand } from "@aws-sdk/lib-dynamodb";
 import { documentClient } from "../config/dynamodb.js";
 import { getEnvironment } from "../config/env.js";
@@ -69,6 +70,7 @@ export async function listAllocations(actor: Actor, query: AllocationsQuery) {
       query.centreId ?? null,
       query.shelterId ?? null,
       query.discrepancyStatus ?? null,
+      ...(query.includeLocations ? ["locations-v1"] : []),
     ]),
   );
   const after = decodeCursor(query.cursor, scope),
@@ -130,7 +132,11 @@ export async function listAllocations(actor: Actor, query: AllocationsQuery) {
       ).every((key) => !query[key] || row[key] === query[key]),
     );
   return {
-    data: records.map((row) => toDeliveryDto(row, true)),
+    data: query.includeLocations
+      ? await addDeliveryLocations(
+          records.map((row) => toDeliveryDto(row, true)),
+        )
+      : records.map((row) => toDeliveryDto(row, true)),
     nextCursor: result.LastEvaluatedKey
       ? encodeCursor(domainIdSchema.parse(result.LastEvaluatedKey.SK), scope)
       : null,

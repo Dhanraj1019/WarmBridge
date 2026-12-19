@@ -35,7 +35,7 @@ export default function RequirementsPage() {
           description={
             admin
               ? "Read-only needs, commitments and verified delivery across your campaign."
-              : `Manage needs for your assigned shelter: ${profile.organizationId}. Active allocations are not verified deliveries.`
+              : "Manage your shelter targets and track verified deliveries separately from commitments."
           }
         />
         {!admin && (
@@ -44,7 +44,7 @@ export default function RequirementsPage() {
           </Link>
         )}
       </div>
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
+      <div className="workspace-toolbar">
         <div>
           <Label htmlFor="requirement-category">Category</Label>
           <Select

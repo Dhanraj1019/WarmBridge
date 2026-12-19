@@ -1,3 +1,4 @@
+import { RecordDetails, shortReference } from "../components/shared/RecordDetails";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useForm, useWatch } from "react-hook-form";
@@ -58,8 +59,9 @@ export default function WalkInPage() {
             Assigned collection centre
           </p>
           <p className="mt-1 font-medium break-words">
-            {centre?.name ?? profile.organizationId}
+            {centre?.name ?? shortReference(profile.organizationId ?? "Unassigned")}
           </p>
+          <RecordDetails title="Organization references" items={[{ label: "Organization reference", value: profile.organizationId }]} />
           <p className="mt-2 text-sm/6 text-muted-foreground">
             The centre is determined by your authorized account.
           </p>
@@ -187,7 +189,7 @@ export default function WalkInPage() {
               {review.quantity} {categoryUnits[review.category]}s
             </strong>{" "}
             · {review.condition === "NEW" ? "New" : "Good"} at{" "}
-            {centre?.name ?? profile.organizationId}. These items will
+            {centre?.name ?? shortReference(profile.organizationId ?? "Unassigned")}. These items will
             immediately enter available stock.
           </p>
         </ActionConfirmation>

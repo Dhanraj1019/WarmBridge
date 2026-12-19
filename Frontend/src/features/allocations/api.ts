@@ -15,6 +15,7 @@ import type {
 export interface AllocationsParams {
   category?: Category;
   state?: DeliveryDto["state"];
+  includeLocations?: true;
   discrepancyStatus?: "PENDING_REVIEW" | "RESOLVED";
   centreId?: string;
   shelterId?: string;
@@ -31,7 +32,7 @@ export const allocationsApi = api.injectEndpoints({
   endpoints: (builder) => ({
     generateAllocations: builder.mutation<
       ApiResponse<AllocationPreview>,
-      { category?: Category }
+      { category?: Category; includeLocations?: true }
     >({
       query: (body) => ({ url: "/allocations/generate", method: "POST", body }),
       transformResponse: (raw: unknown) => previewResponseSchema.parse(raw),

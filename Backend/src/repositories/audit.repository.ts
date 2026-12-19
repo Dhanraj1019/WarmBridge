@@ -44,40 +44,57 @@ const deliveryMetadata = allocationMetadata.extend({
   fromState: deliveryStateSchema,
   toState: deliveryStateSchema,
 });
-export const auditSchema = z.strictObject({
-  PK: z.string(),
-  SK: z.string(),
-  entityType: z.literal("AUDIT"),
-  id: z.uuid(),
-  campaignId: z.string().min(1),
-  actorId: z.string().min(1),
-  actorRole: roleSchema,
-  action: z.enum([
-    "DONATION_PLEDGED",
-    "DONATION_RECEIVED",
-    "WALK_IN_RECEIVED",
-    "DONATION_CANCELLED",
-    "REQUIREMENT_CREATED",
-    "REQUIREMENT_UPDATED",
-    "ALLOCATION_CONFIRMED",
-    "DELIVERY_CANCELLED",
-    "DELIVERY_CLAIMED",
-    "DELIVERY_RELEASED",
-    "DELIVERY_PICKED_UP",
-    "DELIVERY_ARRIVED",
-    "DELIVERY_VERIFIED",
-    "DISCREPANCY_WRITTEN_OFF",
-  ]),
-  entityId: domainIdSchema,
-  occurredAt: z.iso.datetime(),
-  requestId: z.string().min(1),
-  metadata: z.union([
-    donationMetadata,
-    requirementMetadata,
-    allocationMetadata,
-    deliveryMetadata,
-  ]),
-});
+export const auditSchema = z
+  .strictObject({
+    PK: z.string(),
+    SK: z.string(),
+    entityType: z.literal("AUDIT"),
+    id: z.uuid(),
+    campaignId: z.string().min(1),
+    actorId: z.string().min(1),
+    actorRole: z.union([roleSchema, z.literal("OPERATOR")]),
+    action: z.enum([
+      "DONATION_PLEDGED",
+      "DONATION_RECEIVED",
+      "WALK_IN_RECEIVED",
+      "DONATION_CANCELLED",
+      "REQUIREMENT_CREATED",
+      "REQUIREMENT_UPDATED",
+      "ALLOCATION_CONFIRMED",
+      "DELIVERY_CANCELLED",
+      "DELIVERY_CLAIMED",
+      "DELIVERY_RELEASED",
+      "DELIVERY_PICKED_UP",
+      "DELIVERY_ARRIVED",
+      "DELIVERY_VERIFIED",
+      "DISCREPANCY_WRITTEN_OFF",
+      "ORGANIZATION_LOCATION_CONFIGURED",
+    ]),
+    entityId: domainIdSchema,
+    occurredAt: z.iso.datetime(),
+    requestId: z.string().min(1),
+    metadata: z.union([
+      donationMetadata,
+      requirementMetadata,
+      allocationMetadata,
+      deliveryMetadata,
+      z.strictObject({
+        previousVersion: z
+          .number()
+          .int()
+          .positive()
+          .max(Number.MAX_SAFE_INTEGER),
+        latitude: z.number().finite().min(-90).max(90),
+        longitude: z.number().finite().min(-180).max(180),
+        source: z.enum(["MANUAL", "REVIEWED_GEOCODING"]),
+      }),
+    ]),
+  })
+  .refine(
+    (record) =>
+      (record.actorRole === "OPERATOR") ===
+      (record.action === "ORGANIZATION_LOCATION_CONFIGURED"),
+  );
 export function prepareDeliveryAudit(
   actor: Actor,
   entityId: string,

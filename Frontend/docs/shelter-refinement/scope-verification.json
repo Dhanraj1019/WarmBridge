@@ -1,0 +1,28 @@
+{
+  "changedExistingFiles": [
+    "src/pages/DashboardPage.tsx",
+    "src/pages/DeliveriesPage.tsx",
+    "tests/deliveries.test.tsx"
+  ],
+  "missingFiles": [],
+  "addedFiles": [
+    "src/features/shelter/delivery-view.ts",
+    "src/features/shelter/PriorityRequirementCard.tsx",
+    "src/features/shelter/shelter.css",
+    "src/features/shelter/ShelterConnectionMap.tsx",
+    "src/features/shelter/ShelterDeliveries.tsx",
+    "src/features/shelter/ShelterDeliveryCard.tsx",
+    "src/features/shelter/ShelterOverview.tsx",
+    "tests/shelter-workspace.test.tsx",
+    "tests/browser/check-shelter-before.mjs",
+    "tests/browser/check-shelter-interactions.mjs",
+    "tests/browser/check-shelter.mjs",
+    "tests/browser/shelter-harness.tsx",
+    "tests/browser/shelter.html"
+  ],
+  "unchangedOtherRoleBranches": {
+    "DashboardPage": true,
+    "DeliveriesPage": true
+  },
+  "whitespaceIssues": []
+}

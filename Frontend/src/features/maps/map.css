@@ -1,0 +1,58 @@
+.wb-map {
+  height: clamp(22rem, 60vh, 36rem);
+  width: 100%;
+  min-width: 0;
+  background: var(--secondary);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  z-index: 0;
+}
+.wb-marker {
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--card);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-radius: 50%;
+  font:
+    700 14px Inter,
+    sans-serif;
+  box-shadow: 0 1px 4px #172b3a66;
+}
+.wb-marker-shelter {
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--foreground);
+}
+.wb-marker-selected {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+}
+.wb-connection {
+  stroke: var(--glacier);
+}
+.wb-connection-in_transit {
+  stroke: var(--info);
+}
+.wb-connection-verified {
+  stroke: var(--success);
+}
+.wb-connection-cancelled {
+  stroke: var(--muted-foreground);
+}
+.wb-connection-selected {
+  stroke: var(--primary);
+}
+.wb-map .leaflet-control-attribution {
+  font-size: 12px;
+}
+.wb-map .leaflet-control-zoom a {
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+}
+@media (min-width: 1024px) {
+  .wb-map {
+    height: clamp(28rem, 65vh, 44rem);
+  }
+}

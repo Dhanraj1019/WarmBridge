@@ -1,9 +1,9 @@
+import { DonorCollectionCentres } from "../features/donations/DonorCollectionCentres";
+import { MapPanel } from "../features/maps/MapPanel";
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { MapPin } from "lucide-react";
 import { useAppSelector } from "../app/hooks";
 import { useGetCollectionCentresQuery } from "../features/donations/api";
-import { CentreAddress } from "../features/donations/DonationSummary";
 import { Brand } from "../components/shared/Brand";
 import { PageEntrance } from "../components/shared/PageEntrance";
 import { PageHeader } from "../components/shared/PageHeader";
@@ -11,11 +11,12 @@ import { Button } from "../components/ui/Button";
 import { buttonStyles } from "../components/ui/buttonStyles";
 import { Card } from "../components/ui/Card";
 import { LoadingIndicator } from "../components/shared/LoadingIndicator";
-export default function CollectionCentresPage({
+function ExistingCollectionCentresPage({
   publicPage = false,
 }: {
   publicPage?: boolean;
 }) {
+  const [selected, setSelected] = useState<string>();
   const [cursors, setCursors] = useState<string[]>([]);
   const profile = useAppSelector((state) => state.session.profile);
   const query = useGetCollectionCentresQuery({
@@ -43,23 +44,26 @@ export default function CollectionCentresPage({
           </Card>
         ) : (
           <>
-            <div className="grid gap-4 md:grid-cols-2">
-              {query.currentData?.data.map((centre) => (
-                <Card key={centre.id} className="flex min-w-0 flex-col gap-4">
-                  <MapPin className="text-glacier" aria-hidden="true" />
-                  <CentreAddress centre={centre} />
-                  <Link
-                    className={buttonStyles("secondary", "mt-auto self-start")}
-                    to={profile?.role === "DONOR" ? "/donor/donate" : "/login"}
-                    state={{ centre }}
-                  >
-                    {profile?.role === "DONOR"
-                      ? "Donate here"
-                      : "Sign in to donate"}
-                  </Link>
-                </Card>
-              ))}
-            </div>
+            <p className="text-sm/6 text-muted-foreground">
+              Active centres on this page only. Use pagination to inspect more
+              locations.
+            </p>
+            <MapPanel
+              title="Collection centre map"
+              publicTiles
+              locations={(query.currentData?.data ?? []).map((centre) => ({
+                ...centre,
+                type: "CENTRE" as const,
+              }))}
+              selectedLocation={selected}
+              onLocationSelect={setSelected}
+              locationActions={(centre) => <div className="flex flex-wrap gap-2">
+                <Button variant="quiet" aria-pressed={selected === centre.id} onClick={() => setSelected(centre.id)}>Select {centre.name}</Button>
+                <Link className={buttonStyles()} to={profile?.role === "DONOR" ? "/donor/donate" : "/login"} state={{ centre }}>
+                  {profile?.role === "DONOR" ? "Donate here" : "Sign in to donate"}
+                </Link>
+              </div>}
+            />
             {!query.currentData?.data.length && (
               <Card>
                 <p>
@@ -73,16 +77,20 @@ export default function CollectionCentresPage({
               <Button
                 variant="secondary"
                 disabled={!cursors.length}
-                onClick={() => setCursors(cursors.slice(0, -1))}
+                onClick={() => {
+                  setSelected(undefined);
+                  setCursors(cursors.slice(0, -1));
+                }}
               >
                 Previous centres
               </Button>
               <Button
                 variant="secondary"
                 disabled={!query.currentData?.meta.nextCursor}
-                onClick={() =>
+                onClick={() => (
+                  setSelected(undefined),
                   setCursors([...cursors, query.currentData!.meta.nextCursor!])
-                }
+                )}
               >
                 Next centres
               </Button>
@@ -106,5 +114,18 @@ export default function CollectionCentresPage({
     </div>
   ) : (
     content
+  );
+}
+
+export default function CollectionCentresPage({
+  publicPage = false,
+}: {
+  publicPage?: boolean;
+}) {
+  const role = useAppSelector((state) => state.session.profile?.role);
+  return !publicPage && role === "DONOR" ? (
+    <DonorCollectionCentres />
+  ) : (
+    <ExistingCollectionCentresPage publicPage={publicPage} />
   );
 }

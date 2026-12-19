@@ -1,3 +1,5 @@
+import { RecordDetails, shortReference } from "../../components/shared/RecordDetails";
+import { StatusBadge } from "../../components/shared/StatusBadge";
 import { Link } from "react-router-dom";
 import { Card } from "../../components/ui/Card";
 import {
@@ -12,19 +14,9 @@ const statusLabels = {
   CANCELLED: "Cancelled",
 };
 export function DonationStatus({ status }: { status: DonationDto["status"] }) {
-  const colors = {
-    PLEDGED: "bg-warning-bg text-warning",
-    RECEIVED: "bg-success-bg text-success",
-    CANCELLED: "bg-neutral-bg text-neutral",
-  };
-  return (
-    <span
-      className={`inline-block max-w-full rounded-full px-3 py-1 text-xs/5 font-medium ${colors[status]}`}
-    >
-      {statusLabels[status]}
-    </span>
-  );
+  return <StatusBadge tone={status === "PLEDGED" ? "warning" : status === "RECEIVED" ? "success" : "neutral"}>{statusLabels[status]}</StatusBadge>;
 }
+
 export function CentreAddress({ centre }: { centre: PublicCentre }) {
   return (
     <div className="space-y-2">
@@ -38,11 +30,7 @@ export function CentreAddress({ centre }: { centre: PublicCentre }) {
           with the coordinator.
         </p>
       )}
-      {centre.latitude !== undefined && centre.longitude !== undefined && (
-        <p className="text-xs/5 text-muted-foreground">
-          Coordinates: {centre.latitude}, {centre.longitude}
-        </p>
-      )}
+      <RecordDetails title="Location references" items={[{ label: "Centre reference", value: centre.id }, { label: "Coordinates", value: centre.latitude !== undefined && centre.longitude !== undefined ? `${centre.latitude}, ${centre.longitude}` : "Coordinates unavailable" }]} />
     </div>
   );
 }
@@ -61,7 +49,7 @@ export function DonationSummary({
     <Card className="min-w-0 space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <h2 className="text-base/6 font-semibold">
-          {categoryLabel(donation.category)}
+          {donation.origin === "PLEDGE" ? donation.pledgedQty : donation.receivedQty} {categoryLabel(donation.category).toLowerCase()}
         </h2>
         <DonationStatus status={donation.status} />
       </div>
@@ -74,16 +62,16 @@ export function DonationSummary({
                 className="inline-flex min-h-11 items-center underline"
                 to={`${linkBase}/${encodeURIComponent(donation.id)}`}
               >
-                {donation.id}
+                {shortReference(donation.id)}
               </Link>
             ) : (
-              donation.id
+              shortReference(donation.id)
             )}
           </dd>
         </div>
         <div>
           <dt>Collection centre</dt>
-          <dd>{centre?.name ?? donation.centreId}</dd>
+          <dd>{centre?.name ?? `Centre ${shortReference(donation.centreId)}`}</dd>
         </div>
         <div>
           <dt>
@@ -122,6 +110,7 @@ export function DonationSummary({
             {donation.receivedQty}.
           </p>
         )}
+      <RecordDetails items={[{ label: "Donation reference", value: donation.id }, { label: "Centre reference", value: donation.centreId }, { label: "Record version", value: donation.version }]} />
       {donation.receivedAt && (
         <p className="text-xs/5 text-muted-foreground">
           Received on {donationDate(donation.receivedAt)} · IST
