@@ -1,0 +1,124 @@
+[
+  {
+    "scene": "donor",
+    "width": 375,
+    "state": "closed",
+    "errors": []
+  },
+  {
+    "scene": "donor",
+    "width": 375,
+    "state": "open",
+    "errors": []
+  },
+  {
+    "scene": "donor",
+    "width": 1440,
+    "state": "closed",
+    "errors": []
+  },
+  {
+    "scene": "donor",
+    "width": 1440,
+    "state": "open",
+    "errors": []
+  },
+  {
+    "scene": "admin",
+    "width": 375,
+    "state": "closed",
+    "errors": []
+  },
+  {
+    "scene": "admin",
+    "width": 375,
+    "state": "open",
+    "errors": [],
+    "note": "Map expanded in an inactive tab; not accepted as a visible basemap capture. See the separately preserved pre-migration approved proposal-map reference."
+  },
+  {
+    "scene": "admin",
+    "width": 1440,
+    "state": "closed",
+    "errors": []
+  },
+  {
+    "scene": "admin",
+    "width": 1440,
+    "state": "open",
+    "errors": [],
+    "note": "Map expanded in an inactive tab; not accepted as a visible basemap capture. See the separately preserved pre-migration approved proposal-map reference."
+  },
+  {
+    "scene": "centre",
+    "width": 375,
+    "state": "closed",
+    "errors": []
+  },
+  {
+    "scene": "centre",
+    "width": 375,
+    "state": "open",
+    "errors": []
+  },
+  {
+    "scene": "centre",
+    "width": 1440,
+    "state": "closed",
+    "errors": []
+  },
+  {
+    "scene": "centre",
+    "width": 1440,
+    "state": "open",
+    "errors": []
+  },
+  {
+    "scene": "shelter",
+    "width": 375,
+    "state": "closed",
+    "errors": []
+  },
+  {
+    "scene": "shelter",
+    "width": 375,
+    "state": "open",
+    "errors": []
+  },
+  {
+    "scene": "shelter",
+    "width": 1440,
+    "state": "closed",
+    "errors": []
+  },
+  {
+    "scene": "shelter",
+    "width": 1440,
+    "state": "open",
+    "errors": []
+  },
+  {
+    "scene": "volunteer",
+    "width": 375,
+    "state": "closed",
+    "errors": []
+  },
+  {
+    "scene": "volunteer",
+    "width": 375,
+    "state": "open",
+    "errors": []
+  },
+  {
+    "scene": "volunteer",
+    "width": 1440,
+    "state": "closed",
+    "errors": []
+  },
+  {
+    "scene": "volunteer",
+    "width": 1440,
+    "state": "open",
+    "errors": []
+  }
+]

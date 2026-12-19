@@ -1,4 +1,4 @@
-/** Real Leaflet and application pages; all business responses below are synthetic, local and read-only. */
+/** Real map renderer and application pages; all business responses below are synthetic, local and read-only. */
 import { createRoot } from "react-dom/client";
 import { Provider } from "react-redux";
 import { MemoryRouter } from "react-router-dom";
@@ -115,8 +115,10 @@ createRoot(document.getElementById("root")!).render(
     <MemoryRouter
       initialEntries={[
         params.get("page") === "form-baseline"
-          ? {pathname:"/donor/donate", state:{centre}}
-          : params.get("page") === "centres" ? "/donor/collection-centres" : "/donor/donations",
+          ? { pathname: "/donor/donate", state: { centre } }
+          : params.get("page") === "centres"
+            ? "/donor/collection-centres"
+            : "/donor/donations",
       ]}
     >
       <AppRoutes />

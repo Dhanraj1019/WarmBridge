@@ -1,0 +1,2106 @@
+{
+  "results": [
+    {
+      "name": "populated-planner",
+      "width": 375,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmation-review",
+      "width": 375,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 375,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "populated-map-open",
+      "width": 375,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 320,
+      "markers": 2,
+      "errors": []
+    },
+    {
+      "name": "populated-map-return",
+      "width": 375,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 320,
+      "markers": 2,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 375,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "populated-supply",
+      "width": 375,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "populated-planner",
+      "width": 640,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmation-review",
+      "width": 640,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 640,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "populated-map-open",
+      "width": 640,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 400,
+      "markers": 2,
+      "errors": []
+    },
+    {
+      "name": "populated-map-return",
+      "width": 640,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 400,
+      "markers": 2,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 640,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "populated-supply",
+      "width": 640,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "populated-planner",
+      "width": 768,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmation-review",
+      "width": 768,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 768,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "populated-map-open",
+      "width": 768,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 400,
+      "markers": 2,
+      "errors": []
+    },
+    {
+      "name": "populated-map-return",
+      "width": 768,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 400,
+      "markers": 2,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 768,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "populated-supply",
+      "width": 768,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "populated-planner",
+      "width": 1024,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmation-review",
+      "width": 1024,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 1024,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "populated-map-open",
+      "width": 1024,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 400,
+      "markers": 2,
+      "errors": []
+    },
+    {
+      "name": "populated-map-return",
+      "width": 1024,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 400,
+      "markers": 2,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 1024,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "populated-supply",
+      "width": 1024,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "populated-planner",
+      "width": 1280,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmation-review",
+      "width": 1280,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 1280,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "populated-map-open",
+      "width": 1280,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 400,
+      "markers": 2,
+      "errors": []
+    },
+    {
+      "name": "populated-map-return",
+      "width": 1280,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 400,
+      "markers": 2,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 1280,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "populated-supply",
+      "width": 1280,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "populated-planner",
+      "width": 1440,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmation-review",
+      "width": 1440,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 1440,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "populated-map-open",
+      "width": 1440,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 400,
+      "markers": 2,
+      "errors": []
+    },
+    {
+      "name": "populated-map-return",
+      "width": 1440,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 400,
+      "markers": 2,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 1440,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "populated-supply",
+      "width": 1440,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "populated-planner",
+      "width": 1920,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmation-review",
+      "width": 1920,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 1920,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "populated-map-open",
+      "width": 1920,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 400,
+      "markers": 2,
+      "errors": []
+    },
+    {
+      "name": "populated-map-return",
+      "width": 1920,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 400,
+      "markers": 2,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 1920,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "populated-supply",
+      "width": 1920,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "empty-planner",
+      "width": 375,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 375,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "empty-supply",
+      "width": 375,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "empty-planner",
+      "width": 640,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 640,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "empty-supply",
+      "width": 640,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "empty-planner",
+      "width": 768,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 768,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "empty-supply",
+      "width": 768,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "empty-planner",
+      "width": 1024,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 1024,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "empty-supply",
+      "width": 1024,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "empty-planner",
+      "width": 1280,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 1280,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "empty-supply",
+      "width": 1280,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "empty-planner",
+      "width": 1440,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 1440,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "empty-supply",
+      "width": 1440,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "empty-planner",
+      "width": 1920,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 1920,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "empty-supply",
+      "width": 1920,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "error-planner",
+      "width": 375,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 375,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "error-supply",
+      "width": 375,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "error-planner",
+      "width": 640,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 640,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "error-supply",
+      "width": 640,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "error-planner",
+      "width": 768,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 768,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "error-supply",
+      "width": 768,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "error-planner",
+      "width": 1024,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 1024,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "error-supply",
+      "width": 1024,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "error-planner",
+      "width": 1280,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 1280,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "error-supply",
+      "width": 1280,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "error-planner",
+      "width": 1440,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 1440,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "error-supply",
+      "width": 1440,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "error-planner",
+      "width": 1920,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 1920,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "error-supply",
+      "width": 1920,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "loading-planner",
+      "width": 375,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 375,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "loading-supply",
+      "width": 375,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "loading-planner",
+      "width": 640,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 640,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "loading-supply",
+      "width": 640,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "loading-planner",
+      "width": 768,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 768,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "loading-supply",
+      "width": 768,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "loading-planner",
+      "width": 1024,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 1024,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "loading-supply",
+      "width": 1024,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "loading-planner",
+      "width": 1280,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 1280,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "loading-supply",
+      "width": 1280,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "loading-planner",
+      "width": 1440,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 1440,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "loading-supply",
+      "width": 1440,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "loading-planner",
+      "width": 1920,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 1920,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "loading-supply",
+      "width": 1920,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "missing-planner",
+      "width": 375,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 375,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "missing-coordinates",
+      "width": 375,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "missing-supply",
+      "width": 375,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "missing-planner",
+      "width": 640,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 640,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "missing-coordinates",
+      "width": 640,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "missing-supply",
+      "width": 640,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "missing-planner",
+      "width": 768,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 768,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "missing-coordinates",
+      "width": 768,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "missing-supply",
+      "width": 768,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "missing-planner",
+      "width": 1024,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 1024,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "missing-coordinates",
+      "width": 1024,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "missing-supply",
+      "width": 1024,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "missing-planner",
+      "width": 1280,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 1280,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "missing-coordinates",
+      "width": 1280,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "missing-supply",
+      "width": 1280,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "missing-planner",
+      "width": 1440,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 1440,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "missing-coordinates",
+      "width": 1440,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "missing-supply",
+      "width": 1440,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "missing-planner",
+      "width": 1920,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 1920,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "missing-coordinates",
+      "width": 1920,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "missing-supply",
+      "width": 1920,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "long-planner",
+      "width": 375,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 375,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "long-map-open",
+      "width": 375,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 320,
+      "markers": 2,
+      "errors": []
+    },
+    {
+      "name": "long-map-return",
+      "width": 375,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 320,
+      "markers": 2,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 375,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "long-supply",
+      "width": 375,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "long-planner",
+      "width": 640,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 640,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "long-map-open",
+      "width": 640,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 400,
+      "markers": 2,
+      "errors": []
+    },
+    {
+      "name": "long-map-return",
+      "width": 640,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 400,
+      "markers": 2,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 640,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "long-supply",
+      "width": 640,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "long-planner",
+      "width": 768,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 768,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "long-map-open",
+      "width": 768,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 400,
+      "markers": 2,
+      "errors": []
+    },
+    {
+      "name": "long-map-return",
+      "width": 768,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 400,
+      "markers": 2,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 768,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "long-supply",
+      "width": 768,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "long-planner",
+      "width": 1024,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 1024,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "long-map-open",
+      "width": 1024,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 400,
+      "markers": 2,
+      "errors": []
+    },
+    {
+      "name": "long-map-return",
+      "width": 1024,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 400,
+      "markers": 2,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 1024,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "long-supply",
+      "width": 1024,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "long-planner",
+      "width": 1280,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 1280,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "long-map-open",
+      "width": 1280,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 400,
+      "markers": 2,
+      "errors": []
+    },
+    {
+      "name": "long-map-return",
+      "width": 1280,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 400,
+      "markers": 2,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 1280,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "long-supply",
+      "width": 1280,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "long-planner",
+      "width": 1440,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 1440,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "long-map-open",
+      "width": 1440,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 400,
+      "markers": 2,
+      "errors": []
+    },
+    {
+      "name": "long-map-return",
+      "width": 1440,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 400,
+      "markers": 2,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 1440,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "long-supply",
+      "width": 1440,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "long-planner",
+      "width": 1920,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 1920,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "long-map-open",
+      "width": 1920,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 400,
+      "markers": 2,
+      "errors": []
+    },
+    {
+      "name": "long-map-return",
+      "width": 1920,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 400,
+      "markers": 2,
+      "errors": []
+    },
+    {
+      "name": "confirmed-closed",
+      "width": 1920,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    },
+    {
+      "name": "long-supply",
+      "width": 1920,
+      "overflow": false,
+      "closedMapHeight": 0,
+      "brokenImages": 0,
+      "mapHeight": 0,
+      "markers": 0,
+      "errors": []
+    }
+  ],
+  "tileRequests": [
+    {
+      "scene": "populated",
+      "host": "api.mapbox.com",
+      "path": "/styles/v1/mapbox/light-v11"
+    },
+    {
+      "scene": "populated",
+      "host": "events.mapbox.com",
+      "path": "/events/v2"
+    },
+    {
+      "scene": "populated",
+      "host": "events.mapbox.com",
+      "path": "/events/v2"
+    },
+    {
+      "scene": "populated",
+      "host": "api.mapbox.com",
+      "path": "/map-sessions/v1"
+    },
+    {
+      "scene": "populated",
+      "host": "api.mapbox.com",
+      "path": "/styles/v1/mapbox/light-v11"
+    },
+    {
+      "scene": "populated",
+      "host": "events.mapbox.com",
+      "path": "/events/v2"
+    },
+    {
+      "scene": "populated",
+      "host": "events.mapbox.com",
+      "path": "/events/v2"
+    },
+    {
+      "scene": "populated",
+      "host": "api.mapbox.com",
+      "path": "/map-sessions/v1"
+    },
+    {
+      "scene": "populated",
+      "host": "api.mapbox.com",
+      "path": "/styles/v1/mapbox/light-v11"
+    },
+    {
+      "scene": "populated",
+      "host": "events.mapbox.com",
+      "path": "/events/v2"
+    },
+    {
+      "scene": "populated",
+      "host": "events.mapbox.com",
+      "path": "/events/v2"
+    },
+    {
+      "scene": "populated",
+      "host": "api.mapbox.com",
+      "path": "/map-sessions/v1"
+    },
+    {
+      "scene": "populated",
+      "host": "api.mapbox.com",
+      "path": "/styles/v1/mapbox/light-v11"
+    },
+    {
+      "scene": "populated",
+      "host": "events.mapbox.com",
+      "path": "/events/v2"
+    },
+    {
+      "scene": "populated",
+      "host": "events.mapbox.com",
+      "path": "/events/v2"
+    },
+    {
+      "scene": "populated",
+      "host": "api.mapbox.com",
+      "path": "/map-sessions/v1"
+    },
+    {
+      "scene": "populated",
+      "host": "api.mapbox.com",
+      "path": "/styles/v1/mapbox/light-v11"
+    },
+    {
+      "scene": "populated",
+      "host": "events.mapbox.com",
+      "path": "/events/v2"
+    },
+    {
+      "scene": "populated",
+      "host": "events.mapbox.com",
+      "path": "/events/v2"
+    },
+    {
+      "scene": "populated",
+      "host": "api.mapbox.com",
+      "path": "/map-sessions/v1"
+    },
+    {
+      "scene": "populated",
+      "host": "api.mapbox.com",
+      "path": "/styles/v1/mapbox/light-v11"
+    },
+    {
+      "scene": "populated",
+      "host": "events.mapbox.com",
+      "path": "/events/v2"
+    },
+    {
+      "scene": "populated",
+      "host": "events.mapbox.com",
+      "path": "/events/v2"
+    },
+    {
+      "scene": "populated",
+      "host": "api.mapbox.com",
+      "path": "/map-sessions/v1"
+    },
+    {
+      "scene": "populated",
+      "host": "api.mapbox.com",
+      "path": "/styles/v1/mapbox/light-v11"
+    },
+    {
+      "scene": "populated",
+      "host": "events.mapbox.com",
+      "path": "/events/v2"
+    },
+    {
+      "scene": "populated",
+      "host": "events.mapbox.com",
+      "path": "/events/v2"
+    },
+    {
+      "scene": "populated",
+      "host": "api.mapbox.com",
+      "path": "/map-sessions/v1"
+    },
+    {
+      "scene": "long",
+      "host": "api.mapbox.com",
+      "path": "/styles/v1/mapbox/light-v11"
+    },
+    {
+      "scene": "long",
+      "host": "events.mapbox.com",
+      "path": "/events/v2"
+    },
+    {
+      "scene": "long",
+      "host": "events.mapbox.com",
+      "path": "/events/v2"
+    },
+    {
+      "scene": "long",
+      "host": "api.mapbox.com",
+      "path": "/map-sessions/v1"
+    },
+    {
+      "scene": "long",
+      "host": "api.mapbox.com",
+      "path": "/styles/v1/mapbox/light-v11"
+    },
+    {
+      "scene": "long",
+      "host": "events.mapbox.com",
+      "path": "/events/v2"
+    },
+    {
+      "scene": "long",
+      "host": "events.mapbox.com",
+      "path": "/events/v2"
+    },
+    {
+      "scene": "long",
+      "host": "api.mapbox.com",
+      "path": "/map-sessions/v1"
+    },
+    {
+      "scene": "long",
+      "host": "api.mapbox.com",
+      "path": "/styles/v1/mapbox/light-v11"
+    },
+    {
+      "scene": "long",
+      "host": "events.mapbox.com",
+      "path": "/events/v2"
+    },
+    {
+      "scene": "long",
+      "host": "events.mapbox.com",
+      "path": "/events/v2"
+    },
+    {
+      "scene": "long",
+      "host": "api.mapbox.com",
+      "path": "/map-sessions/v1"
+    },
+    {
+      "scene": "long",
+      "host": "api.mapbox.com",
+      "path": "/styles/v1/mapbox/light-v11"
+    },
+    {
+      "scene": "long",
+      "host": "events.mapbox.com",
+      "path": "/events/v2"
+    },
+    {
+      "scene": "long",
+      "host": "events.mapbox.com",
+      "path": "/events/v2"
+    },
+    {
+      "scene": "long",
+      "host": "api.mapbox.com",
+      "path": "/map-sessions/v1"
+    },
+    {
+      "scene": "long",
+      "host": "api.mapbox.com",
+      "path": "/styles/v1/mapbox/light-v11"
+    },
+    {
+      "scene": "long",
+      "host": "events.mapbox.com",
+      "path": "/events/v2"
+    },
+    {
+      "scene": "long",
+      "host": "events.mapbox.com",
+      "path": "/events/v2"
+    },
+    {
+      "scene": "long",
+      "host": "api.mapbox.com",
+      "path": "/map-sessions/v1"
+    },
+    {
+      "scene": "long",
+      "host": "api.mapbox.com",
+      "path": "/styles/v1/mapbox/light-v11"
+    },
+    {
+      "scene": "long",
+      "host": "events.mapbox.com",
+      "path": "/events/v2"
+    },
+    {
+      "scene": "long",
+      "host": "events.mapbox.com",
+      "path": "/events/v2"
+    },
+    {
+      "scene": "long",
+      "host": "api.mapbox.com",
+      "path": "/map-sessions/v1"
+    },
+    {
+      "scene": "long",
+      "host": "api.mapbox.com",
+      "path": "/styles/v1/mapbox/light-v11"
+    },
+    {
+      "scene": "long",
+      "host": "events.mapbox.com",
+      "path": "/events/v2"
+    },
+    {
+      "scene": "long",
+      "host": "events.mapbox.com",
+      "path": "/events/v2"
+    },
+    {
+      "scene": "long",
+      "host": "api.mapbox.com",
+      "path": "/map-sessions/v1"
+    }
+  ]
+}

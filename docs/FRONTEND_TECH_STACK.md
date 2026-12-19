@@ -25,8 +25,8 @@ Build a responsive, installable React web application for donors, collection cen
 | clsx / tailwind-merge | Conditional styling; shadcn utility | Recommended |
 | date-fns | Date formatting | Recommended |
 | recharts | Operational dashboard charts | Optional |
-| leaflet / react-leaflet | M13 public centre and authorized operational connection maps | Approved M13 |
-| @types/leaflet | Leaflet TypeScript definitions | M13 dev dependency |
+| mapbox-gl | Explicitly opened, privacy-approved street maps and GeoJSON delivery connections | 3.37.0 (M13.2A) |
+| @types/geojson | Typed provider-independent delivery connection GeoJSON | 7946.0.16 dev dependency |
 | motion | Restrained UI transitions | Optional |
 | vite-plugin-pwa | Manifest and service worker | Recommended after core workflow |
 | ESLint | Linting, TypeScript and React Hooks rules | Core dev tool |
@@ -55,8 +55,9 @@ Install enhancements only when required:
 
 ```bash
 npm install motion recharts
-npm install leaflet react-leaflet
-npm install -D @types/leaflet vite-plugin-pwa
+npm install --save-exact mapbox-gl@3.37.0
+npm install -D --save-exact @types/geojson@7946.0.16
+npm install -D vite-plugin-pwa
 npm install -D prettier vitest @testing-library/react @testing-library/jest-dom @testing-library/user-event jsdom
 ```
 
@@ -193,7 +194,7 @@ Donation pledges are not available inventory until received. Allocations reserve
 
 ## 11. Maps, analytics and motion
 
-Leaflet is optional. Import its CSS, provide explicit map height and attribution, and use an appropriate tile provider under its usage policy. Do not assume public OpenStreetMap tiles are unlimited or suitable for offline caching. Use a plain address list and external directions link if maps delay the MVP. Do not expose beneficiary addresses publicly.
+Mapbox GL JS 3.37.0 renders street maps only after explicit opening and approval by the existing public-directory or exact Jaipur policy. The SDK/CSS are lazy-loaded behind that policy. Protected, unknown and mixed scopes use a local SVG schematic without loading the SDK or contacting any map provider. Use only the existing public VITE_MAPBOX_ACCESS_TOKEN; reject secret tokens and fall back safely on missing/invalid configuration. Preserve required Mapbox/OpenStreetMap attribution, authorized address lists and explicit Google navigation. Do not add offline provider caching, device geolocation, geocoding or directions APIs.
 
 Use Recharts for a small number of useful operational charts, with accessible labels and tabular alternatives. Derive counts from backend data; label demo data clearly. Motion is optional: use short transitions (150–250 ms), respect prefers-reduced-motion, and never delay critical actions.
 
@@ -258,8 +259,18 @@ Existing React/TypeScript/Tailwind/shared primitives and single RTK Query API re
 
 Administrator allocation history has pending/resolved discrepancy filters, actual/missing counts and review links. Delivery details expose notes and explicit reviewed write-off confirmation only to ADMIN. Resolution invalidates Deliveries/Allocations/Inventory; fulfillment is unchanged. Seven inventory counters remain distinct. Strict Zod schemas accept valid legacy inventory defaults/verified delivery DTOs while checking new conservation and receipt relationships. Logout/session isolation, imports, routing and API error handling remain. See DELIVERY_DISCREPANCY_MILESTONE.md for verification evidence and rollout.
 
-## Milestone 13 maps
+## Historical Milestone 13 maps (renderer superseded by M13.2A)
 
 Approved pinned dependencies: Leaflet 1.9.4, React Leaflet 5.0.0, @types/leaflet 1.9.21. Existing RTK Query/role architecture remains. Shared source-owned maps provide lazy CSS/JS, explicit dimensions, C/S DivIcons, paired validation, bounds/refit on resize, disposed listeners, error/loading states and complete lists. Selection keeps each delivery identity even when endpoints overlap. Public runtime configuration is public/map-config.json, with no provider secrets or offline tile cache. Public centre maps retain tiles. Operational maps default to private vectors, with an exact campaign/ID/type/coordinate allowlist for the two approved Jaipur demo points. Provider responses are scoped, aborted requests ignored, and the canvas is replaced on scope changes before fitting a private viewport. Responsive viewport-based heights and a wider delivery-detail column use dashboard space without changing action forms.
 
 Existing cache invalidation/focus/manual refresh remains authoritative; confirmed release also removes exact-location caches immediately. No GPS, instant cross-user sync or road routing. Explicit Google links suppress synthetic destinations. Separate tests/browser fixtures substitute only local synthetic API/auth on an isolated server; production does not import them. See [MAPS_LOCATION_MILESTONE.md](MAPS_LOCATION_MILESTONE.md) for policies, evidence and rollout.
+
+## Milestone 13.2A Mapbox architecture
+
+The current renderer replaces all Leaflet/React Leaflet code and direct OSM tile requests. MapPanel keeps scope, opening, selection and address-list composition; MapCanvas chooses local SVG or a lazy MapboxCanvas. MapboxCanvas owns one map per open approved panel, C/S DOM markers, text-only popups, state/selection GeoJSON line layers, viewport fitting, resize listeners and cleanup. Ordinary selection/data updates reuse the instance. Changing privacy scope removes the old map before private coordinates are rendered. Hidden browser tabs dispose provider instances; reopening/revisiting can incur another map load.
+
+Coordinates remain authoritative DynamoDB/API fields. The existing latitude/longitude validator, Haversine calculations, deterministic sorting, DTOs and mutations are unchanged. Mapbox conversion is explicitly [longitude, latitude]; valid polar coordinates outside the street projection use a local schematic. Missing physical quantities and distances are not invented. Existing Google destination links retain their authorization and synthetic-location restrictions.
+
+Frontend/.env.local remains ignored and unchanged. Frontend/.env.example contains only an empty public-token placeholder. The old public/map-config.json has been removed. Mapbox uses the fixed light-v11 style; no runtime geocoder, address autocomplete, backend token or extra React wrapper was introduced. The PWA plugin remains unconfigured, so no custom provider-resource caching was added. Mapbox billing is separate from AWS and is not guaranteed free; explicit lazy opening limits usage but repeated loads can be billable.
+
+See [MAPBOX_MIGRATION_MILESTONE.md](MAPBOX_MIGRATION_MILESTONE.md) for route audit, evidence, limitations and the manual checklist. The historical M13 sections above describe the earlier implementation only.

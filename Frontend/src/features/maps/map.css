@@ -1,5 +1,5 @@
 .wb-map {
-  height: clamp(22rem, 60vh, 36rem);
+  height: 20rem;
   width: 100%;
   min-width: 0;
   background: var(--secondary);
@@ -43,16 +43,83 @@
 .wb-connection-selected {
   stroke: var(--primary);
 }
-.wb-map .leaflet-control-attribution {
-  font-size: 12px;
+.wb-map .mapboxgl-ctrl-attrib {
+  font-size: 11px;
+  max-width: calc(100% - 10px);
 }
-.wb-map .leaflet-control-zoom a {
+.wb-map .mapboxgl-ctrl-group button {
   width: 44px;
   height: 44px;
-  line-height: 44px;
 }
-@media (min-width: 1024px) {
+.wb-map-frame {
+  position: relative;
+  min-width: 0;
+}
+.wb-map-loading {
+  position: absolute;
+  top: 1rem;
+  left: 4rem;
+  padding: 0.5rem;
+  background: var(--card);
+  font-size: 0.875rem;
+  pointer-events: none;
+}
+.wb-marker {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  cursor: pointer;
+}
+.wb-schematic {
+  position: relative;
+  overflow: hidden;
+}
+.wb-schematic > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.wb-schematic > .wb-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+.wb-schematic-label {
+  padding: 0.5rem 0.5rem 0;
+  margin-bottom: 0.5rem;
+  font-size: 0.75rem;
+}
+.wb-schematic-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+  padding: 0 0.5rem 0.5rem;
+  max-height: 6rem;
+  overflow: auto;
+}
+.wb-map .mapboxgl-popup {
+  font: 14px/1.5 var(--font-sans);
+}
+.wb-map .mapboxgl-popup-content {
+  overflow-wrap: anywhere;
+}
+.wb-schematic-picker button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--input);
+  background: var(--card);
+  border-radius: 0.25rem;
+}
+.wb-schematic-picker button[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.wb-map .wb-connection {
+  cursor: pointer;
+}
+@media (min-width: 640px) {
   .wb-map {
-    height: clamp(28rem, 65vh, 44rem);
+    height: 25rem;
   }
 }

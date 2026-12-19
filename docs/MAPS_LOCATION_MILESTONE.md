@@ -1,5 +1,8 @@
 # Milestone 13 — Maps, geocoding and delivery connections
 
+> Historical implementation record. Milestone 13.2A replaces the Leaflet renderer and runtime OSM configuration with Mapbox GL JS plus local privacy-safe schematics. Existing backend/location contracts and operator tooling remain. See [the current migration report](MAPBOX_MIGRATION_MILESTONE.md).
+
+
 ## 1. Implementation summary
 
 Added interactive Leaflet maps to the existing collection-centre directory, administrator allocation workspace, volunteer dashboard and authorized delivery details/lists. Maps display authoritative organizations, proposals and individual delivery records. Existing account, allocation, pickup, arrival, receipt, discrepancy, write-off, inventory and requirement transactions remain unchanged. No live organization coordinates were modified, no geocoding request was made, and nothing was deployed, committed or pushed.

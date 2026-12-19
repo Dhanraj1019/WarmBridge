@@ -1,27 +1,15 @@
 import { z } from "zod";
-const https = z.string().refine((value) => {
-  try {
-    const url = new URL(value);
-    return (
-      url.protocol === "https:" && !url.username && !url.password && !url.hash
-    );
-  } catch {
-    return false;
-  }
-});
+
+// Public browser token only. Never echo configuration or provider errors.
+// Syntax validation does not imply server acceptance.
 export const mapConfigSchema = z.strictObject({
-  tileUrl: https.refine((value) =>
-    ["{z}", "{x}", "{y}"].every((part) => value.includes(part)),
-  ),
-  attributionText: z.string().min(1).max(200),
-  attributionUrl: https,
+  accessToken: z.string().regex(/^pk\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/),
 });
 export type MapConfig = z.infer<typeof mapConfigSchema>;
-export async function loadMapConfig(signal: AbortSignal): Promise<MapConfig> {
-  const response = await fetch("/map-config.json", {
-    signal,
-    credentials: "omit",
-  });
-  if (!response.ok) throw Error("Map provider configuration unavailable.");
-  return mapConfigSchema.parse(await response.json());
+export const mapboxStyle = "mapbox://styles/mapbox/light-v11";
+export function getMapConfig(
+  token: unknown = import.meta.env.VITE_MAPBOX_ACCESS_TOKEN,
+): MapConfig | undefined {
+  const result = mapConfigSchema.safeParse({ accessToken: token });
+  return result.success ? result.data : undefined;
 }

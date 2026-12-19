@@ -1,0 +1,44 @@
+{
+  "baseline": {
+    "numTotalTests": 369,
+    "numPassedTests": 342,
+    "numFailedTests": 27
+  },
+  "final": {
+    "numTotalTests": 432,
+    "numPassedTests": 421,
+    "numFailedTests": 11
+  },
+  "newFailures": [],
+  "resolvedBaselineFailures": [
+    "approved demo basemaps and scope transitions does not hide an unapproved repeated delivery snapshot during marker deduplication",
+    "approved demo basemaps and scope transitions enables reviewed Jaipur endpoints for authenticated ADMIN while retaining assignment/state/lines",
+    "approved demo basemaps and scope transitions enables reviewed Jaipur endpoints for authenticated CENTRE_MANAGER while retaining assignment/state/lines",
+    "approved demo basemaps and scope transitions enables reviewed Jaipur endpoints for authenticated SHELTER_MANAGER while retaining assignment/state/lines",
+    "approved demo basemaps and scope transitions enables reviewed Jaipur endpoints for authenticated VOLUNTEER while retaining assignment/state/lines",
+    "approved demo basemaps and scope transitions revokes tiles immediately when the authenticated campaign changes or the session ends",
+    "centre workspace and receipt confirmation lists pending centre donations and performs one reference lookup",
+    "role-based mapping integration keeps actual partial receipt and discrepancy status visible alongside the connection",
+    "role-based mapping integration lets donors select a centre from the synchronized list and use the unchanged pledge form",
+    "role-based mapping integration shows ADMIN organizations with types and bounded refreshed location requests",
+    "role-based mapping integration uses authorized delivery connections for CENTRE_MANAGER",
+    "role-based mapping integration uses authorized delivery connections for SHELTER_MANAGER",
+    "shared map interactions and fallbacks (mocked Leaflet) excludes cancelled connections by default and permits explicit history",
+    "shared map interactions and fallbacks (mocked Leaflet) never fetches external tile configuration for operational locations",
+    "shared map interactions and fallbacks (mocked Leaflet) preserves separate overlapping delivery identities and synchronizes line/list selection",
+    "shared map interactions and fallbacks (mocked Leaflet) retains the complete address fallback after tile errors"
+  ],
+  "remainingBaselineFailures": [
+    "M12.1 actual shelter receipt reviews and confirms explicit actual receipt 0 without optimistic fulfillment",
+    "M12.1 actual shelter receipt reviews and confirms explicit actual receipt 46 without optimistic fulfillment",
+    "M12.1 administrator review and stock presentation filters pending/resolved cases with bounded requests and review links",
+    "history, detail and cache retries a failed detail read without implying that a new pledge was submitted",
+    "inventory projection, pagination, read-only admin and cache tags renders actual counters with responsive card grids and no stock editing controls",
+    "pledge review, commit and uncertain retries requires review, sends the strict payload once, then shows committed reference and drop-off instructions",
+    "public directory and donor navigation loads public centres without Cognito or bearer headers and labels synthetic locations",
+    "role-specific delivery workspace admin history reflects assigned/verified states and only available unclaimed tasks expose cancellation",
+    "role-specific delivery workspace renders real available tasks and volunteer navigation without automatic claims",
+    "shelter requirement creation offers existing shelter navigation and assigned shelter without organization selection",
+    "shelter requirement creation requires review, creates strict payload and displays only confirmed server values"
+  ]
+}

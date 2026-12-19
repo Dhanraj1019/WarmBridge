@@ -1,302 +1,310 @@
-import { mkdir, writeFile, readFile } from "node:fs/promises";
-const reportDir = process.env.MAP_REPORT_DIR ?? "docs/maps-basemap";
-const tileFixture = (await readFile("tests/browser/tile-fixture.svg")).toString(
-  "base64",
+import { connectBrowser, mkdir, writeFile } from "./mapbox-browser.mjs";
+const reportDir = process.env.MAP_REPORT_DIR ?? "docs/mapbox-migration/after";
+let activeScene,
+  errors = [];
+const browser = await connectBrowser(
+  () => activeScene,
+  () => errors,
 );
-let activeScene;
-const tileRequests = [];
-const target = await fetch("http://127.0.0.1:9223/json/new?about:blank", {
-  method: "PUT",
-}).then((r) => r.json());
-const ws = new WebSocket(target.webSocketDebuggerUrl);
-await new Promise((resolve, reject) => {
-  ws.onopen = resolve;
-  ws.onerror = reject;
-});
-let serial = 0;
-const pending = new Map();
-let errors = [];
-ws.onmessage = ({ data }) => {
-  const m = JSON.parse(data);
-  if (m.method === "Fetch.requestPaused") {
-    const { requestId, request } = m.params;
-    if (request.url.startsWith("https://tile.openstreetmap.org/")) {
-      tileRequests.push({ scene: activeScene, url: request.url });
-      if (activeScene !== "tile-failure") {
-        void cdp("Fetch.fulfillRequest", {
-          requestId,
-          responseCode: 200,
-          responseHeaders: [{ name: "Content-Type", value: "image/svg+xml" }],
-          body: tileFixture,
-        });
-        return;
-      }
-    }
-    void cdp("Fetch.failRequest", {
-      requestId,
-      errorReason: "BlockedByClient",
-    });
-  }
-  if (m.method === "Runtime.exceptionThrown")
-    errors.push(
-      m.params.exceptionDetails.exception?.description ??
-        m.params.exceptionDetails.text,
-    );
-  if (pending.has(m.id)) {
-    const p = pending.get(m.id);
-    clearTimeout(p.timer);
-    pending.delete(m.id);
-    m.error ? p.reject(Error(JSON.stringify(m.error))) : p.resolve(m.result);
-  }
-};
-const cdp = (method, params = {}) =>
-  new Promise((resolve, reject) => {
-    const id = ++serial;
-    const timer = setTimeout(() => reject(Error(method + " timed out")), 20000);
-    pending.set(id, { resolve, reject, timer });
-    ws.send(JSON.stringify({ id, method, params }));
-  });
-async function evaluate(expression) {
-  const r = await cdp("Runtime.evaluate", {
-    expression,
-    awaitPromise: true,
-    returnByValue: true,
-  });
-  if (r.exceptionDetails) throw Error(JSON.stringify(r.exceptionDetails));
-  return r.result.value;
-}
-async function until(expression) {
-  for (let i = 0; i < 120; i++) {
-    if (errors.length) throw Error(errors.join("\n"));
-    if (await evaluate(expression)) return;
-    await new Promise((r) => setTimeout(r, 100));
-  }
-  throw Error(
-    "Timed out: " +
-      expression +
-      " " +
-      (await evaluate("document.body.innerText.slice(-2000)")),
-  );
-}
-async function click(text) {
-  await until(
-    `[...document.querySelectorAll('button')].some(e=>e.textContent.trim()===${JSON.stringify(text)})`,
-  );
-  await evaluate(
-    `[...document.querySelectorAll('button')].find(e=>e.textContent.trim()===${JSON.stringify(text)}).click()`,
-  );
-}
-const scenes = process.env.MAP_SCENES?.split(",") ?? [
-  "donor",
-  "admin",
-  "proposal",
-  "multiple",
-  "volunteer",
-  "centre",
-  "shelter",
-  "verified",
-  "missing",
-  "tile-failure",
-  "available",
-  "dashboard",
-  "private",
-  "mixed",
-  "wrong-campaign",
-  "scope-change",
+const { cdp, evaluate, until, click, ws } = browser;
+const widths = [375, 390, 640, 768, 1024, 1280, 1440, 1920];
+const cases = [
+  {
+    name: "public",
+    page: "maps.html?scene=public",
+    open: "Show collection centre map",
+  },
+  {
+    name: "admin",
+    page: "maps.html?scene=admin",
+    setup: "Supply & demand",
+    open: "Show organization map",
+    full: true,
+  },
+  {
+    name: "donor",
+    page: "donor.html?page=centres",
+    open: "Show collection centre map",
+    full: true,
+  },
+  {
+    name: "centre",
+    page: "centre.html?scene=populated",
+    open: "Show delivery connection map",
+    full: true,
+  },
+  {
+    name: "shelter",
+    page: "shelter.html?scene=populated",
+    open: "Show delivery connection map",
+    full: true,
+  },
+  {
+    name: "volunteer",
+    page: "volunteer.html?scene=populated",
+    open: "Show delivery connection map",
+    full: true,
+  },
+  {
+    name: "centre-list",
+    page: "centre.html?scene=populated&page=deliveries",
+    open: "Show delivery connection map",
+  },
+  {
+    name: "shelter-list",
+    page: "shelter.html?scene=populated&page=deliveries",
+    open: "Show delivery connection map",
+  },
+  {
+    name: "volunteer-list",
+    page: "volunteer.html?scene=populated&page=deliveries",
+    open: "Show delivery connection map",
+  },
+  ...["centre", "shelter", "volunteer"].map((role) => ({
+    name: role + "-detail",
+    page: "maps.html?scene=" + role,
+    open: "Show delivery connections",
+  })),
+  {
+    name: "confirmed",
+    page: "maps.html?scene=multiple",
+    setup: "Confirmed allocations",
+    open: "Show delivery connections",
+  },
+  {
+    name: "proposal",
+    page: "maps.html?scene=proposal",
+    proposal: true,
+    open: "Show proposed allocation connection",
+  },
+  {
+    name: "history-zero",
+    page: "shelter.html?scene=populated&page=deliveries",
+    setup: "History",
+    open: "Show delivery connection map",
+  },
+  {
+    name: "verified",
+    page: "maps.html?scene=verified",
+    open: "Show delivery connections",
+  },
+  {
+    name: "private",
+    page: "maps.html?scene=private",
+    open: "Show delivery connections",
+    private: true,
+  },
+  {
+    name: "mixed",
+    page: "maps.html?scene=mixed",
+    setup: "Supply & demand",
+    open: "Show organization map",
+    private: true,
+  },
+  {
+    name: "wrong-campaign",
+    page: "maps.html?scene=wrong-campaign",
+    setup: "Supply & demand",
+    open: "Show organization map",
+    private: true,
+  },
+  {
+    name: "missing",
+    page: "maps.html?scene=missing",
+    setup: "Supply & demand",
+    open: "Show organization map",
+    private: true,
+  },
+  { name: "missing-all", page: "centre.html?scene=missing", none: true },
+  { name: "available", page: "maps.html?scene=available", none: true },
+  {
+    name: "tile-failure",
+    page: "maps.html?scene=tile-failure",
+    open: "Show collection centre map",
+    fallback: true,
+  },
+  {
+    name: "invalid-token",
+    page: "maps.html?scene=donor",
+    open: "Show collection centre map",
+    fallback: true,
+  },
+  {
+    name: "scope-change",
+    page: "maps.html?scene=scope-change",
+    open: "Show scope map",
+    transition: true,
+  },
+  {
+    name: "zero-coordinate",
+    page: "maps.html?scene=zero-coordinate",
+    open: "Show geometry map",
+  },
+  {
+    name: "identical",
+    page: "maps.html?scene=identical",
+    open: "Show geometry map",
+  },
 ];
 const results = [];
+async function inspect(test, width, state) {
+  await evaluate("document.fonts.ready");
+  await new Promise((r) => setTimeout(r, 180));
+  const data = await evaluate(`(()=>{
+  const visible=e=>e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0;
+  const maps=[...document.querySelectorAll('.wb-map')].filter(visible);
+  const bounds=maps[0]?.getBoundingClientRect();
+  const markers=[...document.querySelectorAll('.wb-marker')].filter(visible);
+  return {overflow:document.documentElement.scrollWidth>innerWidth,brokenImages:[...document.images].filter(i=>visible(i)&&i.complete&&!i.naturalWidth).length,maps:maps.length,mapHeight:bounds?.height??0,markers:markers.length,markersOutside:bounds?markers.filter(e=>{const r=e.getBoundingClientRect();return r.left<bounds.left-1||r.right>bounds.right+1||r.top<bounds.top-1||r.bottom>bounds.bottom+1}).length:0,activeProviders:window.__warmbridgeMaps?.filter(r=>!r.removed).length??0,schematic:!!document.querySelector('.wb-schematic'),connections:window.__wbConnections(),selectedConnections:window.__wbSelected(),attribution:!!document.querySelector('.mapboxgl-ctrl-attrib'),externalDirections:!!document.querySelector('a[href*="google.com/maps"]'),providerResourceLoads:performance.getEntriesByType('resource').filter(r=>r.name.includes('mapbox-gl')).length};
+ })()`);
+  if (
+    data.overflow ||
+    data.brokenImages ||
+    data.markersOutside ||
+    errors.length ||
+    data.maps > 1
+  )
+    throw Error(
+      JSON.stringify({ test: test.name, width, state, ...data, errors }),
+    );
+  if (state === "closed" && (data.maps || data.activeProviders))
+    throw Error("Closed map initialized or reserved a viewport");
+  if (state === "open" && data.mapHeight !== (width < 640 ? 320 : 400))
+    throw Error("Incorrect responsive map height");
+  if (
+    state === "open" &&
+    !test.private &&
+    !test.fallback &&
+    (!data.activeProviders || !data.attribution)
+  )
+    throw Error("Approved Mapbox map or attribution missing");
+  if (test.private && (data.activeProviders || data.providerResourceLoads))
+    throw Error("Protected scope loaded Mapbox SDK or initialized provider");
+  if (test.none && data.maps)
+    throw Error("Missing/minimized location scope rendered a map");
+  results.push({
+    scene: test.name,
+    width,
+    state,
+    ...data,
+    errors: [...errors],
+  });
+  const { cssContentSize: size } = await cdp("Page.getLayoutMetrics");
+  const image = await cdp("Page.captureScreenshot", {
+    format: "png",
+    captureBeyondViewport: true,
+    clip: { x: 0, y: 0, width: size.width, height: size.height, scale: 1 },
+  });
+  await writeFile(
+    `${reportDir}/${test.name}-${state}-${width}.png`,
+    Buffer.from(image.data, "base64"),
+  );
+}
 try {
   await mkdir(reportDir, { recursive: true });
-  await cdp("Page.enable");
-  await cdp("Runtime.enable");
-  await cdp("Network.enable");
-  // No real tiles, AWS calls, geocoding or navigation requests leave this browser.
-  await cdp("Network.setBlockedURLs", {
-    urls: ["http://warmbridge.test/*"],
-  });
-  // Intercept every HTTPS request before it leaves Chrome. Approved tile URLs
-  // receive a local, visibly labelled synthetic grid; all other requests fail.
-  await cdp("Fetch.enable", { patterns: [{ urlPattern: "https://*" }] });
-  for (const scene of scenes) {
-    activeScene = scene;
+  for (const test of cases.filter(
+    (test) =>
+      !process.env.MAP_SCENES ||
+      process.env.MAP_SCENES.split(",").includes(test.name),
+  )) {
+    activeScene = test.name;
     errors = [];
+    const before = browser.requests.length;
     await cdp("Emulation.setDeviceMetricsOverride", {
       width: 1440,
-      height: 900,
+      height: 1000,
       deviceScaleFactor: 1,
       mobile: false,
     });
     await cdp("Page.navigate", {
-      url: "http://127.0.0.1:5178/tests/browser/maps.html?scene=" + scene,
+      url: "http://127.0.0.1:5178/tests/browser/" + test.page,
     });
-    await until(`document.querySelector('h1')!==null`);
-    if (scene === "proposal") {
+    await until("document.querySelector('h1')!==null");
+    if (test.setup) await click(test.setup);
+    if (test.proposal) {
       await click("Generate allocation preview");
       await until(
-        `document.querySelector('[aria-label="Review proposal 1"]')!==null`,
+        "document.querySelector('[aria-label=\"Review proposal 1\"]')!==null",
       );
       await evaluate(
-        `document.querySelector('[aria-label="Review proposal 1"]').click()`,
-      );
-      await click("Show proposed allocation connection");
-    } else if (["donor", "tile-failure"].includes(scene)) {
-      await click("Show collection centre map");
-    } else if (
-      ["admin", "missing", "mixed", "wrong-campaign"].includes(scene)
-    ) {
-      await click("Show organization map");
-    } else if (scene === "scope-change") {
-      await click("Show scope map");
-    } else if (scene !== "available") {
-      await click("Show delivery connections");
-    }
-    if (scene !== "available")
-      await until(`document.querySelector('.leaflet-marker-icon')!==null`);
-    if (scene === "tile-failure")
-      await until(
-        `document.body.textContent.includes('Map tiles unavailable')`,
-      );
-    const privateScene = [
-      "private",
-      "mixed",
-      "missing",
-      "wrong-campaign",
-      "available",
-      "tile-failure",
-    ].includes(scene);
-    if (!privateScene) {
-      await until(`document.querySelectorAll('.leaflet-tile-loaded').length>0`);
-      await until(
-        `[...document.querySelectorAll('.leaflet-tile')].every(i=>i.complete&&i.naturalWidth>0)`,
-      );
-      await until(
-        `document.body.textContent.includes('OpenStreetMap contributors')`,
+        "document.querySelector('[aria-label=\"Review proposal 1\"]').click()",
       );
     }
-    if (scene === "scope-change") {
-      const previousRequests = tileRequests.length;
-      await click("Private coordinates");
+    if (!test.none)
       await until(
-        `document.querySelectorAll('.leaflet-tile-pane img').length===0`,
+        `[...document.querySelectorAll('button')].some(e=>e.textContent.trim()===${JSON.stringify(test.open)})`,
       );
-      await until(
-        `document.body.textContent.includes('external map tiles are disabled')`,
-      );
-      await new Promise((resolve) => setTimeout(resolve, 300));
-      if (tileRequests.length !== previousRequests)
-        throw Error("Private scope requested external tiles");
-      await click("Approved coordinates");
-      await until(`document.querySelectorAll('.leaflet-tile-loaded').length>0`);
-    }
-    if (scene === "multiple") {
-      await until(`document.querySelectorAll('path.wb-connection').length===2`);
-      await evaluate(
-        `[...document.querySelectorAll('button')].find(e=>e.textContent.includes('Select delivery delivery-b')).click()`,
-      );
-      await until(
-        `document.body.textContent.includes('Responsible volunteer: other-volunteer')`,
-      );
-      await evaluate(
-        `document.querySelector('path.wb-connection').dispatchEvent(new MouseEvent('click',{bubbles:true}))`,
-      );
-    }
-    if (scene === "donor") {
-      await evaluate(`document.querySelector('.leaflet-marker-icon').click()`);
-      await until(
-        `[...document.querySelectorAll('button[aria-pressed=true]')].some(e=>e.textContent.includes('Demo collection centre A'))`,
-      );
-    }
-    if (scene === "verified")
-      await until(
-        `document.body.textContent.includes('Actual verified receipt: 46 jackets')&&document.body.textContent.includes('76.67%')`,
-      );
-    for (const [width, height] of [
-      [375, 812],
-      [640, 900],
-      [768, 1024],
-      [1024, 768],
-      [1440, 900],
-    ]) {
+    else await until("!document.body.innerText.includes('Loading')");
+    for (const width of test.full ? widths : [375, 1440]) {
       await cdp("Emulation.setDeviceMetricsOverride", {
         width,
-        height,
+        height: 1000,
         deviceScaleFactor: 1,
         mobile: false,
       });
-      await evaluate(
-        `document.fonts.ready.then(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))))`,
-      );
-      await new Promise((resolve) => setTimeout(resolve, 150));
-      const state = await evaluate(
-        `({width:innerWidth,contentWidth:document.documentElement.scrollWidth,heading:document.querySelector('h1')?.textContent,markers:document.querySelectorAll('.leaflet-marker-icon').length,connections:document.querySelectorAll('path.wb-connection').length,tiles:document.querySelectorAll('.leaflet-tile-loaded').length,brokenImages:[...document.images].filter(i=>!i.complete||!i.naturalWidth).length,markerClipping:[...document.querySelectorAll('.leaflet-marker-icon')].some(e=>{const r=e.getBoundingClientRect(),m=e.closest('.wb-map').getBoundingClientRect();return r.left<m.left||r.right>m.right||r.top<m.top||r.bottom>m.bottom}),maps:[...document.querySelectorAll('.wb-map')].map(e=>({width:e.getBoundingClientRect().width,height:e.getBoundingClientRect().height})),privateAddress:document.body.textContent.includes('synthetic shelter location'),selected:[...document.querySelectorAll('[aria-pressed=true]')].map(e=>e.textContent.trim())})`,
-      );
-      if (
-        state.contentWidth > width ||
-        state.brokenImages ||
-        state.markerClipping ||
-        !state.heading ||
-        state.maps.some(
-          (m) => m.height < (width >= 1024 ? 448 : 352) || m.width > width,
-        ) ||
-        errors.length
-      )
-        throw Error(JSON.stringify({ scene, ...state, errors }));
-      if (scene === "available" && (state.maps.length || state.privateAddress))
-        throw Error("Minimized task leaked location");
-      if (scene === "missing" && state.markers !== 1)
-        throw Error("Missing coordinates produced false marker");
-      if (scene === "multiple" && state.connections !== 2)
-        throw Error("Overlapping delivery identities merged");
-      if (
-        privateScene &&
-        scene !== "tile-failure" &&
-        (state.tiles || tileRequests.some((request) => request.scene === scene))
-      )
-        throw Error("Unapproved scope requested tiles");
-      if (!privateScene && !state.tiles)
-        throw Error("Approved scope did not render fixture basemap tiles");
-      if (
-        scene === "volunteer" &&
-        width === 1440 &&
-        state.maps[0].width < (width - 304) * 0.55
-      )
-        throw Error("Delivery map is not using the wider dashboard column");
-      results.push({ scene, ...state });
-      if (width === 375 || width === 1440) {
-        const shot = await cdp("Page.captureScreenshot", {
-          format: "png",
-          captureBeyondViewport: true,
+      await inspect(test, width, "closed");
+      if (test.none) continue;
+      const openingRequests = browser.requests.length;
+      await click(test.open);
+      await until("document.querySelector('.wb-marker')!==null");
+      if (test.fallback)
+        await until("document.querySelector('.wb-schematic')!==null");
+      else if (!test.private)
+        await until(
+          "window.__warmbridgeMaps?.some(r=>!r.removed&&r.map.loaded())",
+        );
+      await inspect(test, width, "open");
+      if (test.private && browser.requests.length !== openingRequests)
+        throw Error("Protected map made provider requests");
+      if (test.transition) {
+        const count = browser.requests.length;
+        await click("Private coordinates");
+        await until("document.querySelector('.wb-schematic')!==null");
+        await new Promise((r) => setTimeout(r, 150));
+        const state = await evaluate(
+          "({active:window.__warmbridgeMaps.filter(r=>!r.removed).length,markers:document.querySelectorAll('.wb-schematic .wb-marker').length})",
+        );
+        if (state.active || browser.requests.length !== count)
+          throw Error("Privacy transition retained provider activity");
+        results.push({
+          scene: test.name,
+          width,
+          transition: "approved-to-private",
+          providerRequests: browser.requests.length - count,
+          ...state,
         });
-        await writeFile(
-          `${reportDir}/${scene}-${width}.png`,
-          Buffer.from(shot.data, "base64"),
+        await click("Approved coordinates");
+        await until(
+          "window.__warmbridgeMaps.some(r=>!r.removed&&r.map.loaded())",
         );
       }
+      if (test.name === "history-zero")
+        await until(
+          "document.body.innerText.includes('46 jackets')&&document.body.innerText.includes('Zero verified receipt')",
+        );
+      await click("Hide map");
+      await until("!document.querySelector('.wb-map')");
     }
-    console.log(scene + ": five responsive layouts passed");
+    if (test.private && browser.requests.length !== before)
+      throw Error("Private scope contacted Mapbox");
+    console.log(test.name + ": passed");
   }
   await writeFile(
     `${reportDir}/responsive-checks.json`,
     JSON.stringify(
       {
         method:
-          "Actual React application pages and real Leaflet in hidden Chrome. Synthetic API/auth fixtures. All HTTPS intercepted: tile images fulfilled with labelled local SVG fixtures; all other HTTPS failed. No live AWS, Nominatim, navigation or provider tile traffic.",
-        widths: [375, 640, 768, 1024, 1440],
+          "Actual role pages, real Mapbox GL JS/WebGL, local style/API fixtures, all HTTPS intercepted; token/query strings excluded",
+        widths,
         results,
-        tileRequests,
+        requests: browser.requests,
+        blockedRequests: browser.blockedRequests,
       },
       null,
       2,
-    ) + "\n",
+    ),
   );
-  console.log(
-    JSON.stringify({
-      scenes: scenes.length,
-      layouts: results.length,
-      errors: 0,
-      externalRequests: "blocked",
-    }),
-  );
+  console.log(JSON.stringify({ checks: results.length, errors: 0 }));
 } finally {
   await cdp("Page.close");
   ws.close();

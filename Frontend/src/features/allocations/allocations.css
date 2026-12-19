@@ -173,7 +173,7 @@
   padding: 0.5rem;
 }
 :is(.allocations-workspace, .allocation-review-content) .wb-map {
-  height: clamp(18rem, 45vh, 28rem);
+  height: 20rem;
   min-height: 0;
 }
 @media (min-width: 640px) {
@@ -266,4 +266,10 @@
   min-width: 0;
   max-width: 100%;
   overflow-wrap: anywhere;
+}
+
+@media (min-width: 640px) {
+  :is(.allocations-workspace, .allocation-review-content) .wb-map {
+    height: 25rem;
+  }
 }

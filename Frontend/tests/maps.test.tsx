@@ -63,7 +63,7 @@ vi.mock("../src/features/maps/MapCanvas", () => ({
         </button>
       ))}
       {props.config && (
-        <button onClick={props.onTileError}>Simulate tile failure</button>
+        <button onClick={props.onProviderError}>Simulate tile failure</button>
       )}
     </div>
   ),
@@ -81,9 +81,13 @@ Object.defineProperty(HTMLDialogElement.prototype, "close", {
   },
 });
 const now = "2026-12-18T00:00:00.000Z";
-function render(ui: ReactNode) {
+function render(ui: ReactNode, entries = ["/"]) {
   return renderView(ui, {
-    wrapper: ({ children }) => <Provider store={store}>{children}</Provider>,
+    wrapper: ({ children }) => (
+      <Provider store={store}>
+        <MemoryRouter initialEntries={entries}>{children}</MemoryRouter>
+      </Provider>
+    ),
   });
 }
 const centre = {
@@ -101,9 +105,8 @@ const shelter = {
   longitude: 77.3,
 };
 const config = {
-  tileUrl: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-  attributionText: "OpenStreetMap contributors",
-  attributionUrl: "https://www.openstreetmap.org/copyright",
+  attributionText: "Mapbox",
+  attributionUrl: "https://www.mapbox.com/about/maps/",
 };
 const delivery = (changes: Partial<DeliveryDto> = {}): DeliveryDto => ({
   id: "delivery-a",
@@ -161,13 +164,7 @@ function authenticate(role: Role = "DONOR") {
   );
 }
 function route(path: string) {
-  return render(
-    <Provider store={store}>
-      <MemoryRouter initialEntries={[path]}>
-        <AppRoutes />
-      </MemoryRouter>
-    </Provider>,
-  );
+  return render(<AppRoutes />, [path]);
 }
 function available() {
   return {
@@ -201,12 +198,6 @@ beforeEach(() => {
   vi.stubGlobal(
     "fetch",
     vi.fn(async (input: RequestInfo | URL) => {
-      if (input === "/map-config.json") {
-        gets.push("/map-config.json");
-        return new Response(JSON.stringify(config), {
-          headers: { "content-type": "application/json" },
-        });
-      }
       const request = input as Request,
         url = new URL(request.url);
       gets.push(url.pathname + url.search);
@@ -373,42 +364,68 @@ describe("coordinate, navigation and DTO contracts", () => {
     expect(connectionStyle("IN_TRANSIT", true).weight).toBe(6);
     expect(connectionStyle("CANCELLED").className).toContain("cancelled");
   });
-  it("rejects unsafe or malformed runtime tile configuration", () => {
-    for (const tileUrl of [
-      "http://tile.test/{z}/{x}/{y}",
-      "https://user:pass@tile.test/{z}/{x}/{y}",
-      "https://tile.test/no-template",
-    ])
-      expect(mapConfigSchema.safeParse({ ...config, tileUrl }).success).toBe(
-        false,
-      );
+  it("rejects non-public or malformed Mapbox token configuration", () => {
+    for (const accessToken of [
+      "sk.secret.signature",
+      "",
+      "pk.incomplete",
+      "https://provider.test/token",
+    ]) {
+      expect(mapConfigSchema.safeParse({ accessToken }).success).toBe(false);
+    }
+    expect(
+      mapConfigSchema.safeParse({ accessToken: "pk.public-test.signature" })
+        .success,
+    ).toBe(true);
   });
 });
 describe("allocation history map composition", () => {
   it("opens explicitly, keeps selection across tabs, closes and keeps private coordinates off external tiles", async () => {
-    authenticate("ADMIN"); route("/admin/allocations");
-    await userEvent.click(await screen.findByRole("tab",{name:"Confirmed allocations"}));
+    authenticate("ADMIN");
+    route("/admin/allocations");
+    await userEvent.click(
+      await screen.findByRole("tab", { name: "Confirmed allocations" }),
+    );
     expect(screen.queryByTestId("mock-map")).not.toBeInTheDocument();
-    await userEvent.click(await screen.findByRole("button",{name:"Show delivery connections"}));
-    expect(await screen.findByTestId("mock-map")).toHaveAttribute("data-tiles","false");
+    await userEvent.click(
+      await screen.findByRole("button", { name: "Show delivery connections" }),
+    );
+    expect(await screen.findByTestId("mock-map")).toHaveAttribute(
+      "data-tiles",
+      "false",
+    );
     expect(gets).not.toContain("/map-config.json");
-    await userEvent.click(screen.getByRole("tab",{name:"Allocation planner"}));
-    await userEvent.click(screen.getByRole("tab",{name:"Confirmed allocations"}));
-    expect(screen.getByRole("button",{name:"Line delivery-a"})).toHaveAttribute("aria-pressed","true");
-    await userEvent.click(screen.getByRole("button",{name:"Hide map"}));
+    await userEvent.click(
+      screen.getByRole("tab", { name: "Allocation planner" }),
+    );
+    await userEvent.click(
+      screen.getByRole("tab", { name: "Confirmed allocations" }),
+    );
+    expect(
+      screen.getByRole("button", { name: "Line delivery-a" }),
+    ).toHaveAttribute("aria-pressed", "true");
+    await userEvent.click(screen.getByRole("button", { name: "Hide map" }));
     expect(screen.queryByTestId("mock-map")).not.toBeInTheDocument();
   });
   it("retains authorized addresses when every coordinate is missing", async () => {
-    row = delivery({centre:{...centre,latitude:undefined,longitude:undefined},shelter:{...shelter,latitude:undefined,longitude:undefined}});
-    authenticate("ADMIN"); route("/admin/allocations");
-    await userEvent.click(await screen.findByRole("tab",{name:"Confirmed allocations"}));
-    await screen.findByRole("table",{name:"Delivery records"});
-    expect(screen.queryByRole("button",{name:"Show delivery connections"})).not.toBeInTheDocument();
+    row = delivery({
+      centre: { ...centre, latitude: undefined, longitude: undefined },
+      shelter: { ...shelter, latitude: undefined, longitude: undefined },
+    });
+    authenticate("ADMIN");
+    route("/admin/allocations");
+    await userEvent.click(
+      await screen.findByRole("tab", { name: "Confirmed allocations" }),
+    );
+    await screen.findByRole("table", { name: "Delivery records" });
+    expect(
+      screen.queryByRole("button", { name: "Show delivery connections" }),
+    ).not.toBeInTheDocument();
     expect(screen.getByText("Restricted destination address")).toBeVisible();
     expect(screen.queryByTestId("mock-map")).not.toBeInTheDocument();
   });
 });
-describe("shared map interactions and fallbacks (mocked Leaflet)", () => {
+describe("shared map interactions and fallbacks (mocked map canvas)", () => {
   it("synchronizes marker/list selection and makes no tile request while collapsed", async () => {
     function View() {
       const [selected, setSelected] = useState<string>();
@@ -460,13 +477,11 @@ describe("shared map interactions and fallbacks (mocked Leaflet)", () => {
     await userEvent.click(
       await screen.findByRole("button", { name: "Simulate tile failure" }),
     );
-    expect(
-      await screen.findByText(/Map tiles unavailable/),
-    ).toBeInTheDocument();
+    expect(await screen.findByText(/Mapbox unavailable/)).toBeInTheDocument();
     expect(screen.getByText("10 Public Road")).toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: "OpenStreetMap contributors" }),
-    ).toHaveAttribute("href", config.attributionUrl);
+      screen.queryByRole("link", { name: "Mapbox" }),
+    ).not.toBeInTheDocument();
   });
   it("supports missing coordinates without fake map points or mandatory map use", () => {
     render(
@@ -497,9 +512,7 @@ describe("shared map interactions and fallbacks (mocked Leaflet)", () => {
     );
     await screen.findByTestId("mock-map");
     expect(gets).not.toContain("/map-config.json");
-    expect(
-      screen.getByText(/Responsible volunteer: volunteer-a/),
-    ).toBeInTheDocument();
+    expect(screen.getByText("Volunteer volunteer-a")).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: "Directions to shelter" }),
     ).toHaveAttribute("href", directionsUrl(shelter));
@@ -528,9 +541,7 @@ describe("shared map interactions and fallbacks (mocked Leaflet)", () => {
     expect(
       screen.getByRole("button", { name: /Select delivery delivery-b/ }),
     ).toHaveAttribute("aria-pressed", "true");
-    expect(
-      screen.getByText(/Responsible volunteer: volunteer-b/),
-    ).toBeInTheDocument();
+    expect(screen.getByText("Volunteer volunteer-b")).toBeInTheDocument();
     await userEvent.click(
       screen.getByRole("button", { name: /Select delivery delivery-a/ }),
     );
@@ -556,7 +567,7 @@ describe("shared map interactions and fallbacks (mocked Leaflet)", () => {
       />,
     );
     expect(
-      screen.getByText(/Historical cancelled reservation/),
+      screen.getByRole("button", { name: /Select delivery delivery-a/ }),
     ).toBeInTheDocument();
   });
   it("renders a read-only proposal and straight-line distance without reserving stock", () => {
@@ -589,27 +600,39 @@ describe("role-based mapping integration", () => {
   it("lets donors select a centre from the synchronized list and use the unchanged pledge form", async () => {
     route("/donor/collection-centres");
     await screen.findByRole("button", {
-      name: "Select Public collection centre",
+      name: "Select centre: Public collection centre",
     });
     await userEvent.click(
-      screen.getByRole("button", { name: "Select Public collection centre" }),
+      screen.getByRole("button", {
+        name: "Select centre: Public collection centre",
+      }),
+    );
+    await userEvent.click(
+      screen.getByRole("button", { name: "Show collection centre map" }),
     );
     expect(
-      screen.getByRole("button", {
-        name: /C.*Collection centre: Public collection centre/,
+      await screen.findByRole("button", {
+        name: "Marker Public collection centre",
       }),
     ).toHaveAttribute("aria-pressed", "true");
-    await userEvent.click(screen.getByRole("link", { name: "Donate here" }));
+    await userEvent.click(
+      within(
+        screen.getByRole("list", { name: "Collection centres on this page" }),
+      ).getByRole("link", { name: "Donate here: Public collection centre" }),
+    );
     await screen.findByRole("heading", { name: /Donate winter essentials/ });
     expect(posts).toHaveLength(0);
   });
   it("shows ADMIN organizations with types and bounded refreshed location requests", async () => {
     authenticate("ADMIN");
     route("/admin/allocations");
-    await userEvent.click(await screen.findByRole("tab", { name: "Supply & demand" }));
+    await userEvent.click(
+      await screen.findByRole("tab", { name: "Supply & demand" }),
+    );
     await screen.findByRole("heading", { name: "Organization map" });
     expect(
-      screen.getAllByText(/S.*Shelter: Authorized shelter/).length,
+      screen.getAllByRole("button", { name: /S.*Shelter: Authorized shelter/ })
+        .length,
     ).toBeGreaterThan(0);
     expect(gets.some((path) => path === "/organizations?limit=25")).toBe(true);
     await userEvent.click(
@@ -683,6 +706,9 @@ describe("role-based mapping integration", () => {
       expect(
         screen.queryByText(/live tracking active/i),
       ).not.toBeInTheDocument();
+      await userEvent.click(
+        screen.getByRole("button", { name: "Show delivery connections" }),
+      );
       expect(
         screen.getByText(/external map tiles are disabled/),
       ).toBeInTheDocument();
@@ -700,11 +726,11 @@ describe("role-based mapping integration", () => {
       verifiedAt: now,
     });
     route("/shelter/deliveries/delivery-a");
-    await screen.findByText("Actual verified receipt: 46 jackets");
-    expect(
-      screen.getByText("Review status: Pending review"),
-    ).toBeInTheDocument();
-    expect(screen.getByText("Dispatched: 50 jackets")).toBeInTheDocument();
+    await screen.findByText("46 of 50 jackets");
+    expect(screen.getByText("Pending review")).toBeInTheDocument();
+    expect(screen.getByText("Dispatched").parentElement).toHaveTextContent(
+      "50 jackets",
+    );
   });
 });
 
@@ -748,14 +774,12 @@ describe("approved demo basemaps and scope transitions", () => {
         screen.getByRole("link", { name: config.attributionText }),
       ).toHaveAttribute("href", config.attributionUrl);
       expect(
-        screen.getByText(/Approved Jaipur demonstration basemap/),
+        screen.getByText(/Demo locations are illustrative/),
       ).toBeInTheDocument();
       expect(
         screen.getByRole("button", { name: "Line delivery-a" }),
       ).toBeInTheDocument();
-      expect(
-        screen.getByText(/Responsible volunteer: volunteer-a/),
-      ).toHaveTextContent("Assigned");
+      expect(screen.getByText("Volunteer volunteer-a")).toBeInTheDocument();
       expect(posts).toEqual([]);
     },
   );
@@ -799,7 +823,7 @@ describe("approved demo basemaps and scope transitions", () => {
     expect(
       screen.queryByRole("link", { name: config.attributionText }),
     ).not.toBeInTheDocument();
-    expect(gets.filter((path) => path === "/map-config.json")).toHaveLength(1);
+    expect(gets.filter((path) => path === "/map-config.json")).toHaveLength(0);
     view.rerender(
       <MapPanel
         title="Scope"
@@ -816,17 +840,7 @@ describe("approved demo basemaps and scope transitions", () => {
     );
   });
 
-  it("does not apply a late provider response after switching to a private scope", async () => {
-    let finish!: (response: Response) => void;
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(
-        () =>
-          new Promise<Response>((resolve) => {
-            finish = resolve;
-          }),
-      ),
-    );
+  it("never fetches runtime provider configuration when switching to private data", async () => {
     const view = render(
       <MapPanel
         title="Pending"
@@ -835,24 +849,26 @@ describe("approved demo basemaps and scope transitions", () => {
       />,
     );
     await userEvent.click(screen.getByRole("button", { name: "Show pending" }));
-    await waitFor(() => expect(finish).toBeTypeOf("function"));
+    await screen.findByTestId("mock-map");
+    expect(screen.getByTestId("mock-map")).toHaveAttribute(
+      "data-tiles",
+      "true",
+    );
     view.rerender(
       <MapPanel
         title="Pending"
-        campaignId="winter-demo-2027"
+        campaignId="another-campaign"
         locations={jaipurLocations}
       />,
     );
-    await act(async () => {
-      finish(new Response(JSON.stringify(config)));
-    });
     expect(screen.getByTestId("mock-map")).toHaveAttribute(
       "data-tiles",
       "false",
     );
     expect(
-      screen.queryByRole("link", { name: config.attributionText }),
+      screen.queryByRole("link", { name: "Mapbox" }),
     ).not.toBeInTheDocument();
+    expect(gets).not.toContain("/map-config.json");
   });
 
   it("fails closed for a publicTiles override containing a shelter or unknown connection endpoint", async () => {

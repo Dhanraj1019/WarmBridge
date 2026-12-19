@@ -23,3 +23,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Isolated local verification profile (may cache public provider tokens).
+.browser-mapbox/

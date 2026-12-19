@@ -1,4 +1,4 @@
-/** Real Leaflet and application pages; all business responses below are synthetic, local and read-only. */
+/** Real map renderer and application pages; all business responses below are synthetic, local and read-only. */
 import { createRoot } from "react-dom/client";
 import { Provider } from "react-redux";
 import { MemoryRouter } from "react-router-dom";

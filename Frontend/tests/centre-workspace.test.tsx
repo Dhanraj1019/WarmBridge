@@ -45,7 +45,7 @@ vi.mock("../src/features/maps/MapCanvas", () => ({
         </button>
       ))}
       {props.config && (
-        <button onClick={props.onTileError}>Simulate tile failure</button>
+        <button onClick={props.onProviderError}>Simulate tile failure</button>
       )}
     </div>
   ),
@@ -224,15 +224,6 @@ beforeEach(() => {
       if (url.pathname === "/deliveries") return read(url);
       if (url.pathname === "/donations") return receiptRead();
       if (url.pathname === "/organizations") return organizationRead();
-      if (url.pathname === "/map-config.json")
-        return new Response(
-          JSON.stringify({
-            tileUrl: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-            attributionText: "OpenStreetMap contributors",
-            attributionUrl: "https://www.openstreetmap.org/copyright",
-          }),
-          { headers: { "content-type": "application/json" } },
-        );
       if (url.pathname.startsWith("/deliveries/"))
         return ok(
           rows.find(
@@ -680,7 +671,7 @@ describe("centre quantities and connection privacy", () => {
     await userEvent.click(
       screen.getByRole("button", { name: "Simulate tile failure" }),
     );
-    expect(await screen.findByText(/Map tiles unavailable/)).toBeVisible();
+    expect(await screen.findByText(/Mapbox unavailable/)).toBeVisible();
   });
   it.each(["private", "duplicate"])(
     "blocks external basemaps for %s operational snapshots",

@@ -45,7 +45,7 @@ vi.mock("../src/features/maps/MapCanvas", () => ({
         </button>
       ))}
       {props.config && (
-        <button onClick={props.onTileError}>Simulate tile failure</button>
+        <button onClick={props.onProviderError}>Simulate tile failure</button>
       )}
     </div>
   ),
@@ -191,15 +191,6 @@ beforeEach(() => {
       gets.push(url);
       if (url.pathname === "/me") return ok(profile);
       if (url.pathname === "/deliveries") return read(url);
-      if (url.pathname === "/map-config.json")
-        return new Response(
-          JSON.stringify({
-            tileUrl: "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-            attributionText: "OpenStreetMap contributors",
-            attributionUrl: "https://www.openstreetmap.org/copyright",
-          }),
-          { headers: { "content-type": "application/json" } },
-        );
       if (url.pathname.startsWith("/deliveries/"))
         return ok(
           rows.find(
@@ -525,9 +516,7 @@ describe("volunteer refresh, fallback and navigation regressions", () => {
     await userEvent.click(
       await screen.findByRole("button", { name: "Simulate tile failure" }),
     );
-    expect(
-      screen.getByText(/Map tiles unavailable. Markers/),
-    ).toBeInTheDocument();
+    expect(screen.getByText(/Mapbox unavailable/)).toBeInTheDocument();
     expect(
       screen.getByRole("list", { name: "Delivery records" }),
     ).toBeInTheDocument();

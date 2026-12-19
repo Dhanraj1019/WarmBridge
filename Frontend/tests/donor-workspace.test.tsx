@@ -28,7 +28,7 @@ vi.mock("../src/features/maps/MapCanvas", () => ({
       <button onClick={() => props.onLocationSelect?.("centre-a")}>
         Select marker
       </button>
-      <button onClick={props.onTileError}>Tile failure</button>
+      <button onClick={props.onProviderError}>Tile failure</button>
     </div>
   ),
 }));

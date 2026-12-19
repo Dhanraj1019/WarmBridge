@@ -1,4 +1,4 @@
-/** Real Leaflet and application pages; all business responses below are synthetic, local and read-only. */
+/** Real map renderer and application pages; all business responses below are synthetic, local and read-only. */
 import { createRoot } from "react-dom/client";
 import { useState } from "react";
 import { Provider } from "react-redux";
@@ -202,26 +202,29 @@ window.fetch = async (input, init) => {
   }
   return new Response("{}", { status: 404 });
 };
-store.dispatch(
-  sessionActions.complete({
-    epoch: store.getState().session.epoch,
-    status: "authenticated",
-    profile,
-  }),
-);
+if (scene !== "public")
+  store.dispatch(
+    sessionActions.complete({
+      epoch: store.getState().session.epoch,
+      status: "authenticated",
+      profile,
+    }),
+  );
 const path =
-  scene === "donor" || scene === "tile-failure"
-    ? "/donor/collection-centres"
-    : scene === "admin" ||
-        scene === "proposal" ||
-        scene === "multiple" ||
-        scene === "mixed" ||
-        scene === "wrong-campaign" ||
-        scene === "missing"
-      ? "/admin/allocations"
-      : scene === "dashboard"
-        ? "/volunteer"
-        : `${profile.role === "CENTRE_MANAGER" ? "/centre" : profile.role === "SHELTER_MANAGER" ? "/shelter" : "/volunteer"}/deliveries/delivery-a`;
+  scene === "public"
+    ? "/collection-centres"
+    : scene === "donor" || scene === "tile-failure"
+      ? "/donor/collection-centres"
+      : scene === "admin" ||
+          scene === "proposal" ||
+          scene === "multiple" ||
+          scene === "mixed" ||
+          scene === "wrong-campaign" ||
+          scene === "missing"
+        ? "/admin/allocations"
+        : scene === "dashboard"
+          ? "/volunteer"
+          : `${profile.role === "CENTRE_MANAGER" ? "/centre" : profile.role === "SHELTER_MANAGER" ? "/shelter" : "/volunteer"}/deliveries/delivery-a`;
 export function ScopeHarness() {
   const [privateScope, setPrivateScope] = useState(false);
   return (
@@ -253,10 +256,39 @@ export function ScopeHarness() {
     </main>
   );
 }
+function GeometryHarness() {
+  const points = [
+    { ...centre, type: "CENTRE" as const, latitude: 0, longitude: 0 },
+    ...(scene === "identical"
+      ? [
+          {
+            ...centre,
+            id: "centre-zero-two",
+            name: "Second synthetic public centre",
+            type: "CENTRE" as const,
+            latitude: 0,
+            longitude: 0,
+          },
+        ]
+      : []),
+  ];
+  return (
+    <main className="p-4">
+      <h1>Coordinate fixture</h1>
+      <MapPanel title="Geometry map" publicTiles locations={points} />
+    </main>
+  );
+}
 createRoot(document.getElementById("root")!).render(
   <Provider store={store}>
     <MemoryRouter initialEntries={[path]}>
-      {scene === "scope-change" ? <ScopeHarness /> : <AppRoutes />}
+      {scene === "scope-change" ? (
+        <ScopeHarness />
+      ) : scene === "zero-coordinate" || scene === "identical" ? (
+        <GeometryHarness />
+      ) : (
+        <AppRoutes />
+      )}
     </MemoryRouter>
   </Provider>,
 );
