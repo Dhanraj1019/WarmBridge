@@ -12,6 +12,7 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "typecheck": "tsc -b && tsc -p tsconfig.test.json",
+    "validate:release-env": "node scripts/validate-release-env.mjs",
     "test": "vitest run",
     "preview": "vite preview"
   },

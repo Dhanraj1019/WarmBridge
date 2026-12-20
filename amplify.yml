@@ -10,6 +10,7 @@ applications:
             # Shared contracts resolve their own package dependencies from Backend.
             - npm --prefix Backend ci --ignore-scripts --cache .npm --prefer-offline
             - npm --prefix Frontend ci --cache .npm --prefer-offline
+            - npm --prefix Backend ls zod
             - node Frontend/scripts/validate-release-env.mjs
             - npm --prefix Frontend run typecheck
         build:

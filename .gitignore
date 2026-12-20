@@ -1,11 +1,14 @@
 # Dependencies and generated validation/build output, at any project depth.
 node_modules/
+.npm/
 dist/
 .aws-sam/
 coverage/
 *.tsbuildinfo
 *.log
-docs/
+**/docs/*
+!docs/AMPLIFY_DEPLOYMENT_BUILD_FIX.md
+!docs/AMPLIFY_ZOD_BUILD_FIX.md
 # Local credentials/configuration; explicitly retain environment templates.
 .env
 .env.local
