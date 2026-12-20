@@ -41,6 +41,7 @@ export interface DeliveryDto {
 }
 /** Optional authorized operational details, projected on detail reads only. */
 export interface DeliveryLocation {
+  externalNavigationEligible?: boolean;
   id: string;
   name: string;
   publicAddress: string;

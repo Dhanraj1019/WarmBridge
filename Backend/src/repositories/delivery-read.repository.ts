@@ -1,4 +1,7 @@
-import { addDeliveryLocations } from "./organization-map.repository.js";
+import {
+  addDeliveryLocations,
+  deliveryLocationDto,
+} from "./organization-map.repository.js";
 import { GetCommand, QueryCommand } from "@aws-sdk/lib-dynamodb";
 import { documentClient } from "../config/dynamodb.js";
 import { getEnvironment } from "../config/env.js";
@@ -22,17 +25,6 @@ import {
 import { invalidRequest } from "../utils/request.js";
 import { deliveryPartition, getDelivery } from "./delivery.repository.js";
 import { getOrganizationById } from "./organization.repository.js";
-import type { Organization } from "../schemas/organization.js";
-function locationDto(org: Organization) {
-  return {
-    id: org.id,
-    name: org.name,
-    publicAddress: org.publicAddress,
-    ...(org.latitude === undefined
-      ? {}
-      : { latitude: org.latitude, longitude: org.longitude }),
-  };
-}
 export function assertDeliveryReader(actor: Actor) {
   if (
     !actor.active ||
@@ -157,8 +149,8 @@ export async function deliveryDetail(actor: Actor, id: string) {
       throw new DatabaseOperationError();
     return {
       ...toDeliveryDto(row, actor.role === "ADMIN"),
-      centre: locationDto(centre),
-      shelter: locationDto(shelter),
+      centre: deliveryLocationDto(centre),
+      shelter: deliveryLocationDto(shelter),
     };
   }
   if (

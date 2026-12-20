@@ -19,6 +19,7 @@ import { listPublicCentres } from "../../src/repositories/organization.repositor
 import {
   listOrganizations,
   addDeliveryLocations,
+  deliveryLocationDto,
 } from "../../src/repositories/organization-map.repository.js";
 import {
   listDeliveries,
@@ -54,6 +55,12 @@ const volunteer = {
   userId: "volunteer-a",
   role: "VOLUNTEER" as const,
 };
+const reviewed = {
+  locationPrivacy: "PUBLIC",
+  locationSource: "MANUAL",
+  locationReviewedBy: "admin-sub",
+  locationReviewedAt: now,
+} as const;
 beforeEach(() => {
   vi.stubEnv("TABLE_NAME", "mock-table");
   vi.stubEnv("CAMPAIGN_ID", campaignId);
@@ -158,6 +165,129 @@ describe("M13 coordinates and scoped directory", () => {
   });
 });
 describe("M13 bounded authorized delivery locations", () => {
+  it.each(
+    ["PUBLIC", "PROTECTED", "DEMONSTRATION", undefined].flatMap((source) =>
+      ["PUBLIC", "PROTECTED", "DEMONSTRATION", undefined].map(
+        (destination) => [source, destination] as const,
+      ),
+    ),
+  )(
+    "projects independent source/destination eligibility for %s/%s",
+    async (source, destination) => {
+      db.save(
+        org("centre-a", "CENTRE", { ...reviewed, locationPrivacy: source }),
+      );
+      db.save(
+        org("shelter-a", "SHELTER", {
+          ...reviewed,
+          locationPrivacy: destination,
+        }),
+      );
+      const expected = {
+        centre: { externalNavigationEligible: source === "PUBLIC" },
+        shelter: { externalNavigationEligible: destination === "PUBLIC" },
+      };
+      expect(await deliveryDetail(volunteer, row.id)).toMatchObject(expected);
+      expect(
+        (await listDeliveries(volunteer, { limit: 25, includeLocations: true }))
+          .data[0],
+      ).toMatchObject(expected);
+    },
+  );
+  it.each([
+    "PUBLIC",
+    "PROTECTED",
+    "DEMONSTRATION",
+    "UNREVIEWED",
+    "LEGACY_UNKNOWN",
+    undefined,
+  ])(
+    "derives external navigation from classification %s, never display names",
+    (privacy) => {
+      const organization = org("centre-a", "CENTRE", {
+        ...reviewed,
+        latitude: 0,
+        longitude: 0,
+      });
+      // Explicit unknown labels are tested at the policy boundary; strict stored readers still reject them.
+      const result = deliveryLocationDto({
+        ...organization,
+        locationPrivacy: privacy,
+      } as typeof organization);
+      expect(result.externalNavigationEligible).toBe(privacy === "PUBLIC");
+    },
+  );
+  it.each([
+    { locationReviewedBy: undefined },
+    { locationReviewedAt: undefined },
+    { locationSource: undefined },
+    { locationReviewedAt: "invalid" },
+    { latitude: 91, longitude: 0 },
+    { latitude: 0, longitude: undefined },
+    { publicAddress: "   " },
+    { publicAddress: "Bad\naddress" },
+  ])("fails closed for missing review or unusable location %j", (change) => {
+    expect(
+      deliveryLocationDto({ ...org(), ...reviewed, ...change })
+        .externalNavigationEligible,
+    ).toBe(false);
+  });
+  it("permits reviewed address fallback and rechecks changed stored classification", async () => {
+    db.save(org("centre-a", "CENTRE", reviewed));
+    db.save(org("shelter-a", "SHELTER", reviewed));
+    expect(await deliveryDetail(volunteer, row.id)).toMatchObject({
+      centre: { externalNavigationEligible: true },
+      shelter: { externalNavigationEligible: true },
+    });
+    db.save(
+      org("shelter-a", "SHELTER", {
+        ...reviewed,
+        locationPrivacy: "PROTECTED",
+      }),
+    );
+    expect(await deliveryDetail(volunteer, row.id)).toMatchObject({
+      centre: { externalNavigationEligible: true },
+      shelter: { externalNavigationEligible: false },
+    });
+    await expect(
+      deliveryDetail({ ...volunteer, userId: "other" }, row.id),
+    ).rejects.toMatchObject({ statusCode: 404 });
+  });
+  it("exposes eligibility only after claim and removes locations after release", async () => {
+    db.save(org("centre-a", "CENTRE", reviewed));
+    db.save(org("shelter-a", "SHELTER", reviewed));
+    await transitionDelivery(
+      volunteer,
+      row.id,
+      "release",
+      { expectedVersion: 1 },
+      "10000000-0000-4000-8000-000000000001",
+      "r",
+    );
+    expect(await deliveryDetail(volunteer, row.id)).not.toHaveProperty(
+      "centre",
+    );
+    await transitionDelivery(
+      volunteer,
+      row.id,
+      "claim",
+      { expectedVersion: 2 },
+      "10000000-0000-4000-8000-000000000002",
+      "r",
+    );
+    expect(await deliveryDetail(volunteer, row.id)).toMatchObject({
+      volunteerId: volunteer.userId,
+      centre: { externalNavigationEligible: true },
+      shelter: { externalNavigationEligible: true },
+    });
+    const listed = await listDeliveries(volunteer, {
+      limit: 25,
+      includeLocations: true,
+    });
+    expect(listed.data[0]).toMatchObject({
+      shelter: { externalNavigationEligible: true },
+    });
+  });
   it("batches unique endpoints once for many delivery identities", async () => {
     const result = await addDeliveryLocations([
       row,
