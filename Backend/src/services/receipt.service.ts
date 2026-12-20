@@ -1,7 +1,8 @@
+import { organizationScope } from "../repositories/lifecycle.repository.js";
 import { randomUUID } from "node:crypto";
 import { getEnvironment } from "../config/env.js";
 import {
-  getProfileBySub,
+  getActorProfile,
   prepareActorCheck,
 } from "../repositories/profile.repository.js";
 import {
@@ -95,7 +96,7 @@ async function performAction(
   };
   const responseStatus = action === "walk-in" ? 201 : 200;
   const authorize = async () => {
-    const profile = await getProfileBySub(actor.userId);
+    const profile = await getActorProfile(actor);
     if (
       !profile ||
       !profile.active ||
@@ -195,7 +196,9 @@ async function performAction(
               : { receivedQty: quantity, receivedAt: now }),
           },
     );
-    const items: TransactionItem[] = [prepareActorCheck(current.profile)];
+    const items: TransactionItem[] = [
+      prepareActorCheck(current.profile, actor),
+    ];
     if (current.org) items.push(activeCentreCheck(current.org));
     const donationIndex = items.length;
     items.push(
@@ -238,7 +241,9 @@ async function performAction(
       prepareIdempotencyResult(scope, data, now, responseStatus),
     );
     try {
-      await commitTransaction(items);
+      await commitTransaction(items, {
+        scopes: [organizationScope(next.centreId)],
+      });
       return { statusCode: responseStatus, data };
     } catch (error) {
       const fresh = await authorize();

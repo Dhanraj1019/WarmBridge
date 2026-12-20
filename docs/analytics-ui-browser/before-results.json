@@ -1,0 +1,16 @@
+{
+  "phase": "before",
+  "results": [
+    {
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "overflow": false
+    }
+  ],
+  "errors": [],
+  "liveAwsVerification": false,
+  "data": "Existing synthetic analytics fixtures through actual router/RTK Query/shared shell"
+}

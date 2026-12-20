@@ -13,6 +13,7 @@ export async function signIn() {
   return { isSignedIn: true };
 }
 export async function signOut() {}
+export async function confirmSignIn() { return { isSignedIn: true, nextStep: { signInStep: "DONE" } }; }
 export async function signUp() {}
 export async function confirmSignUp() {}
 export async function resendSignUpCode() {}

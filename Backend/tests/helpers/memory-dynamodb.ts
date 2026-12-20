@@ -40,7 +40,16 @@ export function memoryDatabase() {
         return stored?.[names[missing[1]!] ?? missing[1]!] === undefined;
       const equal = /^([^ ]+) = ([^ ]+)$/.exec(term.trim());
       if (!equal) throw Error("Unsupported expression in mocked database.");
-      return stored?.[names[equal[1]!] ?? equal[1]!] === values[equal[2]!];
+      const actual = equal[1]!
+        .split(".")
+        .reduce<unknown>(
+          (value, part) =>
+            value && typeof value === "object"
+              ? (value as Item)[names[part] ?? part]
+              : undefined,
+          stored,
+        );
+      return actual === values[equal[2]!];
     });
   const state = {
     records,

@@ -1,4 +1,4 @@
-﻿import { Provider } from "react-redux";
+import { Provider } from "react-redux";
 import { MemoryRouter } from "react-router-dom";
 import {
   act,
@@ -24,7 +24,6 @@ import {
   requirementQuantities,
   type RequirementDto,
 } from "../src/features/requirements/contracts";
-import type { CanvasProps } from "../src/features/maps/MapPanel";
 
 vi.mock("aws-amplify/auth", () => ({
   fetchAuthSession: vi.fn(),
@@ -37,24 +36,7 @@ vi.mock("aws-amplify/auth", () => ({
 vi.mock("aws-amplify/utils", () => ({
   Hub: { listen: vi.fn(() => () => {}) },
 }));
-vi.mock("../src/features/maps/MapCanvas", () => ({
-  default: (props: CanvasProps) => (
-    <div data-testid="shelter-map" data-tiles={!!props.config}>
-      {props.connections?.map((line) => (
-        <button
-          key={line.id}
-          aria-pressed={props.selectedConnection === line.id}
-          onClick={() => props.onConnectionSelect?.(line.id)}
-        >
-          Line {line.id}
-        </button>
-      ))}
-      {props.config && (
-        <button onClick={props.onProviderError}>Simulate tile failure</button>
-      )}
-    </div>
-  ),
-}));
+
 const now = "2026-12-18T00:00:00.000Z";
 const centre = {
   id: "centre-a",
@@ -250,6 +232,8 @@ beforeEach(() => {
       if (url.pathname === "/me") return ok(profile);
       if (url.pathname === "/deliveries") return read(url);
       if (url.pathname === "/requirements") return requirementsRead();
+      if (url.pathname === "/requirements/req-a")
+        return ok(req({ id: "req-a" }));
       if (url.pathname === "/organizations") return organizationRead();
       if (url.pathname.startsWith("/deliveries/"))
         return ok(
@@ -530,10 +514,12 @@ describe("shelter incoming delivery workspace", () => {
     }
     expect(screen.getByText(/Tabs group the current page only/)).toBeVisible();
   });
-  it("supports keyboard tab navigation without fetching or writing", async () => {
+  it("supports keyboard tab navigation without refetching deliveries or writing", async () => {
     route("/shelter/deliveries");
     await screen.findByRole("list", { name: "Delivery records" });
-    const count = gets.length;
+    const listingGets = () =>
+      gets.filter((url) => url.pathname !== "/requirements/req-a");
+    const count = listingGets().length;
     screen.getByRole("tab", { name: "Awaiting verification" }).focus();
     await userEvent.keyboard("{ArrowRight}");
     expect(screen.getByRole("tab", { name: "Incoming" })).toHaveFocus();
@@ -546,7 +532,12 @@ describe("shelter incoming delivery workspace", () => {
     expect(
       screen.getByRole("tab", { name: "Awaiting verification" }),
     ).toHaveFocus();
-    expect(gets).toHaveLength(count);
+    expect(listingGets()).toHaveLength(count);
+    expect(
+      gets
+        .filter((url) => url.pathname.startsWith("/requirements/"))
+        .every((url) => url.pathname === "/requirements/req-a"),
+    ).toBe(true);
     expect(writes).toHaveLength(0);
   });
   it("preserves category/state filters and pagination through empty responses", async () => {
@@ -601,7 +592,9 @@ describe("shelter incoming delivery workspace", () => {
     route("/shelter/deliveries");
     await screen.findByRole("list", { name: "Delivery records" });
     await userEvent.click(
-      screen.getByRole("button", { name: "Select delivery second for map" }),
+      screen.getByRole("button", {
+        name: "Select delivery second for locations",
+      }),
     );
     rows = [rows[0]!];
     await userEvent.click(
@@ -610,7 +603,7 @@ describe("shelter incoming delivery workspace", () => {
     await waitFor(() =>
       expect(
         screen.queryByRole("button", {
-          name: "Select delivery second for map",
+          name: "Select delivery second for locations",
         }),
       ).not.toBeInTheDocument(),
     );
@@ -620,7 +613,9 @@ describe("shelter incoming delivery workspace", () => {
     );
     await waitFor(() =>
       expect(
-        screen.getByRole("button", { name: "Select delivery second for map" }),
+        screen.getByRole("button", {
+          name: "Select delivery second for locations",
+        }),
       ).toHaveAttribute("aria-pressed", "false"),
     );
   });
@@ -738,57 +733,42 @@ describe("shelter receipt accuracy and authorization", () => {
     expect(screen.getAllByText("Not recorded")).toHaveLength(3);
     expect(screen.queryByText("0 jackets")).not.toBeInTheDocument();
   });
-  it("places records/pagination before the optional map and synchronizes selection", async () => {
+  it("places location details after pagination and synchronizes record selection", async () => {
     rows.push(
       delivery({ id: "another-awaiting", state: "AWAITING_VERIFICATION" }),
     );
     route("/shelter/deliveries");
     await screen.findByRole("list", { name: "Delivery records" });
+    const locations = screen.getByRole("region", {
+      name: "Delivery locations",
+    });
     expect(
       screen
         .getByLabelText("Delivery pagination")
-        .compareDocumentPosition(
-          screen.getByLabelText("Optional delivery map"),
-        ) & Node.DOCUMENT_POSITION_FOLLOWING,
+        .compareDocumentPosition(locations) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
-    expect(screen.queryByTestId("shelter-map")).not.toBeInTheDocument();
-    await userEvent.click(
-      screen.getByRole("button", { name: "Show delivery connection map" }),
-    );
-    await screen.findByTestId("shelter-map");
-    await userEvent.click(
-      screen.getByRole("button", { name: "Line another-awaiting" }),
+    await userEvent.selectOptions(
+      screen.getByLabelText("Selected delivery"),
+      "another-awaiting",
     );
     expect(
       screen.getByRole("button", {
-        name: "Select delivery another-awaiting for map",
+        name: "Select delivery another-awaiting for locations",
       }),
     ).toHaveAttribute("aria-pressed", "true");
-    await userEvent.click(screen.getByRole("button", { name: "Hide map" }));
-    expect(screen.queryByTestId("shelter-map")).not.toBeInTheDocument();
+    expect(locations.querySelector("canvas, svg, .wb-map")).toBeNull();
   });
-  it("preserves approved demo tiles, warnings and tile-error fallback", async () => {
+  it("retains synthetic warnings and blocks external directions", async () => {
     route("/shelter/deliveries");
     await screen.findByRole("list", { name: "Delivery records" });
-    await userEvent.click(
-      screen.getByRole("button", { name: "Show delivery connection map" }),
-    );
-    await waitFor(() =>
-      expect(screen.getByTestId("shelter-map")).toHaveAttribute(
-        "data-tiles",
-        "true",
-      ),
-    );
     expect(
-      screen.getByText(/Demo locations are illustrative/),
-    ).toBeInTheDocument();
+      screen.getAllByText(/Demo location: external directions are disabled/)
+        .length,
+    ).toBeGreaterThan(0);
     expect(
       screen.queryByRole("link", { name: /Directions/ }),
     ).not.toBeInTheDocument();
-    await userEvent.click(
-      screen.getByRole("button", { name: "Simulate tile failure" }),
-    );
-    expect(await screen.findByText(/Mapbox unavailable/)).toBeVisible();
+    expect(document.querySelector("canvas, .wb-map")).toBeNull();
   });
   it.each(["private", "mixed"])(
     "blocks external basemaps for %s operational locations",
@@ -804,13 +784,7 @@ describe("shelter receipt accuracy and authorization", () => {
           : [delivery({ state: "AWAITING_VERIFICATION" }), privateRow];
       route("/shelter/deliveries");
       await screen.findByRole("list", { name: "Delivery records" });
-      await userEvent.click(
-        screen.getByRole("button", { name: "Show delivery connection map" }),
-      );
-      expect(await screen.findByTestId("shelter-map")).toHaveAttribute(
-        "data-tiles",
-        "false",
-      );
+      expect(document.querySelector("canvas, .wb-map")).toBeNull();
       expect(gets.some((u) => u.pathname === "/map-config.json")).toBe(false);
     },
   );
@@ -825,9 +799,9 @@ describe("shelter receipt accuracy and authorization", () => {
     route("/shelter/deliveries");
     const list = await screen.findByRole("list", { name: "Delivery records" });
     expect(
-      within(list).getByRole("link", { name: "Review delivery" }),
+      within(list).getByRole("link", { name: "View delivery" }),
     ).toHaveAttribute("href", "/shelter/deliveries/assigned");
-    expect(screen.getByText(/Coordinates unavailable/)).toBeVisible();
+    expect(screen.getAllByText(/Coordinates unavailable/)).toHaveLength(2);
     expect(
       screen.queryByRole("button", { name: "Show delivery connection map" }),
     ).not.toBeInTheDocument();

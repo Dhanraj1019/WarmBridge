@@ -37,6 +37,7 @@ const diagnosticErrorCodes = new Set([
   "AbortError",
 ]);
 export function isTemporaryFailure(error: unknown): boolean {
+  if (error instanceof DatabaseUnavailableError) return true;
   if (!error || typeof error !== "object") return false;
   const failure = error as {
     name?: string;

@@ -1,4 +1,4 @@
-import { DeliveryConnections } from "../features/maps/DeliveryConnections";
+import { DeliveryLocations } from "../features/deliveries/DeliveryLocations";
 import { DiscrepancyReview } from "../features/deliveries/DiscrepancyReview";
 import { quantityLabel } from "../features/deliveries/contracts";
 import { useState } from "react";
@@ -367,7 +367,13 @@ export default function DeliveryDetailPage() {
         )}
       </div>
       {row && "createdAt" in row && row.centre && row.shelter && (
-        <DeliveryConnections key={row.id + row.state} rows={[row]} base={deliveryBase(profile.role)} history details />
+        <DeliveryLocations
+          key={row.id + row.state}
+          rows={[row]}
+          base={deliveryBase(profile.role)}
+          history
+          details
+        />
       )}
       {row && <DeliveryTimeline row={row} />}
       {review && (

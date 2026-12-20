@@ -8,6 +8,24 @@
 
 This document is part of a four-file technical specification, split from the original backend v1.0. The approved AWS serverless decisions and four-day MVP remain unchanged. Each document owns its stated scope; update the corresponding authoritative specification and linked consumers together when a contract changes.
 
+### Milestone 13.2 invitation and operator additions (local implementation)
+
+No table, index, capacity limit or existing resource ID changes. All additions use the existing table and strict backward-compatible readers.
+
+| Record / physical key | Addition and invariant |
+| --- | --- |
+| MEMBER: CAMP#campaign#MEMBER / userId | Optional invitationOperationId UUID points to the latest RESEND_INVITATION operation; original operationId or reviewed legacy provenance remains unchanged. The complete profile snapshot remains equal to authoritative USER#userId / PROFILE. A profile-version plus prior-invitation CAS serializes competing sends even before guard enforcement. Completed references are retained; pending/unknown references prevent another operation. |
+| MANAGEMENT_OPERATION: CAMP#campaign#MGMT / UUID | Existing provisioning shape accepts kind RESEND_INVITATION with required intentVersion, canonical username and userId; restricted stages RESERVED, INVITE_REQUESTED, READY, REQUIRES_REVIEW. intent retains validated managed-role intent; credentials/passwords/provider bodies are never stored. Original absent/PROVISION_USER kind remains valid. A resend is never accepted as original account provisioning provenance. |
+| LIFECYCLE_GUARD: CAMP#campaign#LIFECYCLE / USER#id or ORG#id | ENFORCED resend atomically claims, advances and finally releases only its own pendingOperationId. Revision is monotonic and each transition uses CAS. Managers include both organization and user scopes; volunteers include their user scope. Missing/malformed/conflicting guards fail closed. No guard is created by resend while mode is DISABLED. |
+| AUDIT: CAMP#campaign#AUDIT / timestamp#UUID | INVITATION_RESEND_RESERVED and INVITATION_RESEND_ADVANCED with strict management metadata: operationId, kind, stage, targetId, expectedVersion and operation version. No email, password, token or raw provider exception. |
+| OPERATOR_CHECKPOINT: CAMP#campaign#OPS / manifestUUID#step | Existing conditional bootstrap/recovery journal: immutable manifestHash, reference and step, atomic with effects/audit. No TTL unlock; duplicate/lost-ack runs re-read checkpoints and resulting state. Runtime roles do not gain OPS/Scan privileges. |
+
+Each resend reservation/transition has 5 base transactional items (actor, operation, MEMBER exclusion, PROFILE check, audit); reservation additionally persists the existing idempotency record. Managers add one organization check. ENFORCED mode adds one user guard and, for managers, one organization guard: reservation 7 volunteer / 9 manager items, each dispatch/result transition 6 volunteer / 8 manager items. Thus a normal three-transaction send is 19 / 25 items in ENFORCED mode, excluding retries and strong preflight reads. DynamoDB transactional writes charge twice ordinary write units per rounded item size; checks add transactional read demand. Table caps remain unchanged at 100 read / 50 write request units; invitation volume and large operation/profile records must be measured during isolated certification.
+
+Bootstrap manifests now include optional explicit plannedChanges, recomputed during validation; older complete manifests remain readable. New independent read-only verification checks all scope checkpoints, exact preserved/new guards and MEMBER coverage against the reviewed source and existing VERIFIED certificate. It never creates or repairs coverage. Pending resend operations or dangling invitation references block bootstrap certification.
+
+Receipt-backed provisioning recovery also supports managed resends: exact original or reviewed legacy identity, operation/version, active PROFILE/MEMBER, organization, provider observations and bound guard conditions. INVITE_CONFIRMED advances only the operation to READY and releases its own guards; independently proved INVITE_NOT_EXECUTED returns to RESERVED while retaining exclusion. Profile state, cutoffs and epochs are unchanged. Separate operator approval, writer exclusion and drained provider dispatch are mandatory; matching email/status or elapsed time cannot authorize recovery.
+
 ### Companion documents
 
 - [BACKEND_TECH_STACK.md](BACKEND_TECH_STACK.md) — Backend tooling, project organization, AWS infrastructure, security implementation, development, deployment, tests and cost governance.

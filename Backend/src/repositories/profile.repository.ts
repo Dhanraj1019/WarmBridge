@@ -6,12 +6,18 @@ import {
 import { documentClient } from "../config/dynamodb.js";
 import { getEnvironment } from "../config/env.js";
 import { userProfileSchema } from "../schemas/profile.js";
-import type { UserProfile } from "../types/profile.js";
+import { forbidden } from "../utils/errors.js";
+import { assertActorEpoch } from "../utils/authorization-context.js";
+import type { Actor, UserProfile } from "../types/profile.js";
 import { databaseFailure } from "../utils/database.js";
 import { InvalidProfileError, ProfileConflictError } from "../utils/errors.js";
 import type { TransactionItem } from "./transaction.js";
 
-export function prepareActorCheck(profile: UserProfile): TransactionItem {
+export function prepareActorCheck(
+  profile: UserProfile,
+  actor: Actor,
+): TransactionItem {
+  assertActorEpoch(actor, profile);
   const scoped =
     profile.role === "CENTRE_MANAGER" || profile.role === "SHELTER_MANAGER";
   return {
@@ -20,11 +26,17 @@ export function prepareActorCheck(profile: UserProfile): TransactionItem {
       Key: { PK: profile.PK, SK: "PROFILE" },
       ConditionExpression:
         "active = :yes AND #role = :role AND campaignId = :campaign AND #version = :version AND userId = :sub AND entityType = :entity" +
+        (profile.authorizationEpoch === undefined
+          ? " AND attribute_not_exists(authorizationEpoch)"
+          : " AND authorizationEpoch = :epoch") +
         (scoped
           ? " AND organizationId = :org"
           : " AND attribute_not_exists(organizationId)"),
       ExpressionAttributeNames: { "#role": "role", "#version": "version" },
       ExpressionAttributeValues: {
+        ...(profile.authorizationEpoch === undefined
+          ? {}
+          : { ":epoch": profile.authorizationEpoch }),
         ":yes": true,
         ":role": profile.role,
         ":campaign": profile.campaignId,
@@ -59,6 +71,8 @@ export async function createProfileIfAbsent(
     candidate.PK !== `USER#${candidate.userId}` ||
     candidate.campaignId !== CAMPAIGN_ID ||
     !candidate.active ||
+    candidate.tokensValidAfter !== undefined ||
+    candidate.authorizationEpoch !== undefined ||
     candidate.version !== 1 ||
     candidate.createdAt !== candidate.updatedAt
   )
@@ -113,6 +127,8 @@ export async function createProfileIfAbsent(
     record.displayName !== candidate.displayName ||
     record.organizationId !== candidate.organizationId ||
     record.version !== 1 ||
+    record.tokensValidAfter !== undefined ||
+    record.authorizationEpoch !== undefined ||
     record.createdAt !== record.updatedAt
   )
     throw new ProfileConflictError();
@@ -151,5 +167,13 @@ export async function getProfileBySub(
   ) {
     throw new InvalidProfileError();
   }
+  return profile;
+}
+
+/** Re-reading an active profile must never upgrade a request authenticated in an older epoch. */
+export async function getActorProfile(actor: Actor): Promise<UserProfile> {
+  const profile = await getProfileBySub(actor.userId);
+  if (!profile || !profile.active) throw forbidden();
+  assertActorEpoch(actor, profile);
   return profile;
 }

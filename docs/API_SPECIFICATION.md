@@ -8,6 +8,23 @@
 
 This document is part of a four-file technical specification, split from the original backend v1.0. The approved AWS serverless decisions and four-day MVP remain unchanged. Each document owns its stated scope; update the corresponding authoritative specification and linked consumers together when a contract changes.
 
+### Milestone 13.2 administrator invitation contract (local implementation)
+
+Both routes use the existing JWT authorizer and require a currently active ADMIN profile in the configured campaign. They reuse AdminManagementFunction and its existing pool-scoped AdminGetUser/AdminCreateUser permissions.
+
+| Route | Contract |
+| --- | --- |
+| GET /users/{id}/invitation | Returns the standard success envelope with `{ eligible: boolean, reason: string, operationId?: UUID }`. This is a read-only presentation hint. Ineligible/incomplete/disabled/confirmed accounts never imply a send or activation. |
+| POST /users/{id}/invitation | Strict JSON `{ expectedVersion: positiveSafeInteger, confirm: true }`; required existing Idempotency-Key header. Returns HTTP 202 with `{ operationId: UUID }` in the standard success envelope. Acceptance does not confirm provider acceptance or email delivery. Unknown body/query fields are rejected. |
+
+The backend independently validates exact PROFILE/MEMBER consistency, role/campaign/organization, expected version, canonical subject/username ownership from original READY provisioning or reviewed legacy identity, active application account/organization, enabled Cognito FORCE_CHANGE_PASSWORD state and incompatible bindings. No account is adopted by email. Confirmed, disabled or ambiguous accounts require review; an inactive organization prevents manager invitations.
+
+New management operations have `kind: RESEND_INVITATION`. Existing GET /management-operations, GET /management-operations/{id} and POST /management-operations/{id}/retry remain compatible with original provisioning. Resend DTOs use the existing sanitized provisioning DTO plus that kind; username, email and credentials are not returned. Stages are RESERVED, INVITE_REQUESTED, READY and REQUIRES_REVIEW. Only RESERVED permits explicit expected-version/idempotent retry; all dispatched uncertainties require reviewed operator recovery. GET never advances work. READY means Cognito accepted the request, not that email arrived. First-login password change remains mandatory.
+
+Reservation, target exclusion, audit and persistent idempotency are atomic. Enforced user/organization guard binding/advancement/release shares those transactions; guards are mandatory in ENFORCED mode. Existing bindings are respected even during a dark rollout. MEMBER retains the latest invitation operation reference; unknown outcomes never expire into eligibility. The provider uses AdminCreateUser MessageAction RESEND with SDK retries disabled, without an application-supplied password. [AWS contract](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminCreateUser.html).
+
+HTTP 400 covers request validation, 403 current actor/campaign denial, 409 stale/conflicting/ineligible state; existing safe database/provider error responses apply. An error after durable acceptance can leave an inspectable pending operation. Replaying the same accepted request returns its reference without another invitation. The frontend retains uncertain submission keys in session storage scoped to actor/campaign/target/version and tracks results through the existing operation page. Lifecycle flags remain disabled.
+
 ### Companion documents
 
 - [BACKEND_TECH_STACK.md](BACKEND_TECH_STACK.md) — Backend tooling, project organization, AWS infrastructure, security implementation, development, deployment, tests and cost governance.
@@ -104,7 +121,7 @@ Use API Gateway HTTP API payload v2.0 and unversioned paths matching the fronten
 | POST | /deliveries/{id}/arrive | Assigned volunteer | 200 arrival |
 | POST | /deliveries/{id}/verify | Owning shelter | 200 actual verified receipt, including partial/zero |
 | POST | /deliveries/{id}/resolve-discrepancy | Active ADMIN | 200 explicit unrecoverable discrepancy resolution |
-| GET | /analytics/overview | Admin, own centre/shelter | 200 role-appropriate metrics |
+| GET | /analytics/overview | Current active campaign ADMIN | 200 validated administrator campaign/current analytics; optional period=campaign,7d,30d for dated activity only |
 | GET | /audit | Admin | 200 paginated safe audit events |
 | POST | /deliveries/{id}/proof-upload | Assigned volunteer or own shelter, P1 | 200 restricted upload policy |
 | POST | /deliveries/{id}/proof-confirm | Same authorized uploader, P1 | 200 validated metadata |
@@ -260,7 +277,7 @@ Use success/error envelopes from Section 2. The following are recommended contra
 | Proposal | centreId, shelterId, requirementId, category, unit, quantity, urgency, distanceKm (nullable), reason, expectedInventoryVersion, expectedRequirementVersion | snapshot, not a committed task; re-preview between shared-row confirmations |
 | Delivery | id, centreId, shelterId, requirementId, category, unit, quantity, state, version, createdAt, updatedAt | volunteerId and authorized operational details only to participants/admin; timeline timestamps where applicable |
 | AvailableDelivery | id, centreId, shelterId, category, unit, quantity, state, urgency (derived from requirement), version | minimal pickup/destination information suitable for volunteer decision; no beneficiary info |
-| AnalyticsOverview | generatedAt, categoryMetrics array, criticalRequirementCount, role/scope | categoryMetrics: category, unit, receivedTotal, available, reserved, inTransit, deliveredTotal where stock view permitted; requirement metrics requestedQty, activeAllocatedQty, deliveredQty, unallocatedNeed, overcommittedQty where permitted. Centre sees stock; shelter sees requirements/incoming; admin sees both. Do not present unapproved scope as zero. |
+| AnalyticsOverview | campaignId, generatedAt, period, organizations, donations, inventory, requirements, deliveries, volunteers, breakdowns, activity, trends, attention, quality | Administrator-only Milestone 14 contract; full fields and metric scopes are defined in the Milestone 14 section and shared strict Zod schema. No manager analytics endpoint is enabled. |
 | AuditEvent | id, action, entityId, actorId, actorRole, occurredAt, requestId | safe delta/state transition only; admin |
 | ProofUpload (P1) | uploadId, url, fields, expiresAt | short-lived direct S3 POST; do not log or cache |
 | ProofRead (P1) | url, expiresAt | short-lived authorized GET |
@@ -316,6 +333,18 @@ Example: `{expectedVersion:4,actualQuantity:46,discrepancyReason:"Counted 46 jac
 Invalid count/reason/notes/confirmation returns 400 VALIDATION_ERROR. Unauthenticated requests follow existing 401; wrong-role/campaign/inactive actor 403, inaccessible manager delivery 404. Stale versions, repeated transition or concurrent inventory/delivery changes return 409 with existing conventions; changed idempotent payload is 409 IDEMPOTENCY_KEY_REUSED. Transactional failures leave no partial audit, stock, fulfillment or response records. Unknown outcomes retain body/key for same-submission retry. No raw reasons/notes are logged.
 
 Write-off transfers only unaccountedQty to writtenOffTotal. It leaves receivedTotal, available, reserved, inTransit, deliveredTotal and requirement deliveredQty unchanged. Cases may remain pending indefinitely; there is no auto-resolution, partial resolution, recovery, return, compensation or penalty endpoint.
+
+## Milestone 14 analytics
+
+`GET /analytics/overview?period=campaign|7d|30d` uses the existing Operations Lambda and JWT authorizer. Default: `campaign`. Only a current active campaign ADMIN may read it; authorization is rechecked after source retrieval. Unknown or duplicate query parameters return 400. No caller-supplied campaign selector is supported.
+
+Response: existing `{ success: true, data, requestId }` envelope. The shared strict Zod contract is `Backend/src/schemas/analytics.ts`. Data contains campaignId, generatedAt, period, organizations, donations, donationCategories, inventory, inventoryCategories, requirements, requirementCategories, priorities, deliveries, volunteers, centres, shelters, volunteerContributions, activity, trends, attention and quality.
+
+The period selects UTC receipt/verification activity and daily trends only. Current inventory/status/requirements and lifetime campaign totals remain explicitly campaign-wide. `7d` and `30d` include today and the preceding 6 or 29 UTC calendar days. Verified fulfillment uses actual shelter receipts, including zero and partial receipts. Current-request fulfillment is quantity-weighted and capped per requirement; withdrawn contributions are retained separately. Missing denominator/duration/date-supported metrics return null rather than invented zero values.
+
+Sources: strongly consistent, bounded campaign partition Queries for ORG, DONATION, INV, REQ, DEL and MEMBER; no Scan, Cognito queries, new indexes or writes. Each partition is limited to 2,000 records/100 pages with repeated-cursor detection and a bounded request budget. Retrieval or validation failure returns a sanitized error, never partial campaign totals. Inventory conservation differences appear in quality warnings without modifying counters. Cross-partition differences are near-current observations, not conclusive corruption. No location fields, Cognito identifiers, credentials or tokens appear in the response.
+
+IAM addition: OperationsFunction Query only on the existing table, restricted to exact campaign DONATION and MEMBER leading keys; existing read permissions cover the other partitions. Existing resource logical IDs and lifecycle flags are unchanged. See [Milestone 14 implementation and verification](MILESTONE_14_ANALYTICS_REPORT.md).
 
 ## Milestone 13 location contracts
 

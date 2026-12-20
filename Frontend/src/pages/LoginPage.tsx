@@ -16,6 +16,7 @@ import { LoadingIndicator } from "../components/shared/LoadingIndicator";
 import { roleDetails } from "../features/auth/profile";
 import { logIn } from "../features/auth/session";
 import { SessionStatus } from "../features/auth/SessionStatus";
+import { FirstLoginForm } from "../features/auth/FirstLoginForm";
 
 const loginSchema = z.object({
   email: z.string().trim().pipe(z.email("Enter a valid email address.")),
@@ -40,6 +41,7 @@ export default function LoginPage() {
     defaultValues: { email: "", password: "" },
   });
   const pending = session.status === "signingIn" || isSubmitting;
+  if (session.status === "newPasswordRequired") return <FirstLoginForm />;
   if (session.status === "authenticated" && session.profile)
     return <Navigate to={roleDetails[session.profile.role].path} replace />;
   if (!["anonymous", "signingIn"].includes(session.status))

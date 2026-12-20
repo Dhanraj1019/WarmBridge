@@ -5,7 +5,6 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fetchAuthSession } from "aws-amplify/auth";
 import { within } from "@testing-library/react";
-import type { CanvasProps } from "../src/features/maps/MapPanel";
 import { store } from "../src/app/store";
 import { AppRoutes } from "../src/app/router";
 import { sessionActions } from "../src/features/auth/sessionSlice";
@@ -22,16 +21,7 @@ vi.mock("aws-amplify/auth", () => ({
 vi.mock("aws-amplify/utils", () => ({
   Hub: { listen: vi.fn(() => () => {}) },
 }));
-vi.mock("../src/features/maps/MapCanvas", () => ({
-  default: (props: CanvasProps) => (
-    <div data-testid="donor-map">
-      <button onClick={() => props.onLocationSelect?.("centre-a")}>
-        Select marker
-      </button>
-      <button onClick={props.onProviderError}>Tile failure</button>
-    </div>
-  ),
-}));
+
 const centre = {
   id: "centre-a",
   name: "Demo collection centre",
@@ -298,35 +288,19 @@ describe("donor workspace refinement", () => {
       2,
     );
   });
-  it("puts centre cards and pagination before the optional map, without directions for synthetic locations", async () => {
+  it("renders public centre details and navigation without a map", async () => {
     routes("/donor/collection-centres");
     const list = await screen.findByRole("list", {
       name: "Collection centres on this page",
     });
     expect(within(list).getByText(centre.publicAddress)).toBeVisible();
-    expect(screen.getByText(/Demo locations are synthetic/)).toBeVisible();
     expect(
-      screen.queryByRole("link", { name: /directions/i }),
+      within(list).getByRole("link", { name: /Donate here/ }),
+    ).toBeVisible();
+    expect(document.querySelector("canvas, .wb-map")).toBeNull();
+    expect(
+      screen.queryByRole("button", { name: /Show .*map/ }),
     ).not.toBeInTheDocument();
-    expect(screen.queryByTestId("donor-map")).not.toBeInTheDocument();
-    const map = screen.getByRole("region", { name: "Collection centre map" });
-    expect(
-      screen
-        .getByLabelText("Collection centre pagination")
-        .compareDocumentPosition(map) & Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
-    await userEvent.click(
-      screen.getByRole("button", { name: "Show collection centre map" }),
-    );
-    expect(await screen.findByTestId("donor-map")).toBeVisible();
-    await userEvent.click(
-      screen.getByRole("button", { name: "Select marker" }),
-    );
-    expect(
-      within(list).getByRole("button", { name: /Select centre/ }),
-    ).toHaveAttribute("aria-pressed", "true");
-    await userEvent.click(screen.getByRole("button", { name: "Hide map" }));
-    expect(screen.queryByTestId("donor-map")).not.toBeInTheDocument();
   });
   it("passes the chosen centre to the existing donation form without a mutation", async () => {
     routes("/donor/collection-centres");
@@ -400,8 +374,8 @@ describe("donor workspace refinement", () => {
       ),
     ).toBeVisible();
     expect(
-      screen.queryByLabelText("Collection centres on this page"),
-    ).not.toBeInTheDocument();
+      await screen.findByLabelText("Collection centres on this page"),
+    ).toBeInTheDocument();
   });
   it.each(["/donor/donations", "/donor/collection-centres"])(
     "keeps other roles blocked at %s",

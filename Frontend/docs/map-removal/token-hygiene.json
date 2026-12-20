@@ -1,0 +1,6 @@
+{
+  "configuredTokenPreserved": true,
+  "tokenLeaksInSourceTestsReports": [],
+  "unusedTokenAbsentFromProductionOutput": true,
+  "temporaryBrowserProfileRemoved": true
+}

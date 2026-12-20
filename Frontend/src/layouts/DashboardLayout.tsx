@@ -1,5 +1,11 @@
 ﻿import { useState } from "react";
-import { NavLink, Outlet, useNavigate, useLocation } from "react-router-dom";
+import {
+  Link,
+  NavLink,
+  Outlet,
+  useNavigate,
+  useLocation,
+} from "react-router-dom";
 import {
   ClipboardList,
   Gift,
@@ -14,6 +20,7 @@ import {
   Warehouse,
   ListChecks,
   FilePlus2,
+  BarChart3,
 } from "lucide-react";
 import { Brand } from "../components/shared/Brand";
 import { Button } from "../components/ui/Button";
@@ -32,7 +39,7 @@ export default function DashboardLayout() {
   const role = roleDetails[profile.role];
   return (
     <div className="min-h-svh bg-background lg:flex">
-      <header className="flex h-16 items-center justify-between gap-4 border-b border-border bg-card px-4 sm:px-6 lg:hidden">
+      <header className="fixed inset-x-0 top-0 z-50 flex h-16 items-center justify-between gap-4 border-b border-border bg-card px-4 sm:px-6 lg:hidden">
         <Brand />
         <Button
           variant="quiet"
@@ -48,18 +55,20 @@ export default function DashboardLayout() {
       </header>
       <aside
         className={cn(
-          "flex-col bg-primary px-4 py-4 text-primary-foreground lg:fixed lg:inset-y-0 lg:left-0 lg:flex lg:w-60 lg:overflow-y-auto lg:py-6 lg:pl-[max(16px,env(safe-area-inset-left))]",
+          "fixed inset-x-0 top-32 bottom-0 z-30 min-h-0 max-h-[calc(100svh-8rem)] flex-col bg-primary px-4 py-4 text-primary-foreground lg:inset-y-0 lg:right-auto lg:left-0 lg:z-50 lg:flex lg:h-svh lg:max-h-none lg:w-60 lg:py-6 lg:pl-[max(16px,env(safe-area-inset-left))]",
           open ? "flex" : "hidden",
         )}
       >
-        <div className="hidden lg:block">
-          <Brand light />
+        <div className="shrink-0">
+          <div className="hidden lg:block">
+            <Brand light />
+          </div>
+          <p className="mt-3 mb-3 px-3 text-xs/4.5 text-sidebar-muted lg:mt-8">
+            {role.label}
+          </p>
         </div>
-        <p className="mb-3 px-3 text-xs/4.5 text-sidebar-muted lg:mt-8">
-          {role.label}
-        </p>
         <nav
-          className="grid gap-1 [&_a]:flex [&_a]:min-h-12 [&_a]:items-center [&_a]:gap-3 [&_a]:rounded-md [&_a]:border-l-2 [&_a]:border-transparent [&_a]:px-3 [&_a]:py-3 [&_a]:text-sm/5 [&_a]:text-sidebar-muted [&_a]:no-underline [&_a]:transition-colors [&_a]:duration-150 [&_a:hover]:bg-primary-hover [&_a:hover]:text-primary-foreground [&_a:active]:bg-primary-active [&_a:focus-visible]:outline-primary-foreground [&_a[aria-current=page]]:border-accent [&_a[aria-current=page]]:bg-primary-hover [&_a[aria-current=page]]:text-primary-foreground"
+          className="grid min-h-0 flex-1 content-start gap-1 overflow-y-auto overscroll-contain [&_a]:flex [&_a]:min-h-12 [&_a]:items-center [&_a]:gap-3 [&_a]:rounded-md [&_a]:border-l-2 [&_a]:border-transparent [&_a]:px-3 [&_a]:py-3 [&_a]:text-sm/5 [&_a]:text-sidebar-muted [&_a]:no-underline [&_a]:transition-colors [&_a]:duration-150 [&_a:hover]:bg-primary-hover [&_a:hover]:text-primary-foreground [&_a:active]:bg-primary-active [&_a:focus-visible]:outline-primary-foreground [&_a[aria-current=page]]:border-accent [&_a[aria-current=page]]:bg-primary-hover [&_a[aria-current=page]]:text-primary-foreground"
           id="workspace-navigation"
           aria-label={`${role.label} navigation`}
         >
@@ -72,10 +81,31 @@ export default function DashboardLayout() {
             Overview
           </NavLink>
           {profile.role === "ADMIN" && (
-            <NavLink to="/admin/allocations" onClick={() => setOpen(false)}>
-              <ListChecks size={20} aria-hidden="true" />
-              Allocations
-            </NavLink>
+            <>
+              <NavLink to="/admin/analytics" onClick={() => setOpen(false)}>
+                <BarChart3 size={20} aria-hidden="true" />
+                Analytics and Reports
+              </NavLink>
+              <NavLink to="/admin/allocations" onClick={() => setOpen(false)}>
+                <ListChecks size={20} aria-hidden="true" />
+                Allocations
+              </NavLink>
+              <NavLink
+                to="/admin/collection-centres"
+                onClick={() => setOpen(false)}
+              >
+                <MapPin size={20} aria-hidden="true" />
+                Collection centres
+              </NavLink>
+              <NavLink to="/admin/shelters" onClick={() => setOpen(false)}>
+                <Warehouse size={20} aria-hidden="true" />
+                Shelters
+              </NavLink>
+              <NavLink to="/admin/volunteers" onClick={() => setOpen(false)}>
+                <UserRound size={20} aria-hidden="true" />
+                Volunteers
+              </NavLink>
+            </>
           )}
           {profile.role === "DONOR" && (
             <>
@@ -163,44 +193,54 @@ export default function DashboardLayout() {
                 : "Incoming deliveries"}
             </NavLink>
           )}
-          <NavLink to={`${role.path}/profile`} onClick={() => setOpen(false)}>
-            <UserRound size={20} className="shrink-0" aria-hidden="true" />
-            My profile
-          </NavLink>
         </nav>
-        <div className="mt-6 flex items-center gap-3 px-2 py-5 lg:mt-auto">
-          <Avatar>{profile.displayName.slice(0, 1).toUpperCase()}</Avatar>
-          <div className="min-w-0">
-            <strong className="block text-sm/5 font-medium break-words">
-              {profile.displayName}
-            </strong>
-            <span className="mt-1 block text-xs/4.5 text-sidebar-muted">
-              {role.label}
-            </span>
-          </div>
+        <div className="shrink-0 pt-4">
+          <Button
+            variant="inverse"
+            className="w-full justify-start"
+            onClick={async () => {
+              await dispatch(logOut());
+              navigate("/login", { replace: true });
+            }}
+          >
+            <LogOut size={18} aria-hidden="true" />
+            Sign out
+          </Button>
         </div>
-        <Button
-          variant="inverse"
-          className="w-full justify-start"
-          onClick={async () => {
-            await dispatch(logOut());
-            navigate("/login", { replace: true });
-          }}
-        >
-          <LogOut size={18} aria-hidden="true" />
-          Sign out
-        </Button>
       </aside>
-      <div className="flex min-h-[calc(100svh-64px)] min-w-0 flex-1 flex-col lg:ml-60 lg:min-h-svh">
-        <header className="flex h-16 shrink-0 items-center justify-between gap-4 border-b border-border bg-card px-4 sm:px-6 lg:px-8">
-          <span className="text-sm/5 font-medium">{role.title}</span>
-          <span className="hidden max-w-64 truncate text-xs/4.5 text-muted-foreground lg:block">
-            {profile.displayName}
+      <div className="flex min-h-svh min-w-0 flex-1 flex-col pt-32 lg:ml-60 lg:pt-16">
+        <header className="fixed inset-x-0 top-16 z-40 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-border bg-card px-4 sm:gap-4 sm:px-6 lg:top-0 lg:left-60 lg:px-8">
+          <span
+            className="min-w-0 flex-1 truncate text-sm/5 font-medium"
+            title={role.title}
+          >
+            {role.title}
           </span>
+          <div className="flex min-w-0 max-w-[55%] items-center gap-2 sm:max-w-[65%] sm:gap-3">
+            <div className="min-w-0 text-right">
+              <span
+                className="block truncate text-sm/5 font-medium"
+                title={profile.displayName}
+              >
+                {profile.displayName}
+              </span>
+              <span className="block truncate text-xs/4.5 text-muted-foreground">
+                {role.label}
+              </span>
+            </div>
+            <Link
+              to={`${role.path}/profile`}
+              aria-label="View my profile"
+              onClick={() => setOpen(false)}
+              className="grid size-11 shrink-0 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+            >
+              <Avatar>{profile.displayName.slice(0, 1).toUpperCase()}</Avatar>
+            </Link>
+          </div>
         </header>
         <main
           id="main-content"
-          className="mx-auto w-full max-w-[1600px] min-w-0 p-4 sm:p-6 lg:p-8"
+          className="mx-auto w-full max-w-[1600px] min-w-0 scroll-mt-32 p-4 sm:p-6 lg:scroll-mt-16 lg:p-8"
         >
           <Outlet />
         </main>

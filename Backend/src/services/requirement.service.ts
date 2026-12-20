@@ -1,3 +1,4 @@
+import { organizationScope } from "../repositories/lifecycle.repository.js";
 import { randomUUID } from "node:crypto";
 import { getEnvironment } from "../config/env.js";
 import { requirementQuantities } from "../lib/requirement-quantities.js";
@@ -17,7 +18,7 @@ import {
 } from "../repositories/requirement.repository.js";
 import { activeOrganizationCheck } from "../repositories/organization.repository.js";
 import {
-  getProfileBySub,
+  getActorProfile,
   prepareActorCheck,
 } from "../repositories/profile.repository.js";
 import { prepareRequirementAudit } from "../repositories/audit.repository.js";
@@ -79,7 +80,7 @@ async function mutate(
   };
   const statusCode = create ? 201 : 200;
   const authorize = async () => {
-    const profile = await getProfileBySub(actor.userId);
+    const profile = await getActorProfile(actor);
     if (
       !profile ||
       !profile.active ||
@@ -157,29 +158,34 @@ async function mutate(
     const next = requirementSchema.parse(candidate),
       data = toRequirementDto(next);
     try {
-      await commitTransaction([
-        prepareActorCheck(profile),
-        activeOrganizationCheck(org, "SHELTER"),
-        current
-          ? prepareRequirementUpdate(current, next)
-          : prepareRequirementCreation(next),
-        prepareRequirementAudit(
-          actor,
-          id,
-          requestId,
-          now,
-          {
-            shelterId: org.id,
-            category: next.category,
-            requestedQty: next.requestedQty,
-            ...(current ? { previousRequestedQty: current.requestedQty } : {}),
-            urgency: next.urgency,
-            toStatus: next.status,
-          },
-          create ? "REQUIREMENT_CREATED" : "REQUIREMENT_UPDATED",
-        ),
-        prepareIdempotencyResult(scope, data, now, statusCode),
-      ]);
+      await commitTransaction(
+        [
+          prepareActorCheck(profile, actor),
+          activeOrganizationCheck(org, "SHELTER"),
+          current
+            ? prepareRequirementUpdate(current, next)
+            : prepareRequirementCreation(next),
+          prepareRequirementAudit(
+            actor,
+            id,
+            requestId,
+            now,
+            {
+              shelterId: org.id,
+              category: next.category,
+              requestedQty: next.requestedQty,
+              ...(current
+                ? { previousRequestedQty: current.requestedQty }
+                : {}),
+              urgency: next.urgency,
+              toStatus: next.status,
+            },
+            create ? "REQUIREMENT_CREATED" : "REQUIREMENT_UPDATED",
+          ),
+          prepareIdempotencyResult(scope, data, now, statusCode),
+        ],
+        { scopes: [organizationScope(org.id)] },
+      );
       return { statusCode, data };
     } catch (error) {
       const fresh = await authorize();

@@ -1,5 +1,8 @@
 # WarmBridge — Frontend Technology Stack
 
+> Current rendering status: map rendering has been removed for the cleanup milestone. The Mapbox package remains installed but unused. See [MAP_REMOVAL_MILESTONE.md](MAP_REMOVAL_MILESTONE.md); prior mapping sections below are historical context.
+
+
 **Version:** 1.0 | **Project:** Blanket Run (PS-05), WeMakeDevs × AWS Winter Hackathon
 
 ## 1. Objectives
@@ -274,3 +277,9 @@ Coordinates remain authoritative DynamoDB/API fields. The existing latitude/long
 Frontend/.env.local remains ignored and unchanged. Frontend/.env.example contains only an empty public-token placeholder. The old public/map-config.json has been removed. Mapbox uses the fixed light-v11 style; no runtime geocoder, address autocomplete, backend token or extra React wrapper was introduced. The PWA plugin remains unconfigured, so no custom provider-resource caching was added. Mapbox billing is separate from AWS and is not guaranteed free; explicit lazy opening limits usage but repeated loads can be billable.
 
 See [MAPBOX_MIGRATION_MILESTONE.md](MAPBOX_MIGRATION_MILESTONE.md) for route audit, evidence, limitations and the manual checklist. The historical M13 sections above describe the earlier implementation only.
+
+## Map removal cleanup: current frontend architecture
+
+The frontend currently renders no interactive map, provider canvas, schematic, markers or connection polylines. The deleted src/features/maps directory remains absent. There are no runtime SDK, tile, style, glyph, sprite or geocoding requests. mapbox-gl 3.37.0 is intentionally retained as an unused dependency for a separate future milestone; its public-token environment configuration is ignored and unchanged.
+
+Provider-independent coordinate validation, DTO location schemas, straight-line distance formatting, organization fetching and explicit Google Maps destination links live in src/features/locations. Their authorized input contracts and synthetic-location restrictions are preserved. Allocations, delivery records and all role pages use compact textual locations; no coordinate or Haversine allocation logic changed. The new location browser harness blocks every external request and checks all five roles. Backend operator-only Nominatim provisioning tools and historical map reports are retained unchanged.

@@ -1,0 +1,28 @@
+{
+  "results": [
+    {
+      "width": 375,
+      "overflow": false,
+      "cards": 4,
+      "heights": [
+        483,
+        443,
+        607,
+        607
+      ]
+    },
+    {
+      "width": 1440,
+      "overflow": false,
+      "cards": 4,
+      "heights": [
+        371,
+        371,
+        439,
+        439
+      ]
+    }
+  ],
+  "errors": [],
+  "externalRequests": []
+}

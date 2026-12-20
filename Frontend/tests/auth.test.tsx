@@ -3,12 +3,18 @@ import { MemoryRouter, useLocation, useNavigate } from "react-router-dom";
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { fetchAuthSession, signIn, signOut } from "aws-amplify/auth";
+import {
+  confirmSignIn,
+  fetchAuthSession,
+  signIn,
+  signOut,
+} from "aws-amplify/auth";
 import { store } from "../src/app/store";
 import { AppRoutes } from "../src/app/router";
 import { api } from "../src/services/api";
 import {
   externalSessionChanged,
+  completeFirstLogin,
   logIn,
   logOut,
   restoreSession,
@@ -25,6 +31,7 @@ import { environmentSchema } from "../src/lib/env";
 vi.mock("aws-amplify/auth", () => ({
   fetchAuthSession: vi.fn(),
   signIn: vi.fn(),
+  confirmSignIn: vi.fn(),
   signOut: vi.fn(),
 }));
 vi.mock("aws-amplify/utils", () => ({
@@ -170,7 +177,7 @@ describe("session lifecycle and API authorization", () => {
     expect(mockFetch).not.toHaveBeenCalled();
   });
 
-  it("does not authenticate incomplete sign-in challenges", async () => {
+  it("retains the first-login challenge without authenticating or fetching a profile", async () => {
     vi.mocked(signIn).mockResolvedValue({
       isSignedIn: false,
       nextStep: {
@@ -179,11 +186,90 @@ describe("session lifecycle and API authorization", () => {
       },
     });
     await store.dispatch(logIn(credentials));
-    expect(store.getState().session.status).toBe("anonymous");
-    expect(store.getState().session.message).toContain(
-      "additional sign-in step",
+    expect(store.getState().session.status).toBe("newPasswordRequired");
+    expect(store.getState().session.profile).toBeNull();
+    expect(signOut).toHaveBeenCalledTimes(1);
+    expect(mockFetch).not.toHaveBeenCalled();
+    expect(JSON.stringify(store.getState())).not.toContain(
+      credentials.password,
     );
-    expect(signOut).toHaveBeenCalledTimes(2);
+    vi.mocked(confirmSignIn).mockResolvedValue({
+      isSignedIn: true,
+      nextStep: { signInStep: "DONE" },
+    });
+    await store.dispatch(completeFirstLogin("NewPassword123!"));
+    expect(confirmSignIn).toHaveBeenCalledWith({
+      challengeResponse: "NewPassword123!",
+    });
+    expect(store.getState().session.status).toBe("authenticated");
+    expect(JSON.stringify(store.getState())).not.toContain("NewPassword123!");
+  });
+
+  it("cancels a pending first-login challenge and never confirms it later", async () => {
+    store.dispatch(
+      sessionActions.complete({
+        epoch: store.getState().session.epoch,
+        status: "newPasswordRequired",
+      }),
+    );
+    await store.dispatch(logOut());
+    vi.mocked(confirmSignIn).mockClear();
+    await store.dispatch(completeFirstLogin("NewPassword123!"));
+    expect(confirmSignIn).not.toHaveBeenCalled();
+    expect(store.getState().session.status).toBe("anonymous");
+  });
+
+  it("ignores a stale first-login failure after the session has changed", async () => {
+    let rejectChallenge!: (error: Error) => void;
+    vi.mocked(confirmSignIn).mockReturnValueOnce(
+      new Promise((_resolve, reject) => {
+        rejectChallenge = reject;
+      }),
+    );
+    store.dispatch(
+      sessionActions.complete({
+        epoch: store.getState().session.epoch,
+        status: "newPasswordRequired",
+      }),
+    );
+    const pending = store.dispatch(completeFirstLogin("NewPassword123!"));
+    store.dispatch(sessionActions.forget({}));
+    store.dispatch(
+      sessionActions.complete({
+        epoch: store.getState().session.epoch,
+        status: "authenticated",
+        profile: profile(),
+      }),
+    );
+    vi.mocked(signOut).mockClear();
+    rejectChallenge(
+      Object.assign(new Error("private expired challenge"), {
+        name: "NotAuthorizedException",
+      }),
+    );
+    await pending;
+    expect(signOut).not.toHaveBeenCalled();
+    expect(store.getState().session.status).toBe("authenticated");
+    expect(store.getState().session.profile).toEqual(profile());
+  });
+
+  it("retains a rejected password challenge without exposing the provider message", async () => {
+    store.dispatch(
+      sessionActions.complete({
+        epoch: store.getState().session.epoch,
+        status: "newPasswordRequired",
+      }),
+    );
+    vi.mocked(confirmSignIn).mockRejectedValueOnce(
+      Object.assign(new Error("private password policy details"), {
+        name: "InvalidPasswordException",
+      }),
+    );
+    await store.dispatch(completeFirstLogin("NewPassword123!"));
+    expect(store.getState().session.status).toBe("newPasswordRequired");
+    expect(store.getState().session.profile).toBeNull();
+    expect(JSON.stringify(store.getState())).not.toContain("private password");
+    expect(JSON.stringify(store.getState())).not.toContain("NewPassword123!");
     expect(mockFetch).not.toHaveBeenCalled();
   });
 

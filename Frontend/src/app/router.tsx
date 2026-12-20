@@ -9,7 +9,11 @@ import { roleDetails, type Role } from "../features/auth/profile";
 import { SessionStatus } from "../features/auth/SessionStatus";
 import DashboardLayout from "../layouts/DashboardLayout";
 import DashboardPage from "../pages/DashboardPage";
+import AnalyticsPage from "../pages/AnalyticsPage";
 import LoginPage from "../pages/LoginPage";
+import AdminOrganizationsPage from "../pages/AdminOrganizationsPage";
+import AdminVolunteersPage from "../pages/AdminVolunteersPage";
+import { ManagementOperationPage, ManagementOperationsPage } from "../features/management/ManagementPanels";
 import SignupPage from "../pages/SignupPage";
 import VerifyEmailPage from "../pages/VerifyEmailPage";
 import { AccessDeniedPage } from "../pages/AccessDeniedPage";
@@ -107,6 +111,7 @@ export function AppRoutes() {
             <Route path="/centre/inventory" element={<InventoryPage />} />
           </Route>
           <Route element={<RoleGuard role="ADMIN" />}>
+            <Route path="/admin/analytics" element={<AnalyticsPage />} />
             <Route path="/admin/deliveries/:id" element={<DeliveryRoute />} />
             <Route path="/admin/allocations" element={<AllocationsPage />} />
             <Route path="/admin/requirements" element={<RequirementsPage />} />
@@ -115,6 +120,11 @@ export function AppRoutes() {
               element={<RequirementRoute />}
             />
             <Route path="/admin/inventory" element={<InventoryPage />} />
+            {["", "/new", "/:id", "/:id/edit"].map((suffix) => <Route key={`centres${suffix}`} path={`/admin/collection-centres${suffix}`} element={<AdminOrganizationsPage key="CENTRE" type="CENTRE" />} />)}
+            {["", "/new", "/:id", "/:id/edit"].map((suffix) => <Route key={`shelters${suffix}`} path={`/admin/shelters${suffix}`} element={<AdminOrganizationsPage key="SHELTER" type="SHELTER" />} />)}
+            {["", "/new", "/:id", "/:id/edit"].map((suffix) => <Route key={`volunteers${suffix}`} path={`/admin/volunteers${suffix}`} element={<AdminVolunteersPage />} />)}
+            <Route path="/admin/management-operations/:id" element={<ManagementOperationPage />} />
+            <Route path="/admin/management-operations" element={<ManagementOperationsPage />} />
           </Route>
           <Route element={<RoleGuard role="DONOR" />}>
             <Route path="/donor/donate" element={<DonationFormPage />} />

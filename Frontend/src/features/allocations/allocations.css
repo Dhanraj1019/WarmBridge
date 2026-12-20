@@ -1,4 +1,4 @@
-﻿/* Scoped to /admin/allocations; shared map and dashboard styles stay intact. */
+/* Scoped to /admin/allocations. */
 .allocations-workspace {
   min-width: 0;
 }
@@ -149,33 +149,6 @@
 .allocations-workspace .info-grid {
   gap: 0.5rem 1rem;
 }
-/* Closed maps have no visual placeholder, reserved height, or empty column. */
-:is(.allocations-workspace, .allocation-review-content)
-  [aria-label]:has(> header button[aria-expanded="false"])
-  .map-workspace-visual {
-  display: none;
-}
-:is(.allocations-workspace, .allocation-review-content) .map-workspace-grid {
-  grid-template-columns: minmax(0, 1fr);
-}
-:is(.allocations-workspace, .allocation-review-content) .map-workspace-aside {
-  order: 1;
-  border: 0;
-  padding: 0;
-}
-:is(.allocations-workspace, .allocation-review-content) .map-workspace-visual {
-  order: 2;
-}
-:is(.allocations-workspace, .allocation-review-content)
-  .map-workspace-visual
-  > .min-h-28 {
-  min-height: 0;
-  padding: 0.5rem;
-}
-:is(.allocations-workspace, .allocation-review-content) .wb-map {
-  height: 20rem;
-  min-height: 0;
-}
 @media (min-width: 640px) {
   .allocation-tabs {
     justify-content: start;
@@ -216,21 +189,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@media (min-width: 1280px) {
-  .allocation-selected .map-workspace-grid:has(button) {
-    align-items: start;
-  }
-  .allocation-selected
-    [aria-label="Delivery connections"]:has(
-      > header button[aria-expanded="true"]
-    )
-    .map-workspace-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
-  .allocation-selected .map-workspace-visual {
-    order: 2;
-  }
-}
+
 @media (min-width: 1024px) {
   .allocation-table :is(th, td):last-child {
     width: 19%;
@@ -266,10 +225,4 @@
   min-width: 0;
   max-width: 100%;
   overflow-wrap: anywhere;
-}
-
-@media (min-width: 640px) {
-  :is(.allocations-workspace, .allocation-review-content) .wb-map {
-    height: 25rem;
-  }
 }

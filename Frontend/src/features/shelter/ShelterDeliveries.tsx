@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { RefreshCw } from "lucide-react";
 import { PageEntrance } from "../../components/shared/PageEntrance";
 import { PageHeader } from "../../components/shared/PageHeader";
@@ -10,14 +10,15 @@ import { deliveryError } from "../deliveries/contracts";
 import { deliveryStates, stateLabels } from "../allocations/contracts";
 import type { AllocationsParams } from "../allocations/api";
 import { categories, categoryLabel } from "../donations/contracts";
-import { ShelterDeliveryCard } from "./ShelterDeliveryCard";
-import { ShelterConnectionMap } from "./ShelterConnectionMap";
+import { LinkedIncomingDeliveryCard } from "./IncomingDeliveryCard";
+import { ShelterDeliveryLocations } from "./ShelterDeliveryLocations";
 import {
   shelterViews as tabs,
   shelterViewMatches,
   prioritizeShelterDeliveries,
 } from "./delivery-view";
 import "./shelter.css";
+import "./incoming-deliveries.css";
 
 export function ShelterDeliveries() {
   const [view, setView] = useState<(typeof tabs)[number][0]>("awaiting");
@@ -47,7 +48,7 @@ export function ShelterDeliveries() {
     visible.find((row) => row.state !== "CANCELLED");
   const filtered = !!filters.category || !!filters.state;
   return (
-    <PageEntrance className="shelter-workspace">
+    <PageEntrance className="shelter-workspace shelter-incoming-listing">
       <PageHeader
         title="Incoming deliveries"
         description="Monitor incoming supplies and verify received items."
@@ -192,7 +193,7 @@ export function ShelterDeliveries() {
               >
                 {visible.map((row) => (
                   <li key={row.id}>
-                    <ShelterDeliveryCard
+                    <LinkedIncomingDeliveryCard
                       row={row}
                       selected={chosen?.id === row.id}
                       onSelect={
@@ -248,7 +249,7 @@ export function ShelterDeliveries() {
                 Next deliveries
               </Button>
             </nav>
-            <ShelterConnectionMap
+            <ShelterDeliveryLocations
               rows={visible}
               selected={chosen?.id}
               onSelect={setSelected}

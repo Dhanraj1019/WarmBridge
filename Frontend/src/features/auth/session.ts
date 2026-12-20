@@ -1,4 +1,9 @@
-import { fetchAuthSession, signIn, signOut } from "aws-amplify/auth";
+import {
+  confirmSignIn,
+  fetchAuthSession,
+  signIn,
+  signOut,
+} from "aws-amplify/auth";
 import { Hub } from "aws-amplify/utils";
 import type { AppDispatch, AppThunk } from "../../app/store";
 import { api } from "../../services/api";
@@ -97,6 +102,15 @@ export const logIn =
         options: { authFlowType: "USER_SRP_AUTH" },
       });
       if (getState().session.epoch !== epoch) return;
+      if (
+        result.nextStep.signInStep ===
+        "CONFIRM_SIGN_IN_WITH_NEW_PASSWORD_REQUIRED"
+      ) {
+        dispatch(
+          sessionActions.complete({ epoch, status: "newPasswordRequired" }),
+        );
+        return;
+      }
       if (!result.isSignedIn || result.nextStep.signInStep !== "DONE") {
         const confirmationRequired =
           result.nextStep.signInStep === "CONFIRM_SIGN_UP";
@@ -151,6 +165,56 @@ export const logIn =
     }
   };
 
+// Amplify retains the challenge in memory. Passwords never enter actions or state.
+export const completeFirstLogin =
+  (password: string): AppThunk<Promise<void>> =>
+  async (dispatch, getState) => {
+    if (getState().session.status !== "newPasswordRequired") return;
+    dispatch(sessionActions.begin("signingIn"));
+    const epoch = getState().session.epoch;
+    try {
+      const result = await confirmSignIn({ challengeResponse: password });
+      if (getState().session.epoch !== epoch) return;
+      if (result.isSignedIn && result.nextStep.signInStep === "DONE") {
+        await dispatch(loadProfile(epoch));
+      } else if (
+        result.nextStep.signInStep ===
+        "CONFIRM_SIGN_IN_WITH_NEW_PASSWORD_REQUIRED"
+      ) {
+        dispatch(
+          sessionActions.complete({
+            epoch,
+            status: "newPasswordRequired",
+            message: "Check your new password and try again.",
+          }),
+        );
+      } else {
+        await dispatch(logOut());
+      }
+    } catch (error) {
+      if (getState().session.epoch !== epoch) return;
+      const retryable =
+        error instanceof Error &&
+        [
+          "InvalidPasswordException",
+          "PasswordHistoryPolicyViolationException",
+          "TooManyRequestsException",
+        ].includes(error.name);
+      if (!retryable) {
+        await dispatch(logOut());
+        return;
+      }
+      dispatch(
+        sessionActions.complete({
+          epoch,
+          status: "newPasswordRequired",
+          message:
+            "The password could not be accepted. Check the requirements and try again.",
+        }),
+      );
+    }
+  };
+
 export const logOut =
   (): AppThunk<Promise<void>> => async (dispatch, getState) => {
     if (getState().session.status === "signingOut") return;
@@ -176,9 +240,12 @@ export const externalSessionChanged =
   (signedOut = false): AppThunk =>
   (dispatch, getState) => {
     if (
-      ["signingIn", "signingOut", "signOutFailed"].includes(
-        getState().session.status,
-      )
+      [
+        "signingIn",
+        "newPasswordRequired",
+        "signingOut",
+        "signOutFailed",
+      ].includes(getState().session.status)
     )
       return;
     dispatch(sessionActions.forget({}));

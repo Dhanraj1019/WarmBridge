@@ -16,6 +16,8 @@ Globals:
     Environment:
       Variables:
         CAMPAIGN_ID: winter-demo-2026
+        # Foundation only: enforcement needs separately approved guarded bootstrap/rollout.
+        LIFECYCLE_REVISION_MODE: DISABLED
 
 Resources:
   WarmBridgeTable:
@@ -269,6 +271,20 @@ Resources:
               Resource: !GetAtt WarmBridgeTable.Arn
               Condition:
                 ForAllValues:StringLike:
+                  dynamodb:LeadingKeys: ["CAMP#winter-demo-2026#LIFECYCLE"]
+            - Effect: Allow
+              Action: dynamodb:UpdateItem
+              Resource: !GetAtt WarmBridgeTable.Arn
+              Condition:
+                ForAnyValue:StringEquals:
+                  dynamodb:EnclosingOperation: [TransactWriteItems]
+                ForAllValues:StringLike:
+                  dynamodb:LeadingKeys: ["CAMP#winter-demo-2026#LIFECYCLE"]
+            - Effect: Allow
+              Action: dynamodb:GetItem
+              Resource: !GetAtt WarmBridgeTable.Arn
+              Condition:
+                ForAllValues:StringLike:
                   dynamodb:LeadingKeys:
                     [
                       "USER#*",
@@ -385,6 +401,30 @@ Resources:
         - Version: "2012-10-17"
           Statement:
             - Effect: Allow
+              Action: dynamodb:Query
+              Resource: !GetAtt WarmBridgeTable.Arn
+              Condition:
+                ForAllValues:StringEquals:
+                  dynamodb:LeadingKeys:
+                    - "CAMP#winter-demo-2026#DONATION"
+                    - "CAMP#winter-demo-2026#MEMBER"
+        - Version: "2012-10-17"
+          Statement:
+            - Effect: Allow
+              Action: dynamodb:GetItem
+              Resource: !GetAtt WarmBridgeTable.Arn
+              Condition:
+                ForAllValues:StringLike:
+                  dynamodb:LeadingKeys: ["CAMP#winter-demo-2026#LIFECYCLE"]
+            - Effect: Allow
+              Action: dynamodb:UpdateItem
+              Resource: !GetAtt WarmBridgeTable.Arn
+              Condition:
+                ForAnyValue:StringEquals:
+                  dynamodb:EnclosingOperation: [TransactWriteItems]
+                ForAllValues:StringLike:
+                  dynamodb:LeadingKeys: ["CAMP#winter-demo-2026#LIFECYCLE"]
+            - Effect: Allow
               Action: dynamodb:BatchGetItem
               Resource: !GetAtt WarmBridgeTable.Arn
               Condition:
@@ -436,6 +476,14 @@ Resources:
                 ForAllValues:StringLike:
                   dynamodb:LeadingKeys: ["USER#*", "CAMP#*#ORG"]
       Events:
+        AnalyticsOverview:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /analytics/overview
+            Method: GET
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
         ListOrganizations:
           Type: HttpApi
           Properties:
@@ -492,6 +540,270 @@ Resources:
       LogGroupName: !Sub "/aws/lambda/${OperationsFunction}"
       RetentionInDays: 7
 
+  AdminManagementFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ./
+      Handler: management.lambdaHandler
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref WarmBridgeTable
+          USER_POOL_ID: !Ref WarmBridgeUserPool
+          LIFECYCLE_ACTIONS_ENABLED: "false"
+      Policies:
+        - Version: "2012-10-17"
+          Statement:
+            - Effect: Allow
+              Action: dynamodb:GetItem
+              Resource: !GetAtt WarmBridgeTable.Arn
+              Condition:
+                ForAllValues:StringLike:
+                  dynamodb:LeadingKeys: ["CAMP#winter-demo-2026#LIFECYCLE"]
+            - Effect: Allow
+              Action: dynamodb:UpdateItem
+              Resource: !GetAtt WarmBridgeTable.Arn
+              Condition:
+                ForAnyValue:StringEquals:
+                  dynamodb:EnclosingOperation: [TransactWriteItems]
+                ForAllValues:StringLike:
+                  dynamodb:LeadingKeys: ["CAMP#winter-demo-2026#LIFECYCLE"]
+            - Effect: Allow
+              Action: dynamodb:PutItem
+              Resource: !GetAtt WarmBridgeTable.Arn
+              Condition:
+                ForAnyValue:StringEquals:
+                  dynamodb:EnclosingOperation: [TransactWriteItems]
+                ForAllValues:StringLike:
+                  dynamodb:LeadingKeys: ["CAMP#winter-demo-2026#LIFECYCLE"]
+            - Effect: Allow
+              Action:
+                [
+                  cognito-idp:AdminCreateUser,
+                  cognito-idp:AdminGetUser,
+                  cognito-idp:AdminEnableUser,
+                  cognito-idp:AdminDisableUser,
+                  cognito-idp:AdminUserGlobalSignOut,
+                ]
+              Resource: !GetAtt WarmBridgeUserPool.Arn
+            - Effect: Allow
+              Action: dynamodb:GetItem
+              Resource: !GetAtt WarmBridgeTable.Arn
+              Condition:
+                ForAllValues:StringLike:
+                  dynamodb:LeadingKeys:
+                    [
+                      "USER#*",
+                      "CAMP#winter-demo-2026#ORG",
+                      "CAMP#winter-demo-2026#MEMBER",
+                      "CAMP#winter-demo-2026#MGMT",
+                      "IDEMP#*",
+                    ]
+            - Effect: Allow
+              Action: dynamodb:Query
+              Resource: !GetAtt WarmBridgeTable.Arn
+              Condition:
+                ForAllValues:StringLike:
+                  dynamodb:LeadingKeys:
+                    [
+                      "CAMP#winter-demo-2026#ORG",
+                      "CAMP#winter-demo-2026#MEMBER",
+                      "CAMP#winter-demo-2026#MGMT",
+                      "CAMP#winter-demo-2026#DONATION",
+                      "CAMP#winter-demo-2026#INV",
+                      "CAMP#winter-demo-2026#REQ",
+                      "CAMP#winter-demo-2026#DEL",
+                    ]
+            - Effect: Allow
+              Action: dynamodb:PutItem
+              Resource: !GetAtt WarmBridgeTable.Arn
+              Condition:
+                ForAnyValue:StringEquals:
+                  dynamodb:EnclosingOperation: [TransactWriteItems]
+                ForAllValues:StringLike:
+                  dynamodb:LeadingKeys:
+                    [
+                      "USER#*",
+                      "CAMP#winter-demo-2026#ORG",
+                      "CAMP#winter-demo-2026#MEMBER",
+                      "CAMP#winter-demo-2026#MGMT",
+                      "CAMP#winter-demo-2026#AUDIT",
+                      "IDEMP#*",
+                      !Sub "IDENTITY#${WarmBridgeUserPool}",
+                    ]
+            - Effect: Allow
+              Action: dynamodb:ConditionCheckItem
+              Resource: !GetAtt WarmBridgeTable.Arn
+              Condition:
+                ForAnyValue:StringEquals:
+                  dynamodb:EnclosingOperation: [TransactWriteItems]
+                ForAllValues:StringLike:
+                  dynamodb:LeadingKeys:
+                    [
+                      "USER#*",
+                      "CAMP#winter-demo-2026#ORG",
+                      "CAMP#winter-demo-2026#LIFECYCLE",
+                    ]
+      Events:
+        ActivateOrganization:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /organizations/{id}/activate
+            Method: POST
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
+        DeactivateOrganization:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /organizations/{id}/deactivate
+            Method: POST
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
+        DeactivateOrganizationLastManager:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /organizations/{id}/deactivate-with-last-manager
+            Method: POST
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
+        ActivateManagedUser:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /users/{id}/activate
+            Method: POST
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
+        DeactivateManagedUser:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /users/{id}/deactivate
+            Method: POST
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
+        ListManagementOperations:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /management-operations
+            Method: GET
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
+        ManagedUserInvitationStatus:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /users/{id}/invitation
+            Method: GET
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
+        ResendManagedUserInvitation:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /users/{id}/invitation
+            Method: POST
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
+        ListManagedOrganizations:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /management/organizations
+            Method: GET
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
+        CreateOrganization:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /organizations
+            Method: POST
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
+        OrganizationDetails:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /organizations/{id}
+            Method: GET
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
+        EditOrganization:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /organizations/{id}
+            Method: PATCH
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
+        ListManagedUsers:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /users
+            Method: GET
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
+        CreateManagedUser:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /users
+            Method: POST
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
+        ManagedUserDetails:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /users/{id}
+            Method: GET
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
+        EditManagedUser:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /users/{id}
+            Method: PATCH
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
+        ManagementOperation:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /management-operations/{id}
+            Method: GET
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
+        RetryManagementOperation:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /management-operations/{id}/retry
+            Method: POST
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties:
+        Format: cjs
+        Minify: false
+        Target: es2022
+        Sourcemap: false
+        EntryPoints:
+          - src/handlers/management.ts
+
+  AdminManagementLogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub "/aws/lambda/${AdminManagementFunction}"
+      RetentionInDays: 7
+
   DeliveriesFunction:
     Type: AWS::Serverless::Function
     Properties:
@@ -503,6 +815,20 @@ Resources:
       Policies:
         - Version: "2012-10-17"
           Statement:
+            - Effect: Allow
+              Action: dynamodb:GetItem
+              Resource: !GetAtt WarmBridgeTable.Arn
+              Condition:
+                ForAllValues:StringLike:
+                  dynamodb:LeadingKeys: ["CAMP#winter-demo-2026#LIFECYCLE"]
+            - Effect: Allow
+              Action: dynamodb:UpdateItem
+              Resource: !GetAtt WarmBridgeTable.Arn
+              Condition:
+                ForAnyValue:StringEquals:
+                  dynamodb:EnclosingOperation: [TransactWriteItems]
+                ForAllValues:StringLike:
+                  dynamodb:LeadingKeys: ["CAMP#winter-demo-2026#LIFECYCLE"]
             - Effect: Allow
               Action: dynamodb:BatchGetItem
               Resource: !GetAtt WarmBridgeTable.Arn
@@ -662,6 +988,20 @@ Resources:
       Policies:
         - Version: "2012-10-17"
           Statement:
+            - Effect: Allow
+              Action: dynamodb:GetItem
+              Resource: !GetAtt WarmBridgeTable.Arn
+              Condition:
+                ForAllValues:StringLike:
+                  dynamodb:LeadingKeys: ["CAMP#winter-demo-2026#LIFECYCLE"]
+            - Effect: Allow
+              Action: dynamodb:UpdateItem
+              Resource: !GetAtt WarmBridgeTable.Arn
+              Condition:
+                ForAnyValue:StringEquals:
+                  dynamodb:EnclosingOperation: [TransactWriteItems]
+                ForAllValues:StringLike:
+                  dynamodb:LeadingKeys: ["CAMP#winter-demo-2026#LIFECYCLE"]
             - Effect: Allow
               Action: dynamodb:GetItem
               Resource: !GetAtt WarmBridgeTable.Arn

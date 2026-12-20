@@ -21,6 +21,18 @@ const profileFields = {
   displayName: nonEmptyString,
   campaignId: nonEmptyString,
   active: z.boolean(),
+  tokensValidAfter: z
+    .number()
+    .int()
+    .nonnegative()
+    .max(Number.MAX_SAFE_INTEGER)
+    .optional(),
+  authorizationEpoch: z
+    .number()
+    .int()
+    .nonnegative()
+    .max(Number.MAX_SAFE_INTEGER)
+    .optional(),
   version: z.number().int().min(1).max(Number.MAX_SAFE_INTEGER),
   createdAt: z.iso.datetime(),
   updatedAt: z.iso.datetime(),

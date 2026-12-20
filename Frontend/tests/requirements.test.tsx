@@ -22,6 +22,7 @@ import {
   type RequirementDto,
 } from "../src/features/requirements/contracts";
 import type { Profile, Role } from "../src/features/auth/profile";
+import { adminShelter } from "./fixtures/admin-requirements";
 vi.mock("aws-amplify/auth", () => ({
   fetchAuthSession: vi.fn(),
   signIn: vi.fn(),
@@ -200,6 +201,7 @@ beforeEach(() => {
     gets.push(url.pathname + url.search);
     if (url.pathname === "/me") return profileResult();
     if (url.pathname === "/requirements") return list(url);
+    if (url.pathname === "/organizations/shelter-a") return ok(adminShelter);
     return ok(row);
   });
   vi.stubGlobal("fetch", mockFetch);
@@ -230,13 +232,14 @@ describe("shelter requirement creation", () => {
   it("offers existing shelter navigation and assigned shelter without organization selection", () => {
     routes();
     const nav = screen.getByRole("navigation", { name: "Shelter navigation" });
-    for (const name of [
-      "Overview",
-      "Requirements",
-      "New requirement",
-      "My profile",
-    ])
+    for (const name of ["Overview", "Requirements", "New requirement"])
       expect(within(nav).getByRole("link", { name })).toBeInTheDocument();
+    expect(
+      within(nav).queryByRole("link", { name: "My profile" }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "View my profile" }),
+    ).toHaveAttribute("href", "/shelter/profile");
     expect(screen.getByText("shelter-a")).toBeVisible();
     expect(screen.queryByLabelText(/Choose.*shelter/)).not.toBeInTheDocument();
   });

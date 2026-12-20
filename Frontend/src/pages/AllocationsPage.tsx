@@ -3,13 +3,13 @@ import {
   shortReference,
 } from "../components/shared/RecordDetails";
 import { deliveryLocationNames } from "../features/deliveries/DeliverySummary";
-import { OrganizationOverview } from "../features/maps/OrganizationOverview";
+import { SupplyDemandTab } from "../features/allocations/SupplyDemandTab";
 import { AllocationHistory } from "../features/allocations/AllocationHistory";
 import "../features/allocations/allocations.css";
-import { ProposalMap } from "../features/maps/ProposalMap";
+import { ProposalLocations } from "../features/allocations/ProposalLocations";
 import { quantityLabel } from "../features/deliveries/contracts";
 import { useState } from "react";
-import { ArrowRight, Boxes, Route, RefreshCw } from "lucide-react";
+import { ArrowRight, Route, RefreshCw } from "lucide-react";
 import { useAppDispatch } from "../app/hooks";
 import { PageEntrance } from "../components/shared/PageEntrance";
 import { PageHeader } from "../components/shared/PageHeader";
@@ -24,8 +24,6 @@ import {
   categoryLabel,
   type Category,
 } from "../features/donations/contracts";
-import { useGetInventoryQuery } from "../features/inventory/api";
-import { useGetRequirementsQuery } from "../features/requirements/api";
 import { requirementDate } from "../features/requirements/contracts";
 import {
   allocationsApi,
@@ -67,137 +65,6 @@ function Pages({
         Next {name}
       </Button>
     </div>
-  );
-}
-function SupplyDemand({ category }: { category?: Category }) {
-  const [supplyPages, setSupplyPages] = useState<string[]>([]),
-    [demandPages, setDemandPages] = useState<string[]>([]);
-  const supply = useGetInventoryQuery({
-      category,
-      limit: 25,
-      cursor: supplyPages.at(-1),
-    }),
-    demand = useGetRequirementsQuery({
-      category,
-      limit: 25,
-      cursor: demandPages.at(-1),
-    });
-  return (
-    <section
-      aria-label="Supply and demand"
-      className="mt-6 grid gap-4 xl:grid-cols-2"
-    >
-      <Card>
-        <h2 className="flex items-center gap-2 font-semibold">
-          <Boxes size={20} aria-hidden="true" />
-          Collection centres & available supply
-        </h2>
-        <p className="mt-2 text-sm/6 text-muted-foreground">
-          Current page only, up to 25 evaluated records. Quantities are
-          available to reserve; this is not a campaign total.
-        </p>
-        {supply.isFetching ? (
-          <p role="status" className="mt-4">
-            Loading inventory…
-          </p>
-        ) : supply.isError ? (
-          <div className="mt-4">
-            <p role="alert">Inventory could not be loaded.</p>
-            <Button variant="quiet" onClick={() => void supply.refetch()}>
-              Retry inventory
-            </Button>
-          </div>
-        ) : (
-          <>
-            <ul className="mt-4 divide-y divide-border">
-              {supply.currentData?.data.map((row) => (
-                <li
-                  className="py-3 text-sm/6"
-                  key={`${row.centreId}-${row.category}`}
-                >
-                  <p className="break-words font-medium">
-                    Centre {shortReference(row.centreId)}
-                  </p>
-                  {categoryLabel(row.category)} · {row.available} {row.unit}{" "}
-                  available
-                </li>
-              ))}
-            </ul>
-            {!supply.currentData?.data.length && (
-              <p className="mt-4 text-sm/6">
-                No inventory on this page. Check the next page if available.
-              </p>
-            )}
-            <Pages
-              name="inventory"
-              hasPrevious={!!supplyPages.length}
-              hasNext={!!supply.currentData?.meta.nextCursor}
-              previous={() => setSupplyPages(supplyPages.slice(0, -1))}
-              next={() =>
-                setSupplyPages([
-                  ...supplyPages,
-                  supply.currentData!.meta.nextCursor!,
-                ])
-              }
-            />
-          </>
-        )}
-      </Card>
-      <Card>
-        <h2 className="font-semibold">Shelter requirements & unmet demand</h2>
-        <p className="mt-2 text-sm/6 text-muted-foreground">
-          Current page only, up to 25 evaluated records. Active commitments and
-          verified deliveries are already deducted.
-        </p>
-        {demand.isFetching ? (
-          <p role="status" className="mt-4">
-            Loading demand…
-          </p>
-        ) : demand.isError ? (
-          <div className="mt-4">
-            <p role="alert">Demand could not be loaded.</p>
-            <Button variant="quiet" onClick={() => void demand.refetch()}>
-              Retry demand
-            </Button>
-          </div>
-        ) : (
-          <>
-            <ul className="mt-4 divide-y divide-border">
-              {demand.currentData?.data.map((row) => (
-                <li key={row.id} className="py-3 text-sm/6">
-                  <p className="break-words font-medium">
-                    Shelter {shortReference(row.shelterId)} ·{" "}
-                    {row.urgency[0] + row.urgency.slice(1).toLowerCase()}
-                  </p>
-                  {categoryLabel(row.category)} · {row.unallocatedNeed}{" "}
-                  {row.unit} unallocated
-                  <p className="break-words text-muted-foreground">
-                    Requirement {shortReference(row.id)}
-                  </p>
-                </li>
-              ))}
-            </ul>
-            {!demand.currentData?.data.length && (
-              <p className="mt-4 text-sm/6">
-                No requirements on this page. Check the next page if available.
-              </p>
-            )}
-            <Pages
-              name="demand"
-              hasPrevious={!!demandPages.length}
-              hasNext={!!demand.currentData?.meta.nextCursor}
-              previous={() => setDemandPages(demandPages.slice(0, -1))}
-              next={() =>
-                setDemandPages([
-                  ...demandPages,
-                  demand.currentData!.meta.nextCursor!,
-                ])
-              }
-            />
-          </>
-        )}
-      </Card>
-    </section>
   );
 }
 function Journey({ row }: { row: AllocationProposal | DeliveryDto }) {
@@ -691,8 +558,7 @@ export default function AllocationsPage() {
         hidden={tab !== "supply"}
         tabIndex={0}
       >
-        <SupplyDemand key={category ?? "all"} category={category} />
-        <OrganizationOverview />
+        <SupplyDemandTab category={category} />
       </section>
       {selected && body && (
         <ActionConfirmation<ConfirmAllocationRequest, DeliveryDto>
@@ -712,9 +578,9 @@ export default function AllocationsPage() {
         >
           <Journey row={selected} />
           <details className="record-details">
-            <summary>Proposed allocation locations &amp; map</summary>
+            <summary>Proposed allocation locations</summary>
             <div className="allocation-review-content">
-              <ProposalMap proposal={selected} />
+              <ProposalLocations proposal={selected} />
             </div>
           </details>
           <p className="text-sm/6">

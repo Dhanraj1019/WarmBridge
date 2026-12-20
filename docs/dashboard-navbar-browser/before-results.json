@@ -1,0 +1,1566 @@
+{
+  "results": [
+    {
+      "role": "ADMIN",
+      "width": 375,
+      "initial": {
+        "header": {
+          "top": 64,
+          "bottom": 128,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 64
+        },
+        "avatar": {
+          "top": 73.5,
+          "bottom": 117.5,
+          "left": 300,
+          "right": 344,
+          "width": 44,
+          "height": 44
+        },
+        "aside": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "height": 0
+        },
+        "nav": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "height": 0
+        },
+        "signout": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "height": 0
+        },
+        "heading": {
+          "top": 144,
+          "bottom": 176,
+          "left": 16,
+          "right": 344,
+          "width": 328,
+          "height": 32
+        },
+        "title": {
+          "top": 75.5,
+          "bottom": 115.5,
+          "left": 16,
+          "right": 151.609375,
+          "width": 135.609375,
+          "height": 40
+        },
+        "identity": {
+          "top": 73.5,
+          "bottom": 117.5,
+          "left": 163.609375,
+          "right": 344,
+          "width": 180.390625,
+          "height": 44
+        },
+        "scroll": 0,
+        "overflow": false,
+        "headerBackground": "rgb(255, 255, 255)",
+        "headerPosition": "static",
+        "mainOverflow": "visible",
+        "navOverflow": "auto",
+        "navScroll": 0,
+        "navScrollHeight": 0,
+        "navClientHeight": 0,
+        "hitProfile": true
+      },
+      "scrolled": {
+        "header": {
+          "top": -936,
+          "bottom": -872,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 64
+        },
+        "avatar": {
+          "top": -926.5,
+          "bottom": -882.5,
+          "left": 300,
+          "right": 344,
+          "width": 44,
+          "height": 44
+        },
+        "aside": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "height": 0
+        },
+        "nav": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "height": 0
+        },
+        "signout": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "height": 0
+        },
+        "heading": {
+          "top": -856,
+          "bottom": -824,
+          "left": 16,
+          "right": 344,
+          "width": 328,
+          "height": 32
+        },
+        "title": {
+          "top": -924.5,
+          "bottom": -884.5,
+          "left": 16,
+          "right": 151.609375,
+          "width": 135.609375,
+          "height": 40
+        },
+        "identity": {
+          "top": -926.5,
+          "bottom": -882.5,
+          "left": 163.609375,
+          "right": 344,
+          "width": 180.390625,
+          "height": 44
+        },
+        "scroll": 1000,
+        "overflow": false,
+        "headerBackground": "rgb(255, 255, 255)",
+        "headerPosition": "static",
+        "mainOverflow": "visible",
+        "navOverflow": "auto",
+        "navScroll": 0,
+        "navScrollHeight": 0,
+        "navClientHeight": 0,
+        "hitProfile": false
+      }
+    },
+    {
+      "role": "ADMIN",
+      "width": 1440,
+      "initial": {
+        "header": {
+          "top": 0,
+          "bottom": 64,
+          "left": 240,
+          "right": 1425,
+          "width": 1185,
+          "height": 64
+        },
+        "avatar": {
+          "top": 9.5,
+          "bottom": 53.5,
+          "left": 1349,
+          "right": 1393,
+          "width": 44,
+          "height": 44
+        },
+        "aside": {
+          "top": 0,
+          "bottom": 900,
+          "left": 0,
+          "right": 240,
+          "width": 240,
+          "height": 900
+        },
+        "nav": {
+          "top": 145.328125,
+          "bottom": 820,
+          "left": 16,
+          "right": 224,
+          "width": 208,
+          "height": 674.671875
+        },
+        "signout": {
+          "top": 836,
+          "bottom": 876,
+          "left": 16,
+          "right": 224,
+          "width": 208,
+          "height": 40
+        },
+        "heading": {
+          "top": 96,
+          "bottom": 128,
+          "left": 272,
+          "right": 1393,
+          "width": 1121,
+          "height": 32
+        },
+        "title": {
+          "top": 21.5,
+          "bottom": 41.5,
+          "left": 272,
+          "right": 648.359375,
+          "width": 376.359375,
+          "height": 20
+        },
+        "identity": {
+          "top": 9.5,
+          "bottom": 53.5,
+          "left": 664.359375,
+          "right": 1393,
+          "width": 728.640625,
+          "height": 44
+        },
+        "scroll": 0,
+        "overflow": false,
+        "headerBackground": "rgb(255, 255, 255)",
+        "headerPosition": "static",
+        "mainOverflow": "visible",
+        "navOverflow": "auto",
+        "navScroll": 0,
+        "navScrollHeight": 675,
+        "navClientHeight": 675,
+        "hitProfile": true
+      },
+      "scrolled": {
+        "header": {
+          "top": -1000,
+          "bottom": -936,
+          "left": 240,
+          "right": 1425,
+          "width": 1185,
+          "height": 64
+        },
+        "avatar": {
+          "top": -990.5,
+          "bottom": -946.5,
+          "left": 1349,
+          "right": 1393,
+          "width": 44,
+          "height": 44
+        },
+        "aside": {
+          "top": 0,
+          "bottom": 900,
+          "left": 0,
+          "right": 240,
+          "width": 240,
+          "height": 900
+        },
+        "nav": {
+          "top": 145.328125,
+          "bottom": 820,
+          "left": 16,
+          "right": 224,
+          "width": 208,
+          "height": 674.671875
+        },
+        "signout": {
+          "top": 836,
+          "bottom": 876,
+          "left": 16,
+          "right": 224,
+          "width": 208,
+          "height": 40
+        },
+        "heading": {
+          "top": -904,
+          "bottom": -872,
+          "left": 272,
+          "right": 1393,
+          "width": 1121,
+          "height": 32
+        },
+        "title": {
+          "top": -978.5,
+          "bottom": -958.5,
+          "left": 272,
+          "right": 648.359375,
+          "width": 376.359375,
+          "height": 20
+        },
+        "identity": {
+          "top": -990.5,
+          "bottom": -946.5,
+          "left": 664.359375,
+          "right": 1393,
+          "width": 728.640625,
+          "height": 44
+        },
+        "scroll": 1000,
+        "overflow": false,
+        "headerBackground": "rgb(255, 255, 255)",
+        "headerPosition": "static",
+        "mainOverflow": "visible",
+        "navOverflow": "auto",
+        "navScroll": 0,
+        "navScrollHeight": 675,
+        "navClientHeight": 675,
+        "hitProfile": false
+      }
+    },
+    {
+      "role": "DONOR",
+      "width": 375,
+      "initial": {
+        "header": {
+          "top": 64,
+          "bottom": 128,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 64
+        },
+        "avatar": {
+          "top": 73.5,
+          "bottom": 117.5,
+          "left": 300,
+          "right": 344,
+          "width": 44,
+          "height": 44
+        },
+        "aside": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "height": 0
+        },
+        "nav": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "height": 0
+        },
+        "signout": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "height": 0
+        },
+        "heading": {
+          "top": 144,
+          "bottom": 176,
+          "left": 16,
+          "right": 344,
+          "width": 328,
+          "height": 32
+        },
+        "title": {
+          "top": 85.5,
+          "bottom": 105.5,
+          "left": 16,
+          "right": 151.609375,
+          "width": 135.609375,
+          "height": 20
+        },
+        "identity": {
+          "top": 73.5,
+          "bottom": 117.5,
+          "left": 163.609375,
+          "right": 344,
+          "width": 180.390625,
+          "height": 44
+        },
+        "scroll": 0,
+        "overflow": false,
+        "headerBackground": "rgb(255, 255, 255)",
+        "headerPosition": "static",
+        "mainOverflow": "visible",
+        "navOverflow": "auto",
+        "navScroll": 0,
+        "navScrollHeight": 0,
+        "navClientHeight": 0,
+        "hitProfile": true
+      },
+      "scrolled": {
+        "header": {
+          "top": -936,
+          "bottom": -872,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 64
+        },
+        "avatar": {
+          "top": -926.5,
+          "bottom": -882.5,
+          "left": 300,
+          "right": 344,
+          "width": 44,
+          "height": 44
+        },
+        "aside": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "height": 0
+        },
+        "nav": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "height": 0
+        },
+        "signout": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "height": 0
+        },
+        "heading": {
+          "top": -856,
+          "bottom": -824,
+          "left": 16,
+          "right": 344,
+          "width": 328,
+          "height": 32
+        },
+        "title": {
+          "top": -914.5,
+          "bottom": -894.5,
+          "left": 16,
+          "right": 151.609375,
+          "width": 135.609375,
+          "height": 20
+        },
+        "identity": {
+          "top": -926.5,
+          "bottom": -882.5,
+          "left": 163.609375,
+          "right": 344,
+          "width": 180.390625,
+          "height": 44
+        },
+        "scroll": 1000,
+        "overflow": false,
+        "headerBackground": "rgb(255, 255, 255)",
+        "headerPosition": "static",
+        "mainOverflow": "visible",
+        "navOverflow": "auto",
+        "navScroll": 0,
+        "navScrollHeight": 0,
+        "navClientHeight": 0,
+        "hitProfile": false
+      }
+    },
+    {
+      "role": "DONOR",
+      "width": 1440,
+      "initial": {
+        "header": {
+          "top": 0,
+          "bottom": 64,
+          "left": 240,
+          "right": 1425,
+          "width": 1185,
+          "height": 64
+        },
+        "avatar": {
+          "top": 9.5,
+          "bottom": 53.5,
+          "left": 1349,
+          "right": 1393,
+          "width": 44,
+          "height": 44
+        },
+        "aside": {
+          "top": 0,
+          "bottom": 900,
+          "left": 0,
+          "right": 240,
+          "width": 240,
+          "height": 900
+        },
+        "nav": {
+          "top": 145.328125,
+          "bottom": 820,
+          "left": 16,
+          "right": 224,
+          "width": 208,
+          "height": 674.671875
+        },
+        "signout": {
+          "top": 836,
+          "bottom": 876,
+          "left": 16,
+          "right": 224,
+          "width": 208,
+          "height": 40
+        },
+        "heading": {
+          "top": 96,
+          "bottom": 128,
+          "left": 272,
+          "right": 1393,
+          "width": 1121,
+          "height": 32
+        },
+        "title": {
+          "top": 21.5,
+          "bottom": 41.5,
+          "left": 272,
+          "right": 648.359375,
+          "width": 376.359375,
+          "height": 20
+        },
+        "identity": {
+          "top": 9.5,
+          "bottom": 53.5,
+          "left": 664.359375,
+          "right": 1393,
+          "width": 728.640625,
+          "height": 44
+        },
+        "scroll": 0,
+        "overflow": false,
+        "headerBackground": "rgb(255, 255, 255)",
+        "headerPosition": "static",
+        "mainOverflow": "visible",
+        "navOverflow": "auto",
+        "navScroll": 0,
+        "navScrollHeight": 675,
+        "navClientHeight": 675,
+        "hitProfile": true
+      },
+      "scrolled": {
+        "header": {
+          "top": -1000,
+          "bottom": -936,
+          "left": 240,
+          "right": 1425,
+          "width": 1185,
+          "height": 64
+        },
+        "avatar": {
+          "top": -990.5,
+          "bottom": -946.5,
+          "left": 1349,
+          "right": 1393,
+          "width": 44,
+          "height": 44
+        },
+        "aside": {
+          "top": 0,
+          "bottom": 900,
+          "left": 0,
+          "right": 240,
+          "width": 240,
+          "height": 900
+        },
+        "nav": {
+          "top": 145.328125,
+          "bottom": 820,
+          "left": 16,
+          "right": 224,
+          "width": 208,
+          "height": 674.671875
+        },
+        "signout": {
+          "top": 836,
+          "bottom": 876,
+          "left": 16,
+          "right": 224,
+          "width": 208,
+          "height": 40
+        },
+        "heading": {
+          "top": -904,
+          "bottom": -872,
+          "left": 272,
+          "right": 1393,
+          "width": 1121,
+          "height": 32
+        },
+        "title": {
+          "top": -978.5,
+          "bottom": -958.5,
+          "left": 272,
+          "right": 648.359375,
+          "width": 376.359375,
+          "height": 20
+        },
+        "identity": {
+          "top": -990.5,
+          "bottom": -946.5,
+          "left": 664.359375,
+          "right": 1393,
+          "width": 728.640625,
+          "height": 44
+        },
+        "scroll": 1000,
+        "overflow": false,
+        "headerBackground": "rgb(255, 255, 255)",
+        "headerPosition": "static",
+        "mainOverflow": "visible",
+        "navOverflow": "auto",
+        "navScroll": 0,
+        "navScrollHeight": 675,
+        "navClientHeight": 675,
+        "hitProfile": false
+      }
+    },
+    {
+      "role": "CENTRE_MANAGER",
+      "width": 375,
+      "initial": {
+        "header": {
+          "top": 64,
+          "bottom": 128,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 64
+        },
+        "avatar": {
+          "top": 73.5,
+          "bottom": 117.5,
+          "left": 300,
+          "right": 344,
+          "width": 44,
+          "height": 44
+        },
+        "aside": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "height": 0
+        },
+        "nav": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "height": 0
+        },
+        "signout": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "height": 0
+        },
+        "heading": {
+          "top": 144,
+          "bottom": 176,
+          "left": 16,
+          "right": 344,
+          "width": 328,
+          "height": 32
+        },
+        "title": {
+          "top": 75.5,
+          "bottom": 115.5,
+          "left": 16,
+          "right": 151.609375,
+          "width": 135.609375,
+          "height": 40
+        },
+        "identity": {
+          "top": 73.5,
+          "bottom": 117.5,
+          "left": 163.609375,
+          "right": 344,
+          "width": 180.390625,
+          "height": 44
+        },
+        "scroll": 0,
+        "overflow": false,
+        "headerBackground": "rgb(255, 255, 255)",
+        "headerPosition": "static",
+        "mainOverflow": "visible",
+        "navOverflow": "auto",
+        "navScroll": 0,
+        "navScrollHeight": 0,
+        "navClientHeight": 0,
+        "hitProfile": true
+      },
+      "scrolled": {
+        "header": {
+          "top": -936,
+          "bottom": -872,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 64
+        },
+        "avatar": {
+          "top": -926.5,
+          "bottom": -882.5,
+          "left": 300,
+          "right": 344,
+          "width": 44,
+          "height": 44
+        },
+        "aside": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "height": 0
+        },
+        "nav": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "height": 0
+        },
+        "signout": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "height": 0
+        },
+        "heading": {
+          "top": -856,
+          "bottom": -824,
+          "left": 16,
+          "right": 344,
+          "width": 328,
+          "height": 32
+        },
+        "title": {
+          "top": -924.5,
+          "bottom": -884.5,
+          "left": 16,
+          "right": 151.609375,
+          "width": 135.609375,
+          "height": 40
+        },
+        "identity": {
+          "top": -926.5,
+          "bottom": -882.5,
+          "left": 163.609375,
+          "right": 344,
+          "width": 180.390625,
+          "height": 44
+        },
+        "scroll": 1000,
+        "overflow": false,
+        "headerBackground": "rgb(255, 255, 255)",
+        "headerPosition": "static",
+        "mainOverflow": "visible",
+        "navOverflow": "auto",
+        "navScroll": 0,
+        "navScrollHeight": 0,
+        "navClientHeight": 0,
+        "hitProfile": false
+      }
+    },
+    {
+      "role": "CENTRE_MANAGER",
+      "width": 1440,
+      "initial": {
+        "header": {
+          "top": 0,
+          "bottom": 64,
+          "left": 240,
+          "right": 1425,
+          "width": 1185,
+          "height": 64
+        },
+        "avatar": {
+          "top": 9.5,
+          "bottom": 53.5,
+          "left": 1349,
+          "right": 1393,
+          "width": 44,
+          "height": 44
+        },
+        "aside": {
+          "top": 0,
+          "bottom": 900,
+          "left": 0,
+          "right": 240,
+          "width": 240,
+          "height": 900
+        },
+        "nav": {
+          "top": 145.328125,
+          "bottom": 820,
+          "left": 16,
+          "right": 224,
+          "width": 208,
+          "height": 674.671875
+        },
+        "signout": {
+          "top": 836,
+          "bottom": 876,
+          "left": 16,
+          "right": 224,
+          "width": 208,
+          "height": 40
+        },
+        "heading": {
+          "top": 96,
+          "bottom": 128,
+          "left": 272,
+          "right": 1393,
+          "width": 1121,
+          "height": 32
+        },
+        "title": {
+          "top": 21.5,
+          "bottom": 41.5,
+          "left": 272,
+          "right": 648.359375,
+          "width": 376.359375,
+          "height": 20
+        },
+        "identity": {
+          "top": 9.5,
+          "bottom": 53.5,
+          "left": 664.359375,
+          "right": 1393,
+          "width": 728.640625,
+          "height": 44
+        },
+        "scroll": 0,
+        "overflow": false,
+        "headerBackground": "rgb(255, 255, 255)",
+        "headerPosition": "static",
+        "mainOverflow": "visible",
+        "navOverflow": "auto",
+        "navScroll": 0,
+        "navScrollHeight": 675,
+        "navClientHeight": 675,
+        "hitProfile": true
+      },
+      "scrolled": {
+        "header": {
+          "top": -1000,
+          "bottom": -936,
+          "left": 240,
+          "right": 1425,
+          "width": 1185,
+          "height": 64
+        },
+        "avatar": {
+          "top": -990.5,
+          "bottom": -946.5,
+          "left": 1349,
+          "right": 1393,
+          "width": 44,
+          "height": 44
+        },
+        "aside": {
+          "top": 0,
+          "bottom": 900,
+          "left": 0,
+          "right": 240,
+          "width": 240,
+          "height": 900
+        },
+        "nav": {
+          "top": 145.328125,
+          "bottom": 820,
+          "left": 16,
+          "right": 224,
+          "width": 208,
+          "height": 674.671875
+        },
+        "signout": {
+          "top": 836,
+          "bottom": 876,
+          "left": 16,
+          "right": 224,
+          "width": 208,
+          "height": 40
+        },
+        "heading": {
+          "top": -904,
+          "bottom": -872,
+          "left": 272,
+          "right": 1393,
+          "width": 1121,
+          "height": 32
+        },
+        "title": {
+          "top": -978.5,
+          "bottom": -958.5,
+          "left": 272,
+          "right": 648.359375,
+          "width": 376.359375,
+          "height": 20
+        },
+        "identity": {
+          "top": -990.5,
+          "bottom": -946.5,
+          "left": 664.359375,
+          "right": 1393,
+          "width": 728.640625,
+          "height": 44
+        },
+        "scroll": 1000,
+        "overflow": false,
+        "headerBackground": "rgb(255, 255, 255)",
+        "headerPosition": "static",
+        "mainOverflow": "visible",
+        "navOverflow": "auto",
+        "navScroll": 0,
+        "navScrollHeight": 675,
+        "navClientHeight": 675,
+        "hitProfile": false
+      }
+    },
+    {
+      "role": "SHELTER_MANAGER",
+      "width": 375,
+      "initial": {
+        "header": {
+          "top": 64,
+          "bottom": 128,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 64
+        },
+        "avatar": {
+          "top": 73.5,
+          "bottom": 117.5,
+          "left": 300,
+          "right": 344,
+          "width": 44,
+          "height": 44
+        },
+        "aside": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "height": 0
+        },
+        "nav": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "height": 0
+        },
+        "signout": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "height": 0
+        },
+        "heading": {
+          "top": 144,
+          "bottom": 176,
+          "left": 16,
+          "right": 344,
+          "width": 328,
+          "height": 32
+        },
+        "title": {
+          "top": 85.5,
+          "bottom": 105.5,
+          "left": 16,
+          "right": 151.609375,
+          "width": 135.609375,
+          "height": 20
+        },
+        "identity": {
+          "top": 73.5,
+          "bottom": 117.5,
+          "left": 163.609375,
+          "right": 344,
+          "width": 180.390625,
+          "height": 44
+        },
+        "scroll": 0,
+        "overflow": false,
+        "headerBackground": "rgb(255, 255, 255)",
+        "headerPosition": "static",
+        "mainOverflow": "visible",
+        "navOverflow": "auto",
+        "navScroll": 0,
+        "navScrollHeight": 0,
+        "navClientHeight": 0,
+        "hitProfile": true
+      },
+      "scrolled": {
+        "header": {
+          "top": -936,
+          "bottom": -872,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 64
+        },
+        "avatar": {
+          "top": -926.5,
+          "bottom": -882.5,
+          "left": 300,
+          "right": 344,
+          "width": 44,
+          "height": 44
+        },
+        "aside": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "height": 0
+        },
+        "nav": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "height": 0
+        },
+        "signout": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "height": 0
+        },
+        "heading": {
+          "top": -856,
+          "bottom": -824,
+          "left": 16,
+          "right": 344,
+          "width": 328,
+          "height": 32
+        },
+        "title": {
+          "top": -914.5,
+          "bottom": -894.5,
+          "left": 16,
+          "right": 151.609375,
+          "width": 135.609375,
+          "height": 20
+        },
+        "identity": {
+          "top": -926.5,
+          "bottom": -882.5,
+          "left": 163.609375,
+          "right": 344,
+          "width": 180.390625,
+          "height": 44
+        },
+        "scroll": 1000,
+        "overflow": false,
+        "headerBackground": "rgb(255, 255, 255)",
+        "headerPosition": "static",
+        "mainOverflow": "visible",
+        "navOverflow": "auto",
+        "navScroll": 0,
+        "navScrollHeight": 0,
+        "navClientHeight": 0,
+        "hitProfile": false
+      }
+    },
+    {
+      "role": "SHELTER_MANAGER",
+      "width": 1440,
+      "initial": {
+        "header": {
+          "top": 0,
+          "bottom": 64,
+          "left": 240,
+          "right": 1425,
+          "width": 1185,
+          "height": 64
+        },
+        "avatar": {
+          "top": 9.5,
+          "bottom": 53.5,
+          "left": 1349,
+          "right": 1393,
+          "width": 44,
+          "height": 44
+        },
+        "aside": {
+          "top": 0,
+          "bottom": 900,
+          "left": 0,
+          "right": 240,
+          "width": 240,
+          "height": 900
+        },
+        "nav": {
+          "top": 145.328125,
+          "bottom": 820,
+          "left": 16,
+          "right": 224,
+          "width": 208,
+          "height": 674.671875
+        },
+        "signout": {
+          "top": 836,
+          "bottom": 876,
+          "left": 16,
+          "right": 224,
+          "width": 208,
+          "height": 40
+        },
+        "heading": {
+          "top": 96,
+          "bottom": 128,
+          "left": 272,
+          "right": 1393,
+          "width": 1121,
+          "height": 32
+        },
+        "title": {
+          "top": 21.5,
+          "bottom": 41.5,
+          "left": 272,
+          "right": 648.359375,
+          "width": 376.359375,
+          "height": 20
+        },
+        "identity": {
+          "top": 9.5,
+          "bottom": 53.5,
+          "left": 664.359375,
+          "right": 1393,
+          "width": 728.640625,
+          "height": 44
+        },
+        "scroll": 0,
+        "overflow": false,
+        "headerBackground": "rgb(255, 255, 255)",
+        "headerPosition": "static",
+        "mainOverflow": "visible",
+        "navOverflow": "auto",
+        "navScroll": 0,
+        "navScrollHeight": 675,
+        "navClientHeight": 675,
+        "hitProfile": true
+      },
+      "scrolled": {
+        "header": {
+          "top": -1000,
+          "bottom": -936,
+          "left": 240,
+          "right": 1425,
+          "width": 1185,
+          "height": 64
+        },
+        "avatar": {
+          "top": -990.5,
+          "bottom": -946.5,
+          "left": 1349,
+          "right": 1393,
+          "width": 44,
+          "height": 44
+        },
+        "aside": {
+          "top": 0,
+          "bottom": 900,
+          "left": 0,
+          "right": 240,
+          "width": 240,
+          "height": 900
+        },
+        "nav": {
+          "top": 145.328125,
+          "bottom": 820,
+          "left": 16,
+          "right": 224,
+          "width": 208,
+          "height": 674.671875
+        },
+        "signout": {
+          "top": 836,
+          "bottom": 876,
+          "left": 16,
+          "right": 224,
+          "width": 208,
+          "height": 40
+        },
+        "heading": {
+          "top": -904,
+          "bottom": -872,
+          "left": 272,
+          "right": 1393,
+          "width": 1121,
+          "height": 32
+        },
+        "title": {
+          "top": -978.5,
+          "bottom": -958.5,
+          "left": 272,
+          "right": 648.359375,
+          "width": 376.359375,
+          "height": 20
+        },
+        "identity": {
+          "top": -990.5,
+          "bottom": -946.5,
+          "left": 664.359375,
+          "right": 1393,
+          "width": 728.640625,
+          "height": 44
+        },
+        "scroll": 1000,
+        "overflow": false,
+        "headerBackground": "rgb(255, 255, 255)",
+        "headerPosition": "static",
+        "mainOverflow": "visible",
+        "navOverflow": "auto",
+        "navScroll": 0,
+        "navScrollHeight": 675,
+        "navClientHeight": 675,
+        "hitProfile": false
+      }
+    },
+    {
+      "role": "VOLUNTEER",
+      "width": 375,
+      "initial": {
+        "header": {
+          "top": 64,
+          "bottom": 128,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 64
+        },
+        "avatar": {
+          "top": 73.5,
+          "bottom": 117.5,
+          "left": 300,
+          "right": 344,
+          "width": 44,
+          "height": 44
+        },
+        "aside": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "height": 0
+        },
+        "nav": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "height": 0
+        },
+        "signout": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "height": 0
+        },
+        "heading": {
+          "top": 144,
+          "bottom": 176,
+          "left": 16,
+          "right": 344,
+          "width": 328,
+          "height": 32
+        },
+        "title": {
+          "top": 75.5,
+          "bottom": 115.5,
+          "left": 16,
+          "right": 151.609375,
+          "width": 135.609375,
+          "height": 40
+        },
+        "identity": {
+          "top": 73.5,
+          "bottom": 117.5,
+          "left": 163.609375,
+          "right": 344,
+          "width": 180.390625,
+          "height": 44
+        },
+        "scroll": 0,
+        "overflow": false,
+        "headerBackground": "rgb(255, 255, 255)",
+        "headerPosition": "static",
+        "mainOverflow": "visible",
+        "navOverflow": "auto",
+        "navScroll": 0,
+        "navScrollHeight": 0,
+        "navClientHeight": 0,
+        "hitProfile": true
+      },
+      "scrolled": {
+        "header": {
+          "top": -936,
+          "bottom": -872,
+          "left": 0,
+          "right": 360,
+          "width": 360,
+          "height": 64
+        },
+        "avatar": {
+          "top": -926.5,
+          "bottom": -882.5,
+          "left": 300,
+          "right": 344,
+          "width": 44,
+          "height": 44
+        },
+        "aside": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "height": 0
+        },
+        "nav": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "height": 0
+        },
+        "signout": {
+          "top": 0,
+          "bottom": 0,
+          "left": 0,
+          "right": 0,
+          "width": 0,
+          "height": 0
+        },
+        "heading": {
+          "top": -856,
+          "bottom": -824,
+          "left": 16,
+          "right": 344,
+          "width": 328,
+          "height": 32
+        },
+        "title": {
+          "top": -924.5,
+          "bottom": -884.5,
+          "left": 16,
+          "right": 151.609375,
+          "width": 135.609375,
+          "height": 40
+        },
+        "identity": {
+          "top": -926.5,
+          "bottom": -882.5,
+          "left": 163.609375,
+          "right": 344,
+          "width": 180.390625,
+          "height": 44
+        },
+        "scroll": 1000,
+        "overflow": false,
+        "headerBackground": "rgb(255, 255, 255)",
+        "headerPosition": "static",
+        "mainOverflow": "visible",
+        "navOverflow": "auto",
+        "navScroll": 0,
+        "navScrollHeight": 0,
+        "navClientHeight": 0,
+        "hitProfile": false
+      }
+    },
+    {
+      "role": "VOLUNTEER",
+      "width": 1440,
+      "initial": {
+        "header": {
+          "top": 0,
+          "bottom": 64,
+          "left": 240,
+          "right": 1425,
+          "width": 1185,
+          "height": 64
+        },
+        "avatar": {
+          "top": 9.5,
+          "bottom": 53.5,
+          "left": 1349,
+          "right": 1393,
+          "width": 44,
+          "height": 44
+        },
+        "aside": {
+          "top": 0,
+          "bottom": 900,
+          "left": 0,
+          "right": 240,
+          "width": 240,
+          "height": 900
+        },
+        "nav": {
+          "top": 145.328125,
+          "bottom": 820,
+          "left": 16,
+          "right": 224,
+          "width": 208,
+          "height": 674.671875
+        },
+        "signout": {
+          "top": 836,
+          "bottom": 876,
+          "left": 16,
+          "right": 224,
+          "width": 208,
+          "height": 40
+        },
+        "heading": {
+          "top": 96,
+          "bottom": 128,
+          "left": 272,
+          "right": 1393,
+          "width": 1121,
+          "height": 32
+        },
+        "title": {
+          "top": 21.5,
+          "bottom": 41.5,
+          "left": 272,
+          "right": 648.359375,
+          "width": 376.359375,
+          "height": 20
+        },
+        "identity": {
+          "top": 9.5,
+          "bottom": 53.5,
+          "left": 664.359375,
+          "right": 1393,
+          "width": 728.640625,
+          "height": 44
+        },
+        "scroll": 0,
+        "overflow": false,
+        "headerBackground": "rgb(255, 255, 255)",
+        "headerPosition": "static",
+        "mainOverflow": "visible",
+        "navOverflow": "auto",
+        "navScroll": 0,
+        "navScrollHeight": 675,
+        "navClientHeight": 675,
+        "hitProfile": true
+      },
+      "scrolled": {
+        "header": {
+          "top": -1000,
+          "bottom": -936,
+          "left": 240,
+          "right": 1425,
+          "width": 1185,
+          "height": 64
+        },
+        "avatar": {
+          "top": -990.5,
+          "bottom": -946.5,
+          "left": 1349,
+          "right": 1393,
+          "width": 44,
+          "height": 44
+        },
+        "aside": {
+          "top": 0,
+          "bottom": 900,
+          "left": 0,
+          "right": 240,
+          "width": 240,
+          "height": 900
+        },
+        "nav": {
+          "top": 145.328125,
+          "bottom": 820,
+          "left": 16,
+          "right": 224,
+          "width": 208,
+          "height": 674.671875
+        },
+        "signout": {
+          "top": 836,
+          "bottom": 876,
+          "left": 16,
+          "right": 224,
+          "width": 208,
+          "height": 40
+        },
+        "heading": {
+          "top": -904,
+          "bottom": -872,
+          "left": 272,
+          "right": 1393,
+          "width": 1121,
+          "height": 32
+        },
+        "title": {
+          "top": -978.5,
+          "bottom": -958.5,
+          "left": 272,
+          "right": 648.359375,
+          "width": 376.359375,
+          "height": 20
+        },
+        "identity": {
+          "top": -990.5,
+          "bottom": -946.5,
+          "left": 664.359375,
+          "right": 1393,
+          "width": 728.640625,
+          "height": 44
+        },
+        "scroll": 1000,
+        "overflow": false,
+        "headerBackground": "rgb(255, 255, 255)",
+        "headerPosition": "static",
+        "mainOverflow": "visible",
+        "navOverflow": "auto",
+        "navScroll": 0,
+        "navScrollHeight": 675,
+        "navClientHeight": 675,
+        "hitProfile": false
+      }
+    }
+  ],
+  "errors": [],
+  "externalRequests": []
+}

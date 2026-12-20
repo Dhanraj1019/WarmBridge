@@ -1,0 +1,18 @@
+{
+  "results": [
+    {
+      "width": 375,
+      "overflow": false,
+      "maps": 0,
+      "directions": 2
+    },
+    {
+      "width": 1440,
+      "overflow": false,
+      "maps": 0,
+      "directions": 2
+    }
+  ],
+  "errors": [],
+  "externalRequests": []
+}

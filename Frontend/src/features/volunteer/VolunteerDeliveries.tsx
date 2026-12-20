@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { RefreshCw } from "lucide-react";
 import { PageEntrance } from "../../components/shared/PageEntrance";
@@ -12,7 +12,7 @@ import { deliveryStates, stateLabels } from "../allocations/contracts";
 import type { AllocationsParams } from "../allocations/api";
 import { categories, categoryLabel } from "../donations/contracts";
 import { VolunteerDeliveryCard } from "./VolunteerDeliveryCard";
-import { VolunteerConnectionMap } from "./VolunteerConnectionMap";
+import { VolunteerDeliveryLocations } from "./VolunteerDeliveryLocations";
 import {
   isActiveDelivery,
   isHistoricalDelivery,
@@ -251,7 +251,7 @@ export function VolunteerDeliveries() {
                 Next deliveries
               </Button>
             </nav>
-            <VolunteerConnectionMap
+            <VolunteerDeliveryLocations
               rows={visible}
               selected={chosen?.id}
               onSelect={setSelected}

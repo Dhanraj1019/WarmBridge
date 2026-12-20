@@ -279,18 +279,30 @@ const review = async () => {
 describe("admin allocation workspace", () => {
   it("shows real bounded supply/demand, history and explicit preview generation", async () => {
     routes();
-    await screen.findByText("Blankets · 60 blanket available");
-    expect(
-      await screen.findByText("Blankets · 80 blanket unallocated"),
-    ).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("tab", { name: "Supply & demand" }));
+    const stock = (await screen.findByText("blanket available")).closest("li")!;
+    expect(within(stock).getByText("Blankets")).toBeVisible();
+    expect(stock).toHaveTextContent("60 blanket available");
+    const need = (await screen.findByText("blanket unallocated")).closest(
+      "li",
+    )!;
+    expect(within(need).getByText("Blankets")).toBeVisible();
+    expect(need).toHaveTextContent("80 blanket unallocated");
     expect(screen.getByRole("link", { name: "Allocations" })).toHaveAttribute(
       "aria-current",
       "page",
     );
     expect(writes).toHaveLength(0);
     expect(
-      screen.getAllByText(/Current page only, up to 25 evaluated records/),
-    ).toHaveLength(2);
+      screen.getByText(/Current pages only · up to 25 evaluated records/),
+    ).toBeVisible();
+    for (const path of ["/inventory", "/requirements"]) {
+      const request = gets.find((url) => url.startsWith(path));
+      expect(request).toBeDefined();
+      expect(
+        new URL(request!, "https://warmbridge.test").searchParams.get("limit"),
+      ).toBe("25");
+    }
     await capture("overview");
   });
   it.each<Role>(["DONOR", "CENTRE_MANAGER", "SHELTER_MANAGER", "VOLUNTEER"])(

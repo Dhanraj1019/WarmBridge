@@ -1,0 +1,84 @@
+{
+  "phase": "after",
+  "results": [
+    {
+      "width": 375,
+      "tooltipFits": true,
+      "escapeDismissal": true,
+      "longNames": true,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "tooltipFits": true,
+      "escapeDismissal": true,
+      "longNames": true,
+      "overflow": false
+    },
+    {
+      "width": 640,
+      "tooltipFits": true,
+      "escapeDismissal": true,
+      "longNames": true,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "tooltipFits": true,
+      "escapeDismissal": true,
+      "longNames": true,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "tooltipFits": true,
+      "escapeDismissal": true,
+      "longNames": true,
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "tooltipFits": true,
+      "escapeDismissal": true,
+      "longNames": true,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "tooltipFits": true,
+      "escapeDismissal": true,
+      "longNames": true,
+      "overflow": false
+    },
+    {
+      "width": 1920,
+      "tooltipFits": true,
+      "escapeDismissal": true,
+      "longNames": true,
+      "overflow": false
+    },
+    {
+      "scene": "empty",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "scene": "unavailable",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "scene": "error",
+      "width": 375,
+      "overflow": false
+    },
+    {
+      "scene": "loading",
+      "width": 375,
+      "overflow": false
+    }
+  ],
+  "errors": [],
+  "liveAwsVerification": false,
+  "data": "Existing synthetic analytics fixtures through actual router/RTK Query/shared shell"
+}

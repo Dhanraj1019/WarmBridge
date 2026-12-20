@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ClipboardList,
@@ -17,7 +17,7 @@ import { buttonStyles } from "../../components/ui/buttonStyles";
 import { useGetDeliveriesQuery } from "../deliveries/api";
 import { deliveryError } from "../deliveries/contracts";
 import { VolunteerDeliveryCard } from "./VolunteerDeliveryCard";
-import { VolunteerConnectionMap } from "./VolunteerConnectionMap";
+import { VolunteerDeliveryLocations } from "./VolunteerDeliveryLocations";
 import { isActiveDelivery } from "./delivery-view";
 import "./volunteer.css";
 
@@ -154,7 +154,7 @@ export function VolunteerOverview() {
           </Link>
         </section>
         {!query.isFetching && !query.isError && (
-          <VolunteerConnectionMap
+          <VolunteerDeliveryLocations
             rows={rows}
             selected={selected}
             onSelect={setSelected}

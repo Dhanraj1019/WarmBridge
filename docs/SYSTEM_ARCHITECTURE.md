@@ -1,5 +1,8 @@
 # WarmBridge — System Architecture & Domain Workflows
 
+> Current rendering status: map rendering has been removed for the cleanup milestone. The Mapbox package remains installed but unused. See [MAP_REMOVAL_MILESTONE.md](MAP_REMOVAL_MILESTONE.md); prior mapping sections below are historical context.
+
+
 **Version:** 1.1 (modular documentation)  
 **Date:** 17 December 2026 (IST)  
 **Project:** WarmBridge — Blanket Run (PS-05), WeMakeDevs × AWS Winter Hacks  
@@ -287,3 +290,9 @@ Mapbox GL JS visualizes authoritative organization coordinates, unreserved alloc
 ## Milestone 13.2A provider migration
 
 The browser now uses Mapbox GL JS with an existing public browser token. The SDK is never loaded for a protected scope. No AWS service, backend token, coordinate write, DTO or business transaction changed. Existing Haversine calculations and authorized Google navigation remain unchanged. Mapbox map-load billing is separate from AWS credits. Address autocomplete and permanent geocoding remain deferred. See [MAPBOX_MIGRATION_MILESTONE.md](MAPBOX_MIGRATION_MILESTONE.md).
+
+## Map removal cleanup: current frontend architecture
+
+The frontend currently renders no interactive map, provider canvas, schematic, markers or connection polylines. The deleted src/features/maps directory remains absent. There are no runtime SDK, tile, style, glyph, sprite or geocoding requests. mapbox-gl 3.37.0 is intentionally retained as an unused dependency for a separate future milestone; its public-token environment configuration is ignored and unchanged.
+
+Provider-independent coordinate validation, DTO location schemas, straight-line distance formatting, organization fetching and explicit Google Maps destination links live in src/features/locations. Their authorized input contracts and synthetic-location restrictions are preserved. Allocations, delivery records and all role pages use compact textual locations; no coordinate or Haversine allocation logic changed. The new location browser harness blocks every external request and checks all five roles. Backend operator-only Nominatim provisioning tools and historical map reports are retained unchanged.

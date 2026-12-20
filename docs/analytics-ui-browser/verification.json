@@ -1,0 +1,26 @@
+{
+  "protectedFilesChecked": 78,
+  "changedProtectedFiles": [],
+  "whitespaceIssues": [],
+  "focusedTests": {
+    "analytics": 35,
+    "sharedLayout": 13,
+    "failed": 0
+  },
+  "browserWidths": [
+    375,
+    390,
+    640,
+    768,
+    1024,
+    1280,
+    1440,
+    1920
+  ],
+  "additionalStates": 4,
+  "typecheck": "passed",
+  "targetedLint": "passed",
+  "productionBuild": "passed",
+  "fullRegressionRerun": false,
+  "liveAwsVerification": false
+}

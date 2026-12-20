@@ -1,0 +1,167 @@
+{
+  "checks": 32,
+  "results": [
+    {
+      "width": 375,
+      "scene": "ready",
+      "statusVerified": true
+    },
+    {
+      "width": 375,
+      "scene": "resume",
+      "statusVerified": true
+    },
+    {
+      "width": 375,
+      "scene": "review",
+      "statusVerified": true
+    },
+    {
+      "width": 390,
+      "scene": "ready",
+      "statusVerified": true
+    },
+    {
+      "width": 390,
+      "scene": "resume",
+      "statusVerified": true
+    },
+    {
+      "width": 390,
+      "scene": "review",
+      "statusVerified": true
+    },
+    {
+      "width": 640,
+      "scene": "ready",
+      "statusVerified": true
+    },
+    {
+      "width": 640,
+      "scene": "resume",
+      "statusVerified": true
+    },
+    {
+      "width": 640,
+      "scene": "review",
+      "statusVerified": true
+    },
+    {
+      "width": 768,
+      "scene": "ready",
+      "statusVerified": true
+    },
+    {
+      "width": 768,
+      "scene": "resume",
+      "statusVerified": true
+    },
+    {
+      "width": 768,
+      "scene": "review",
+      "statusVerified": true
+    },
+    {
+      "width": 1024,
+      "scene": "ready",
+      "statusVerified": true
+    },
+    {
+      "width": 1024,
+      "scene": "resume",
+      "statusVerified": true
+    },
+    {
+      "width": 1024,
+      "scene": "review",
+      "statusVerified": true
+    },
+    {
+      "width": 1280,
+      "scene": "ready",
+      "statusVerified": true
+    },
+    {
+      "width": 1280,
+      "scene": "resume",
+      "statusVerified": true
+    },
+    {
+      "width": 1280,
+      "scene": "review",
+      "statusVerified": true
+    },
+    {
+      "width": 1440,
+      "scene": "ready",
+      "statusVerified": true
+    },
+    {
+      "width": 1440,
+      "scene": "resume",
+      "statusVerified": true
+    },
+    {
+      "width": 1440,
+      "scene": "review",
+      "statusVerified": true
+    },
+    {
+      "width": 1920,
+      "scene": "ready",
+      "statusVerified": true
+    },
+    {
+      "width": 1920,
+      "scene": "resume",
+      "statusVerified": true
+    },
+    {
+      "width": 1920,
+      "scene": "review",
+      "statusVerified": true
+    },
+    {
+      "width": 375,
+      "path": "/admin/collection-centres",
+      "layoutVerified": true
+    },
+    {
+      "width": 375,
+      "path": "/admin/shelters",
+      "layoutVerified": true
+    },
+    {
+      "width": 375,
+      "path": "/admin/volunteers",
+      "layoutVerified": true
+    },
+    {
+      "width": 375,
+      "path": "/admin/volunteers/volunteer-a",
+      "layoutVerified": true
+    },
+    {
+      "width": 1440,
+      "path": "/admin/collection-centres",
+      "layoutVerified": true
+    },
+    {
+      "width": 1440,
+      "path": "/admin/shelters",
+      "layoutVerified": true
+    },
+    {
+      "width": 1440,
+      "path": "/admin/volunteers",
+      "layoutVerified": true
+    },
+    {
+      "width": 1440,
+      "path": "/admin/volunteers/volunteer-a",
+      "layoutVerified": true
+    }
+  ],
+  "browserErrors": [],
+  "externalRequests": []
+}

@@ -1,4 +1,4 @@
-﻿/* Volunteer overview and My deliveries only. */
+/* Volunteer overview and My deliveries only. */
 .volunteer-workspace {
   min-width: 0;
 }
@@ -124,7 +124,7 @@
   justify-content: space-between;
   gap: 0.5rem 1rem;
 }
-.volunteer-map-select {
+.volunteer-location-select {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
@@ -133,7 +133,7 @@
   color: var(--muted-foreground);
   font-size: 0.8125rem;
 }
-.volunteer-map-select[aria-pressed="true"] {
+.volunteer-location-select[aria-pressed="true"] {
   color: var(--primary);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -165,8 +165,7 @@
   font-size: 0.875rem;
   color: var(--muted-foreground);
 }
-.volunteer-state,
-.volunteer-map-fallback {
+.volunteer-state {
   padding: 1rem;
   background: var(--card);
   border: 1px solid var(--border);
@@ -224,32 +223,6 @@
   outline: 2px solid var(--ring);
   outline-offset: 3px;
 }
-/* Keep only a compact header until the user explicitly opens the existing map. */
-.volunteer-connection-map > section {
-  margin-top: 0;
-  padding: 1rem;
-}
-.volunteer-connection-map
-  > section:has(> header button[aria-expanded="false"])
-  > :not(header) {
-  display: none;
-}
-.volunteer-connection-map .map-workspace-grid {
-  grid-template-columns: minmax(0, 1fr);
-  align-items: start;
-}
-.volunteer-connection-map .map-workspace-aside {
-  order: 2;
-  padding: 0;
-  border: 0;
-}
-.volunteer-connection-map .map-workspace-visual {
-  order: 1;
-}
-.volunteer-workspace .volunteer-connection-map .wb-map {
-  height: 20rem;
-  min-height: 0;
-}
 @media (min-width: 640px) {
   .volunteer-toolbar > div {
     flex: 0 1 11rem;
@@ -274,21 +247,10 @@
   .volunteer-metrics > div:first-child {
     grid-column: auto;
   }
-  .volunteer-workspace .volunteer-connection-map .wb-map {
-    height: 25rem;
-  }
 }
 @media (min-width: 1280px) {
   .volunteer-metrics {
     grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-  .volunteer-connection-map .map-workspace-grid {
-    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-  }
-  .volunteer-connection-map .map-workspace-aside {
-    order: 2;
-    border-left: 1px solid var(--border);
-    padding-left: 1rem;
   }
   .volunteer-delivery-compact {
     display: grid;

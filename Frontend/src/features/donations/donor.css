@@ -127,41 +127,10 @@
   background: var(--warning-bg);
   color: var(--warning);
 }
-.donor-centre-map > section {
-  margin-top: 0;
-  padding: 1rem;
-}
-.donor-centre-map
-  > section:has(> header button[aria-expanded="false"])
-  > :not(header) {
-  display: none;
-}
-.donor-centre-map .map-workspace-grid {
-  grid-template-columns: minmax(0, 1fr);
-}
-.donor-centre-map .map-workspace-visual {
-  order: 1;
-}
-.donor-centre-map .map-workspace-aside {
-  order: 2;
-  border: 0;
-  padding: 0;
-}
-.donor-workspace .donor-centre-map .wb-map {
-  height: 20rem;
-  min-height: 0;
-}
-@media (min-width: 640px) {
-  .donor-workspace .donor-centre-map .wb-map {
-    height: 25rem;
-  }
-}
+
 @media (min-width: 1280px) {
   .donor-centre-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .donor-centre-map .map-workspace-grid {
-    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
   }
 }
 

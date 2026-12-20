@@ -1,5 +1,5 @@
 import { DonorCollectionCentres } from "../features/donations/DonorCollectionCentres";
-import { MapPanel } from "../features/maps/MapPanel";
+import { LocationDetails } from "../features/locations/LocationDetails";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useAppSelector } from "../app/hooks";
@@ -16,7 +16,6 @@ function ExistingCollectionCentresPage({
 }: {
   publicPage?: boolean;
 }) {
-  const [selected, setSelected] = useState<string>();
   const [cursors, setCursors] = useState<string[]>([]);
   const profile = useAppSelector((state) => state.session.profile);
   const query = useGetCollectionCentresQuery({
@@ -48,22 +47,35 @@ function ExistingCollectionCentresPage({
               Active centres on this page only. Use pagination to inspect more
               locations.
             </p>
-            <MapPanel
-              title="Collection centre map"
-              publicTiles
-              locations={(query.currentData?.data ?? []).map((centre) => ({
-                ...centre,
-                type: "CENTRE" as const,
-              }))}
-              selectedLocation={selected}
-              onLocationSelect={setSelected}
-              locationActions={(centre) => <div className="flex flex-wrap gap-2">
-                <Button variant="quiet" aria-pressed={selected === centre.id} onClick={() => setSelected(centre.id)}>Select {centre.name}</Button>
-                <Link className={buttonStyles()} to={profile?.role === "DONOR" ? "/donor/donate" : "/login"} state={{ centre }}>
-                  {profile?.role === "DONOR" ? "Donate here" : "Sign in to donate"}
-                </Link>
-              </div>}
-            />
+            {!!query.currentData?.data.length && (
+              <ul
+                className="grid gap-4 sm:grid-cols-2"
+                aria-label="Collection centres on this page"
+              >
+                {query.currentData.data.map((centre) => (
+                  <li key={centre.id}>
+                    <Card>
+                      <LocationDetails
+                        location={centre}
+                        label="Collection centre"
+                        publicAddress
+                      />
+                      <Link
+                        className={buttonStyles()}
+                        to={
+                          profile?.role === "DONOR" ? "/donor/donate" : "/login"
+                        }
+                        state={{ centre }}
+                      >
+                        {profile?.role === "DONOR"
+                          ? "Donate here"
+                          : "Sign in to donate"}
+                      </Link>
+                    </Card>
+                  </li>
+                ))}
+              </ul>
+            )}
             {!query.currentData?.data.length && (
               <Card>
                 <p>
@@ -78,7 +90,6 @@ function ExistingCollectionCentresPage({
                 variant="secondary"
                 disabled={!cursors.length}
                 onClick={() => {
-                  setSelected(undefined);
                   setCursors(cursors.slice(0, -1));
                 }}
               >
@@ -87,10 +98,9 @@ function ExistingCollectionCentresPage({
               <Button
                 variant="secondary"
                 disabled={!query.currentData?.meta.nextCursor}
-                onClick={() => (
-                  setSelected(undefined),
+                onClick={() =>
                   setCursors([...cursors, query.currentData!.meta.nextCursor!])
-                )}
+                }
               >
                 Next centres
               </Button>

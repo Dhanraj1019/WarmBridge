@@ -1,0 +1,1002 @@
+[
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\algorithms\\allocation.ts",
+        "Hash":  "23885629D5F533E76B9E9A488D4D9D90F5B566C8495FA7BE20653E9226B4F8E3",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\algorithms\\distance.ts",
+        "Hash":  "A9B67C8D17E17B18461197BF5E320064057FE8E8999A974555C8634F050A25B3",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\config\\dynamodb.ts",
+        "Hash":  "DB9396341DEACEA6D3911FE75D3B39E447EA3AB8B3CEA5B95F99B2D90AE37D6E",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\config\\env.ts",
+        "Hash":  "19DB8F4DCB63B3086C8855DA2113E8F1C3AAD2116ADF0818628104CDE304ABF5",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\handlers\\deliveries.ts",
+        "Hash":  "499C8B369C4E88791011D448563B7421B8408A58F1D6EBAECAF242FC766B1334",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\handlers\\donations.ts",
+        "Hash":  "4CEB086038DDA43685A47A751809A3DA8B8A3D9A8DDBE37E7F3FF91EA386F350",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\handlers\\identity.ts",
+        "Hash":  "9B0E3451F19D5067423BC94F5D206849E3B89BD199F6FDA6C2B84E73DE000F6C",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\handlers\\management.ts",
+        "Hash":  "1E8A5AFA036E0B02B71E8FA5F332B44A16C2FA44DFC79433DF94E1A16D9AAD19",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\handlers\\operations.ts",
+        "Hash":  "F3A3E71288E527FA89DA7A6D5300654AD465E6B15C7BA7F621BA5DDC3F91DDE5",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\handlers\\post-confirmation.ts",
+        "Hash":  "DE0181579535EFFE4B7C33C496A99A76D60947D9700E4FE60605ABF58215222E",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\handlers\\public.ts",
+        "Hash":  "DA273C01BAF0CA25ED92A4D1DAFF85E4DA97CB6391534237020A31898C2D66CE",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\handlers\\requirements.ts",
+        "Hash":  "75B8C395659821DA8377FDE2A861302D74BA449B8F2A6487D7C567C282A7142C",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\lib\\requirement-quantities.ts",
+        "Hash":  "3DE9E37955E8FF002104DF2E91DBDE81933AA2085F010600F084D5E43C87FDDD",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\middleware\\auth.ts",
+        "Hash":  "F9E217EDF7AA2AFD99210BFFF088D3DDE9B6025FDD61EB11C77DF5871D9FF548",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\repositories\\allocation-input.repository.ts",
+        "Hash":  "0DD430FA97220182E163F2F916124B73B3DF58228F06BAF85F8E9A36A378DC1A",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\repositories\\allocation-write.repository.ts",
+        "Hash":  "74AD15ACA8AF4127273F439272B1104ED5D9360904589EB4F1ABFCF3F6E39346",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\repositories\\analytics.repository.ts",
+        "Hash":  "67979F98AF0065B3AF0B96CD40C06C12D47C1E9EF6CC420E3D9C1F5F4E8E25A3",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\repositories\\audit.repository.ts",
+        "Hash":  "3ADFF226D45B59FF704620D3DB34AC8E257CF8EC242B90D157591B54B4CA429E",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\repositories\\delivery-read.repository.ts",
+        "Hash":  "CFEA3D6E060B23F6FA793CE55A947E3FE7C9AEC7136B4CD28AA31D6B59A92037",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\repositories\\delivery-write.repository.ts",
+        "Hash":  "14ED1E9E39DE47CC754F4DA28BE2D65CCFA82CB16F8594C4351AB20885CFA242",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\repositories\\delivery.repository.ts",
+        "Hash":  "DDE753E6744F9AB87812256EBD4739027E757ACBF311B731538D0854287143D0",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\repositories\\discrepancy-write.repository.ts",
+        "Hash":  "9E9A894FAB636A487AEB0C800E518A09880F02BE743D8AE98A7D346A55AD1D75",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\repositories\\donation.repository.ts",
+        "Hash":  "53210526DE5B7B3D1734161608582635FB9F4A70AD954A1F1C6ED104E5AB30D1",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\repositories\\idempotency.repository.ts",
+        "Hash":  "1B2BB6892CF3FB6C95A3999FE17AD924F2D24CADE18A57BB099548AB4CF57091",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\repositories\\inventory-conditions.ts",
+        "Hash":  "AD7520844EC3E3FF9A6F1692F5D57213A030728C05CBC4C878AB11F6767D2F23",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\repositories\\inventory.repository.ts",
+        "Hash":  "33DD7B9500252F87CC39BACC0959F987F1F3578CDAE38A9EA82CE46E0E2F78C7",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\repositories\\lifecycle.repository.ts",
+        "Hash":  "90FBB69EA096BAA645A1D926A8E8BB8ED71EEAA9E4CEDA2D311A9DF05FFB69D3",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\repositories\\management.repository.ts",
+        "Hash":  "E235125C738DE42F2D21A0EDA978FC5AD5564E899D3DE3565EB6CD24D4D03DB7",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\repositories\\organization-map.repository.ts",
+        "Hash":  "BFA958CF9B30ED61041E46691857A22C22936141E10BAD595B965520C3FB8A49",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\repositories\\organization.repository.ts",
+        "Hash":  "1A590D87CBF5A4392DAB069A805131B016CBEB1873EA81813D9A61EB457E0A53",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\repositories\\profile.repository.ts",
+        "Hash":  "2D62548B732BBC6C2782275B7BF62BB9DA839145CC4111B88C67806EACD641C0",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\repositories\\requirement.repository.ts",
+        "Hash":  "281930D9EB21B37F9B8CF81FAB96124EE83A0D76AEE5BC1515F7B8E27B0D38BE",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\repositories\\transaction.ts",
+        "Hash":  "3DD8754F81F9CABCB3527A4EA253D56AEA96F005E736EC21CB442E25035566D7",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\schemas\\analytics.ts",
+        "Hash":  "BC2E986BDAABFF5C56230DB1850ED9EEA8A7BB4FD277FC3861A0236A0B1A9A84",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\schemas\\delivery.ts",
+        "Hash":  "269D0245D034B19C7B8CFA833FA2D6776830D6AA0392FD820DD014A08B565CE2",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\schemas\\donation.ts",
+        "Hash":  "E1D1EC2C44245AC263E5363A61BAF1EB63DC1F2232F64F933F8D50AB3BF6691B",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\schemas\\inventory.ts",
+        "Hash":  "E1232A783F14CC718263285DFF13C13F5DB6BA0C83CBC601F9B3829AFDD27923",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\schemas\\lifecycle.ts",
+        "Hash":  "6F4BD4D16479896FEF55E4EDEE72D06060589C65CA725AC5FB98BCD1FA15A237",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\schemas\\management.ts",
+        "Hash":  "54316FAF28FEE670C655626AAEFEC22ED07C12BC8E140CD7869124B45E82AB5C",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\schemas\\organization.ts",
+        "Hash":  "6E344B4EEC217EFE60D2A71FF76FC62ABD455B6DE86ED738A60509D047C0811B",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\schemas\\profile.ts",
+        "Hash":  "CD55F50C7618A2385B2F97E1ECE3E48A920497B0D6FA29E04E121C6DB78DCD6A",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\schemas\\requirement.ts",
+        "Hash":  "D9BF0971EFECE4477F1CB845FF3A1E1027C6856E4802933A593EDE6BF46EA3E9",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\services\\allocation.service.ts",
+        "Hash":  "453D68B5D9A391C1FF502B24677DCC7A30693D4B556492E5814258D3FECD4192",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\services\\analytics.service.ts",
+        "Hash":  "E7600C93449788E05937604E3C89DECF831B6C546B6826B78F9AFDE9A7161E6A",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\services\\delivery.service.ts",
+        "Hash":  "11622B03163CB61BD9B328064A31E0E6D050DD1259560498237AB15B1889B6CF",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\services\\discrepancy.service.ts",
+        "Hash":  "A1C6BE0CA16D35EB7F80BC09BC9C6BC4556BD5994CFFAAF3489E96D804B49A3C",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\services\\donation.service.ts",
+        "Hash":  "12A83E151FB492C82410FAE148A7C96AF015BA219A4AEB8791BBCE24D26ACBE9",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\services\\donor-registration.ts",
+        "Hash":  "7DB8A4670895393D8905FCA175F1FAB79161C259A9E877131B6015F031DEDAF4",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\services\\invitation.service.ts",
+        "Hash":  "F62A1F66F9F8A23F00DBEC21994B5147C589F1132573B4150A2EEB4C82538C50",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\services\\lifecycle-inspection.service.ts",
+        "Hash":  "C6FBC43A5D26DA100B82BC52714ABCE2D5233BD078294EBA1BF381D7D9732545",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\services\\lifecycle.service.ts",
+        "Hash":  "4F36CCCB30D8BA936DC93C99CABE73A5939A3EFB44BC4F64757B77F884DC2BE6",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\services\\organization-management.service.ts",
+        "Hash":  "57056AD909279614E9244FDE6684B4B2C99973D47ACAB726B7FCC2B35D30C4C8",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\services\\provisioning.service.ts",
+        "Hash":  "21ECA81E55D32E461BC9A193AE6F7EB163ED23EEA4FBDFB55E608F9CD27981B6",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\services\\receipt.service.ts",
+        "Hash":  "BC57694A9DB4022A057B8A319CC3AEFBCEDBE629E0918407A55630460B9F6789",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\services\\requirement.service.ts",
+        "Hash":  "8757E91B272609B71C060E8E95BAFF48D85C0D0D6C0D6CAA51D5D78C4EDA3F89",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\types\\allocations.ts",
+        "Hash":  "3703F121BA8CA61217991BD38BAB64FC73E99D5D226E6F43853905B8F6F8F9AD",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\types\\donations.ts",
+        "Hash":  "74BA8273DDA563523268593C050CC0276E9FAA48E5A7EC42B6C300E2E63DF4CE",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\types\\inventory.ts",
+        "Hash":  "DC7AAB4A771476629EF2ACA86E4F2D65D44E4043D519A65A57DCAADB6D202AA3",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\types\\profile.ts",
+        "Hash":  "D68DE1DE2A7E9F626AD5E975D431272FDF768FC939CAF12E01D2CC3261133D8A",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\types\\requirements.ts",
+        "Hash":  "60C30134AD3DB0D59EB20573772033FBFD5DDA397B8587F239CC46591FE20474",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\utils\\authorization-context.ts",
+        "Hash":  "F806735146FE859A5BDB77E16AA334647C490F7E1685129D5A09A8A21C281317",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\utils\\cursor.ts",
+        "Hash":  "7C77715F7DF39D9EC502C0921F54EDD18C231E4FBFA316E36AB45DD4E28E39FB",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\utils\\database.ts",
+        "Hash":  "771ABE32E1691AFCDD5F040578EB55A79EDFBBCC9CE59635BE3265C13EFEF39F",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\utils\\errors.ts",
+        "Hash":  "CFD67FB64B501D83C39CDE629AAE178238D5EFA84ABE982A478CB346707E72FE",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\utils\\idempotency.ts",
+        "Hash":  "DC4A997E2235C089843CD33BCBDA100995D988EC00052B8C047FCB300A9DA8CD",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\utils\\request.ts",
+        "Hash":  "99433D8CE006A2991CD6E676AEF0F2D8F6F5E05E6896A25EE2936FF2538EEF8C",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\src\\utils\\response.ts",
+        "Hash":  "C90B3D4E145CFED1C8ED5668B49E5E21A7D330D26D88733DF9CBE15EA7BC5223",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\App.tsx",
+        "Hash":  "7DAEAC63F92FDA2EF46EF74A3DDED5A526D7EDBD26EE9DB1488BA402AC3B2A70",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\index.css",
+        "Hash":  "B1125FBF2BCAEEF1B3E980D4B2577EE9E961638E4C9B29CCFA59B877956C027C",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\main.tsx",
+        "Hash":  "DA63B718EA018EB63D6C09F2DFFE08F70F6EEBFD63A6B944DA285846DC5725C0",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\ui-refinement.css",
+        "Hash":  "BDB862E5413A3FDF7214ED6E489CDE3DE0B5D098C356633B3B5E43DFBBE666D3",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\app\\hooks.ts",
+        "Hash":  "55338F1562540466A703181D653409F00C505DF34ED411E7E182B5D763BCC7D0",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\app\\router.tsx",
+        "Hash":  "5DD56ADDD9EEE2F069DF134C2F07F09BB2D9E9762A9309CD6255883B45FB7769",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\app\\store.ts",
+        "Hash":  "E113B1C5D275DCA6E64469E360DF583A3646BFC5C5AA17668EADADF86AA46685",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\assets\\full_logo.png",
+        "Hash":  "4C3B080BBD011F5C2F5668F8A5925B86E8C1527531DFD6B3469834CC7BC2F8B6",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\components\\shared\\Brand.tsx",
+        "Hash":  "FC8B545F58E4BFA6CCB991E67B549611BAB7B894FD75C6AC8E6E4CC2DFA1C552",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\components\\shared\\ConfirmDialog.tsx",
+        "Hash":  "DF965436B00BCB6D7E30BA4E033B9F46A0A08275A59530FCD2D7B2CC2186EA87",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\components\\shared\\FormFeedback.tsx",
+        "Hash":  "E9F368DE4DBE43AAFC70348BE419BB37758F8D5609AA448CB83F1A5DFC1D2FEB",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\components\\shared\\LoadingIndicator.tsx",
+        "Hash":  "0BE8805B8F6C35BFAD7FA0D5E503D7F2797C5ACCB786E484D2BCB2FC8E4A1FBC",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\components\\shared\\PageEntrance.tsx",
+        "Hash":  "95743BE6458D0C469A40E5FC9C0E3EBB0EAD2609961628DD0AC3DE6B9E5011CC",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\components\\shared\\PageHeader.tsx",
+        "Hash":  "4CA016F4F7CAD3C4B6E1B3F0AE582033589053411C4FD64EDF7F27DCDCFD8EB4",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\components\\shared\\PasswordInput.tsx",
+        "Hash":  "546CF41E283F1C700E291C5327CA48F657F95A641191715ACF722D20B0742C31",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\components\\shared\\RecordDetails.tsx",
+        "Hash":  "13D112FEF174C22FA5BF16420C721E50CF0E51E25D8C3525E412DE72A46089A4",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\components\\shared\\SectionHeader.tsx",
+        "Hash":  "828D3B18CC058D6D92E6AAF2595C786E28C12E2200CD1483C6653CE39F4C485A",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\components\\shared\\StatePanel.tsx",
+        "Hash":  "8E810F322FD29398950B15D3A3782D04A862F5BE38E82A4B37114111BDEBB501",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\components\\shared\\StatusBadge.tsx",
+        "Hash":  "8FAEF2B9B3DDC4DE77E879C6E23C9378D302EF6C2032A470345094B051FBD040",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\components\\ui\\Avatar.tsx",
+        "Hash":  "883CE4A829364F177CF05AF2D664DBC75029A55F155E98F8AE838E23F84AAE4F",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\components\\ui\\Button.tsx",
+        "Hash":  "243D97771DF087B7DEB146430F71A3B2C8B8B8E090FEBC7511BFA1DC9838A937",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\components\\ui\\buttonStyles.ts",
+        "Hash":  "E01F430540346E152EBB88E693EADE00B6F4FC7284DA347BA1FE303A30F7A3E5",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\components\\ui\\Card.tsx",
+        "Hash":  "D388F6DECE9B96F7D463C493A7646F504406D0253418F1F8E2DD16D73A438394",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\components\\ui\\Input.tsx",
+        "Hash":  "299720835CB8A59CCF740891E2B9610A126954EABD160EC338F29CD3FCE8F77E",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\components\\ui\\Label.tsx",
+        "Hash":  "8A3E76F091B8AAB923322E4448788EEF7C6EAEAE4A146BCFB6F8B7A065F49CBF",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\components\\ui\\Select.tsx",
+        "Hash":  "309214D65F6194F6EC2854A0D27FA327F3B323BF819D13289C98737B79BB1A34",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\components\\ui\\Separator.tsx",
+        "Hash":  "94F94AE013826E20164D8362FA3A65776F9523ABCB261E4F851625E1EF72C228",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\allocations\\AllocationHistory.tsx",
+        "Hash":  "FFE734F463D881A468F0EB645E016D77DD287420B36CBD51235C6F48DD4AA812",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\allocations\\allocations.css",
+        "Hash":  "22AEC4936C6DA0144C3C32CCAB19EA4ADE4E40BFF90C1FDF0E8F80ADEA07FB68",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\allocations\\api.ts",
+        "Hash":  "96A0E15238B9AFA95D4B1F83E31BC6B1B5A0BA7BC4E4140A1AF1377084864E36",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\allocations\\contracts.ts",
+        "Hash":  "A4F4425857F169A860471DBE77506FE3652B25924455392A0972C7FD035EB0F9",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\allocations\\ProposalLocations.tsx",
+        "Hash":  "2AA42C1F6E741484C2C5E6F09BDDE42413C740EF8A253BD712F675B953069F36",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\allocations\\supply-demand.css",
+        "Hash":  "7F52520F844FDA66494C82CF6678B7991B55E5E96F3E2382DABE73161E2AD0AF",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\allocations\\SupplyDemandTab.tsx",
+        "Hash":  "4EBF23039235FADADDAE211107AAF8F28FC9145EA08D7B84C57199DF8D7584D4",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\analytics\\analytics.css",
+        "Hash":  "460A3135671B9BA1C716A9E4B2E3B9603DBCDA3B3844522599571DBBB14A50EA",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\analytics\\AnalyticsVisuals.tsx",
+        "Hash":  "1D637479022936C760F542BD8F85EA0D6D9555C2598F07BFC29BF99C0C7387AF",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\analytics\\api.ts",
+        "Hash":  "966928CF5742A68EB70A6EB08B50940CB6C680833E39761B27FE34A8502725C6",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\analytics\\Charts.tsx",
+        "Hash":  "43DD040E700515B10DA881B416EC1D6932F7529D527BB09C8981A28323904166",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\analytics\\export.ts",
+        "Hash":  "57813DAF988DD2A6BDD21E4250337EAE44517AAC0AFE4B1BF381038A254117EE",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\analytics\\presentation.ts",
+        "Hash":  "9D229BD838A33C759A5C24215414B2D61EDA50D08EE9A705917FD0B61726385B",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\analytics\\visuals.ts",
+        "Hash":  "D3D55A91B8E9EABC2DF154A00E0FAAC12446F9DA4C2F4125D35C3987EB77AB77",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\auth\\FirstLoginForm.tsx",
+        "Hash":  "BD660C27A3264EB0821F4F376AC6DD96AE02E5FCD2C391FA9478E3F1E2BA0375",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\auth\\guards.tsx",
+        "Hash":  "A9A00F46CC491D58D29FA924ADD6FD964E3716E9EC462554953306ADB8B0333B",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\auth\\profile.ts",
+        "Hash":  "C98057442DFD08496AD296DC67CC588740F6C00F24894433B5B1F99189DBDBF4",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\auth\\registration.ts",
+        "Hash":  "7560DA6103109622D2EFD190549779714BAD45B97F489A29B3E2F875A1785728",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\auth\\session.ts",
+        "Hash":  "4E1BD283CD185E11D8A9B72D6050E89F314FC3E20FDEF58673137BCFB451C4DF",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\auth\\sessionSlice.ts",
+        "Hash":  "88EC5CF31AAB543BB23208F5111F1D64BAFE28A1500C38594604B398DB156111",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\auth\\SessionStatus.tsx",
+        "Hash":  "A824318A7F3106501B54D2BE5AD3E811D48F584E9C2AA0FC4DA5B3FA00E8912C",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\centre\\centre.css",
+        "Hash":  "D042C9B5FF17D27667D1978032AFAEDFB750F94E7357BDA49CBC200B71C93DD1",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\centre\\CentreDeliveries.tsx",
+        "Hash":  "2AD3EDF73B9FFF514F8FB82EAF8FA88C51DEE5859833C29ED9E70BF9F44E289E",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\centre\\CentreDeliveryCard.tsx",
+        "Hash":  "3AE0DEE61243BCA53615A627422F6AB4C3A8AB3C3452112D1482ED603B70C436",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\centre\\CentreDeliveryLocations.tsx",
+        "Hash":  "F603D7B222DA771ECAA33FFD419FF7F112A31A7AE4DDC52DF73B2E2102E96542",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\centre\\CentreOverview.tsx",
+        "Hash":  "B31C609E4D9AE471ACFE9E44BA8D37183C50F5D08DB1678489DB9CF28F0AC0DE",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\centre\\delivery-view.ts",
+        "Hash":  "A75FAD9B332F06489EA914B822ECDAE3293A7EA3A01EDE67D933F9DD9AA3AF74",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\deliveries\\api.ts",
+        "Hash":  "8305A6AB816D181AD7A44F3A6E9FA647D7B4754022649953C849EA09F2359789",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\deliveries\\contracts.ts",
+        "Hash":  "C3EBD4E80A3EA4C43B54266C8A99347552EC88C87BB58D3D3F936D5B9F73050F",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\deliveries\\DeliveryLocations.tsx",
+        "Hash":  "5F8181C66979671C43E9F0C71E219E6BC9D34C421896CA0F206B68688C23CCCF",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\deliveries\\DeliverySummary.tsx",
+        "Hash":  "4E93589945A6A085196F29E8CE3436E2EB98AF057897A096E8FDC92CFA660E31",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\deliveries\\DiscrepancyReview.tsx",
+        "Hash":  "A6697DACAB4EE8DCE5909EE3769199A6C481E6B1D9602CFA7A03F7018B078D80",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\deliveries\\RoleDeliveryOverview.tsx",
+        "Hash":  "14F9236CF73513AAD20778DD4A862B95D1B839BEC13F7F6C21C61A775A3829FE",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\donations\\ActionConfirmation.tsx",
+        "Hash":  "27B8B3FB0F003F05B0647C529DACE8CE1C0A7413D9C209D42BD99F34F3902A50",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\donations\\actionErrors.ts",
+        "Hash":  "BBF6C098784E8273497B89AF273466E6E22CA1C469033EED21005908DC36843B",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\donations\\api.ts",
+        "Hash":  "3C1D98E3277ECC38FE69FC7DA5FA3C3C46ECF91E0235068E95A78E66670AF2A4",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\donations\\contracts.ts",
+        "Hash":  "96662138DCF30A4D6E78ECFBAC0431DD1B208E3494034B07B23ABB73BA0D74BF",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\donations\\DonationSummary.tsx",
+        "Hash":  "05C45BAA30A7CE4EBA69718F8F5A11E1BEC213F7544DFF810FEF164132372100",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\donations\\donor.css",
+        "Hash":  "F20CBB94E2DFCB2B835CC5FAED7BDD9E1C8493232ED676EDCE05ABA85590D0B9",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\donations\\DonorCollectionCentres.tsx",
+        "Hash":  "8BA079D934C041B4825C6D11E43EB6819B66CB3DAF19C94A18DA141C0201FDC3",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\donations\\DonorDonationCard.tsx",
+        "Hash":  "0CE7E7D503DED897F304A369490D9B2A490FC9F436A045DABD55FEA88E0ABF60",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\inventory\\api.ts",
+        "Hash":  "7CBFC0981FDB2913405C47F796617D5E91084C4E2B51288185BB53AD26CF2532",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\locations\\api.ts",
+        "Hash":  "D53A63B3204628DDDA45B77BBC2E16CE6C49E285A5F89A66E492053D9A1B4A65",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\locations\\Directions.tsx",
+        "Hash":  "1DE4B581C780666175FAAB9ADA384740CC65F1F08877A66D21853473E696432F",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\locations\\location.ts",
+        "Hash":  "8B812F5087B52BB0144ADA9F9E31C0A06D242E31034A1403C1E1C60C095A20E6",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\locations\\LocationDetails.tsx",
+        "Hash":  "362D1F99688F247D6CB96502D8BBB210C0E77F4C06183C88A0E60C9D5C67F949",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\locations\\OrganizationDirectory.tsx",
+        "Hash":  "DABDE27B2685F61C5EF07F67DE6E4671118E82DEF19CF21195C9E1E2CA0ED12B",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\management\\api.ts",
+        "Hash":  "BD30D456B1FD59EB81C10C462F07CE8F97A073116737E4C4149375A0A844100E",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\management\\contracts.ts",
+        "Hash":  "42D236DAC32F1A29A43DAA4225D5A2E53553F21DD642B86EE65C4195B3851742",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\management\\InvitationControls.tsx",
+        "Hash":  "3B9FCA4E4C2B7249E3DCB1A346B11DC5D17E09162AFBCDBCE82090E90FBDF16F",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\management\\lifecycle.ts",
+        "Hash":  "C1C4192C43E516E7930DA168FB9F0D69018D368FE0BBDDB5F964950ED9216740",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\management\\LifecyclePanels.tsx",
+        "Hash":  "D54023571A9ACA42867236A219F11C0D5DFF377D5325A8390F0F2FAC33998B3E",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\management\\ManagementDirectory.tsx",
+        "Hash":  "3AC26E70FBFAA2C9C447C50A198BF4D9C23930B905F6FDA2CA764E8A0DC3A26D",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\management\\ManagementPanels.tsx",
+        "Hash":  "6C8BC7120D547B6D3D74B6B0CC8A6707FC53DEEDBBBCAA9434BAB239100B2E35",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\management\\useSubmission.ts",
+        "Hash":  "DED16385ABE02D4F2F4CEE4643D835E0D4AED43A3D29223069446BA14BDA7C1C",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\requirements\\admin-requirements.css",
+        "Hash":  "A52FCBFF78D577868E930D58A26FE486F75CC0E813B3AFA860463C9A1F0A794E",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\requirements\\AdminRequirementCard.tsx",
+        "Hash":  "3B86B5A8FB3E492DB8A379B216954859D2A4E20480EA3EBF80C2EAAE24697DD0",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\requirements\\api.ts",
+        "Hash":  "BB8DC59600635FC97679D0EB52A52C0A3778480A63C44212390A20C5635EA37B",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\requirements\\contracts.ts",
+        "Hash":  "A57264A75BC0E915FEA46FC79FDA24D4D387A45A523D110D012D5A182AFA5A5B",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\requirements\\RequirementSummary.tsx",
+        "Hash":  "B815CB6CDFB407C984AEB8DFD820453003EC63F07657FF42B4F9DA26A1D13378",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\shelter\\delivery-view.ts",
+        "Hash":  "FB5D23CE4BF2619EFD146C86D2FD5B6822C3D0B02C0356DEDEF8ABD756941879",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\shelter\\incoming-deliveries.css",
+        "Hash":  "ACE84467BBBC09B522BE68093971ACADF7EE0D759707138B7D11A0792907CE72",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\shelter\\IncomingDeliveryCard.tsx",
+        "Hash":  "27DDBA511550A50F3890665B51A85377A6B14057261D0D05B0D1DC86FBB5DD4A",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\shelter\\PriorityRequirementCard.tsx",
+        "Hash":  "DDB90985B4C984663BA3F4247E5B292F47390DD71866F1EADE4EA592B14F11D5",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\shelter\\shelter.css",
+        "Hash":  "9C99666D6CA2D73C4E66527D4B4055A72DA93EEA41ACC76A8619BAE34E8A1B61",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\shelter\\ShelterDeliveries.tsx",
+        "Hash":  "67A01A2B1655E1EBAF5F9476EF8636A45BF0B245BE50B7F27587BCD34F930B08",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\shelter\\ShelterDeliveryCard.tsx",
+        "Hash":  "7A0515DA8B8C326C8A02A8B203B51EF7CE2A525607ED6A62C917CD6003268781",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\shelter\\ShelterDeliveryLocations.tsx",
+        "Hash":  "CD783F5352EBD3E4DAA97023E91E234F5FC2929386BF4660172402FB1537CFBA",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\shelter\\ShelterOverview.tsx",
+        "Hash":  "760B36C49D73EFAE9287081032E8EAD8BF3107450CA05DEA942A34FA328239A3",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\volunteer\\delivery-view.ts",
+        "Hash":  "DBEC4DD0EA084128E394B5DA4D65C8BFE19C7F1B5EDE48EF1733A487C6375319",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\volunteer\\volunteer.css",
+        "Hash":  "01AE9A631DD36D2DC11811E4E57171EAFCC31625E9B25A0AB8907D741F48A8F3",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\volunteer\\VolunteerDeliveries.tsx",
+        "Hash":  "9FF30256383500B54A8A52C88DEFF7067687E4C6210B9F27FA90570648CF8B20",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\volunteer\\VolunteerDeliveryCard.tsx",
+        "Hash":  "EEA82A3082E3275AC76ACB60300E7319B4B770DAD471C10796E3A3053A0276AC",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\volunteer\\VolunteerDeliveryLocations.tsx",
+        "Hash":  "4F853045F482ADEC0157B6B424B4548A4C6CC1F59CF5AA3930FED103576E0BF9",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\features\\volunteer\\VolunteerOverview.tsx",
+        "Hash":  "D62F846B23AA3E8305C8F0A482230ADBF9EC778251CE1E7210B4F55BB69C4866",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\layouts\\AuthLayout.tsx",
+        "Hash":  "DB451B2F21B3184286C112E0D0BD48EE46517E45CE3BB03013EBD3D6F454D614",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\lib\\amplify.ts",
+        "Hash":  "ABCBFF98837A602F806510495624D58633B74F13DAE782A4EC0CC8763EAFEC29",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\lib\\cn.ts",
+        "Hash":  "D1F1E0D62CB8D8D1E04C26E14DE842D8A151F75812D81B046C65B5D1FE8E4B27",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\lib\\env.ts",
+        "Hash":  "CD8205D503F50DF2FFB5503FDEC8D76505E1D3A407FA0614FB4F7C301107C1DE",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\lib\\motionFeatures.ts",
+        "Hash":  "A46E140D182C02C1C11D90B4A795EF072AF953DBC0598028055F4B5B18E62256",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\pages\\AccessDeniedPage.tsx",
+        "Hash":  "F6316577E07B5B03C5B309A4D21F82BD09710F01E9F224A6D1C3DE03DD755D6D",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\pages\\AdminOrganizationsPage.tsx",
+        "Hash":  "F038F5343159D309B094ABCA687BD746B8174F13CFA5022187FD48A765DC58A1",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\pages\\AdminVolunteersPage.tsx",
+        "Hash":  "C77D89ECFC90A7D453F41BB926A97B08141AE9495F1F0EA03EC41A06A204ADD1",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\pages\\AllocationsPage.tsx",
+        "Hash":  "E20D22E58DE2DE0995F38237B2D5BD981C790A632657EF704FD485E0788D9014",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\pages\\AnalyticsPage.tsx",
+        "Hash":  "3DDD9D5628B6466A84025E6852EB58CBEE9053555171956FC8443096FF90F481",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\pages\\CentreDonationsPage.tsx",
+        "Hash":  "B5CC5BEC3961C441C294BDF316714E170DA20AB9EB7A1D03FA8AADF0275A0245",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\pages\\CollectionCentresPage.tsx",
+        "Hash":  "8F8CC1C1D6AFED6B682633700F654B7C2FD7463C2F5483034CD17EABBCBA65DA",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\pages\\DashboardPage.tsx",
+        "Hash":  "A3BD650040E5C88AD4B2B5225D24E7EA85D22313EDF578D3A728D4ED08ADBD44",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\pages\\DeliveriesPage.tsx",
+        "Hash":  "4DDE001B72118E86C8176CA6BA06EB456C3DBAFAF9FC3176D7890E58FCDFDD9E",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\pages\\DeliveryDetailPage.tsx",
+        "Hash":  "6B5BF5D80BD905E1B489BD3587A541822985D5D6B7836E9DF02F88AA3C5DD5A1",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\pages\\DonationDetailPage.tsx",
+        "Hash":  "16931E39F08C293D3CA8EE5C3FFA427DFF5902D11CF9118358F05D41468FBA40",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\pages\\DonationFormPage.tsx",
+        "Hash":  "B07B0CBD1262866E059E03163D4835D803AB6D002C2662AD019D658433BDD10A",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\pages\\DonationsPage.tsx",
+        "Hash":  "D62E1A072151AA23181542B16659E954E00317605E55B75F47EDB4991A57704F",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\pages\\InventoryPage.tsx",
+        "Hash":  "E019BCF3CC0E5988F8F371759F7FA13DE55505452F81A67ED7ED508639F15038",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\pages\\LoginPage.tsx",
+        "Hash":  "A6AA019EA50C17FB49D4D9D3BC5F51701BFBCB11F21A45115F76D6126FD5FCB3",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\pages\\ReceiveDonationPage.tsx",
+        "Hash":  "96E0DDB960DE0E6E5CACFE0AAA3E137C3ABFDFCE274B3F2CD0A2B36C9D001C03",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\pages\\RequirementDetailPage.tsx",
+        "Hash":  "5616DB8D811A0EFF9D27E10CD93AC22E6A39163EF588EB3D05DB448599FAA67F",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\pages\\RequirementFormPage.tsx",
+        "Hash":  "5B9A4DCA8E33CFE83914323412059F55783C3CE7E665283D435FB348FB496039",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\pages\\RequirementsPage.tsx",
+        "Hash":  "6B673CD0DCC8FACE1CE7DA2CA6E033C63889900894248AA7BE2521F691DF945B",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\pages\\SignupPage.tsx",
+        "Hash":  "916D546ABB541C54373B8827C72D754A46C0289ACADBB281AB0A93937BE31A99",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\pages\\VerifyEmailPage.tsx",
+        "Hash":  "8A44120622F7B5C2B22B7893D4398AA072988727A4AACFCF886FDCC20F6CBE5F",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\pages\\WalkInPage.tsx",
+        "Hash":  "532FD7FEED828F0D0C88CE8CEA8B3E817EE297818E7240EA7CAFD8FEDE4A2BF1",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\src\\services\\api.ts",
+        "Hash":  "39E3A14AB6981B625C2D28E537843F712F2AEC1F1071C68DD8C8F2C0A7FA38BF",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Backend\\template.yaml",
+        "Hash":  "A37C102E857D43CD9BE6697892775647AFE548E46C83377FA21AA3943639D674",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\package.json",
+        "Hash":  "4E68E245A7DEACCE2BE6F508F22357C68BC51CBF869E8C30C30897BE2A46F445",
+        "Unchanged":  true
+    },
+    {
+        "Path":  "C:\\Users\\dhanraj\\OneDrive\\Desktop\\WarmBridge\\Frontend\\package-lock.json",
+        "Hash":  "21BE7AD805ED7C1FD01BC75FD49F80D21251ED1B4AD2D0A71C9F963C258B83F7",
+        "Unchanged":  true
+    }
+]

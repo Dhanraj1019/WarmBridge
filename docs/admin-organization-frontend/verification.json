@@ -1,0 +1,123 @@
+{
+  "date": "2026-12-20",
+  "scope": "Complete frontend against existing APIs only",
+  "typecheck": {
+    "exitCode": 0
+  },
+  "lint": {
+    "exitCode": 1,
+    "baselineErrors": [
+      "RecordDetails.tsx:3 react-refresh/only-export-components",
+      "DeliverySummary.tsx:13 react-refresh/only-export-components"
+    ],
+    "newErrors": []
+  },
+  "focusedTests": {
+    "numTotalTests": 18,
+    "numPassedTests": 18,
+    "numFailedTests": 0
+  },
+  "browser": {
+    "checks": 167,
+    "widths": [
+      375,
+      390,
+      640,
+      768,
+      1024,
+      1280,
+      1440,
+      1920
+    ],
+    "pageRuntimeErrors": 0,
+    "externalPageRequests": 0,
+    "fixtureApis": true,
+    "screenshotsVisuallyInspected": true,
+    "isolatedChromeClosed": true,
+    "previewStopped": true,
+    "finalStatusScreenshotsRechecked": true
+  },
+  "productionBuild": {
+    "exitCode": 0,
+    "warning": "Large chunks",
+    "finalTextRebuild": "Passed"
+  },
+  "whitespace": {
+    "gitDiffCheckExitCode": 0,
+    "changedAndAddedFileScan": []
+  },
+  "preservation": {
+    "initialFilesChecked": 315,
+    "changedInitialFiles": [
+      "Frontend/src/pages/AdminOrganizationsPage.tsx",
+      "Frontend/src/pages/AdminVolunteersPage.tsx",
+      "Frontend/src/features/management/ManagementPanels.tsx",
+      "Frontend/src/features/management/useSubmission.ts",
+      "Frontend/tests/management.test.tsx",
+      "Frontend/tests/browser/check-management.mjs",
+      "Frontend/tests/browser/management-harness.tsx",
+      "docs/MILESTONE_13_2_TODO.md"
+    ],
+    "missingInitialFiles": [],
+    "backendUnchanged": true,
+    "dashboardShellUnchanged": true,
+    "existingNavigationUnchanged": true,
+    "unexpectedChanges": [],
+    "addedImplementationFiles": [
+      "Frontend/src/features/management/ManagementDirectory.tsx",
+      "Frontend/tests/browser/check-management-status.mjs",
+      "docs/MILESTONE_13_2_FRONTEND_IMPLEMENTATION_REPORT.md"
+    ]
+  },
+  "fullRegression": {
+    "recoveryBaseline": {
+      "numTotalTests": 350,
+      "numPassedTests": 339,
+      "numFailedTests": 11
+    },
+    "current": {
+      "numTotalTests": 359,
+      "numPassedTests": 348,
+      "numFailedTests": 11
+    },
+    "newFailures": [],
+    "remainingBaselineFailures": [
+      "M12.1 actual shelter receipt reviews and confirms explicit actual receipt 0 without optimistic fulfillment",
+      "M12.1 actual shelter receipt reviews and confirms explicit actual receipt 46 without optimistic fulfillment",
+      "M12.1 administrator review and stock presentation filters pending/resolved cases with bounded requests and review links",
+      "history, detail and cache retries a failed detail read without implying that a new pledge was submitted",
+      "inventory projection, pagination, read-only admin and cache tags renders actual counters with responsive card grids and no stock editing controls",
+      "pledge review, commit and uncertain retries requires review, sends the strict payload once, then shows committed reference and drop-off instructions",
+      "public directory and donor navigation loads public centres without Cognito or bearer headers and labels synthetic locations",
+      "role-specific delivery workspace admin history reflects assigned/verified states and only available unclaimed tasks expose cancellation",
+      "role-specific delivery workspace renders real available tasks and volunteer navigation without automatic claims",
+      "shelter requirement creation offers existing shelter navigation and assigned shelter without organization selection",
+      "shelter requirement creation requires review, creates strict payload and displays only confirmed server values"
+    ],
+    "baselineFailuresNoLongerObserved": []
+  },
+  "boundaries": {
+    "awsMutations": false,
+    "deployment": false,
+    "commits": false,
+    "pushes": false,
+    "maps": false,
+    "geocoding": false,
+    "transactionBarrier": false,
+    "lifecycleActions": false
+  },
+  "status": "Administrator frontend complete against supported APIs; stopped for review",
+  "finalSourceHashes": {
+    "Frontend/src/pages/AdminOrganizationsPage.tsx": "d0d079b14189e717e4ad9d4c387fe1f4f97c54ffe6f9f4e1977fb65f345f0385",
+    "Frontend/src/pages/AdminVolunteersPage.tsx": "ba108e6c078bad8931aca4a50a26ce5b1e001e81e1e3ef4efbbc20de0dd647e6",
+    "Frontend/src/features/management/ManagementPanels.tsx": "243ee052e18e7160077cb1be4d66d0d429eb3e51ff09e3739061d9752a9bdbd9",
+    "Frontend/src/features/management/useSubmission.ts": "9c35e185749561edc14d5557501783e3fb30452f7dee466a910fd8c339c94c27",
+    "Frontend/tests/management.test.tsx": "769dbaa1473b5cd0f1023b726c60f8fd8ee4880d75cd615a307c356dbf88ec17",
+    "Frontend/tests/browser/check-management.mjs": "c002a016cbc9e6ae55ddbe1818a2c12491c7e9b57a945edfa5ebc18af954fce3",
+    "Frontend/tests/browser/management-harness.tsx": "8b1a7eed535c9a24a886e09ddd7fe9a6f76772f2f225ccd9a1ea8ff2cadd6f7f",
+    "docs/MILESTONE_13_2_TODO.md": "d9a5a1a222aa6809b184e5db61bfb453274a41d65f93cd66beb78036fb1b200e",
+    "Frontend/src/features/management/ManagementDirectory.tsx": "3ac26e70fbfaa2c9c447c50a198bf4d9c23930b905f6fda2ca764e8a0dc3a26d",
+    "Frontend/tests/browser/check-management-status.mjs": "7c0813d8b297aed6d9578c63492ddd677754ce4371b7e5bcc217755ae0a2d302",
+    "docs/MILESTONE_13_2_FRONTEND_IMPLEMENTATION_REPORT.md": "21a54c4f454fa07869d51f6018d48b2cb3702ecb7b710c8e176bdc6cce6b359a"
+  }
+}

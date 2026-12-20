@@ -1,0 +1,79 @@
+{
+  "stackStatus": "UPDATE_COMPLETE",
+  "preservedResources": [
+    {
+      "id": "WarmBridgeTable",
+      "physicalId": "warmbridge-dev-data",
+      "preserved": true
+    },
+    {
+      "id": "WarmBridgeUserPool",
+      "physicalId": "ap-south-1_EeiRH04xP",
+      "preserved": true
+    },
+    {
+      "id": "WarmBridgeUserPoolClient",
+      "physicalId": "2tsqkj0k1fatcl8qjclvf1lgnq",
+      "preserved": true
+    },
+    {
+      "id": "WarmBridgeApi",
+      "physicalId": "unqtngbkf4",
+      "preserved": true
+    }
+  ],
+  "functions": [
+    {
+      "id": "AdminManagementFunction",
+      "arn": "arn:aws:lambda:ap-south-1:206617159410:function:warmbridge-dev-AdminManagementFunction-SFt7bH2mMpo4",
+      "revision": "DISABLED",
+      "actions": "false"
+    },
+    {
+      "id": "DeliveriesFunction",
+      "arn": "arn:aws:lambda:ap-south-1:206617159410:function:warmbridge-dev-DeliveriesFunction-0e9alZJyUeSw",
+      "revision": "DISABLED"
+    },
+    {
+      "id": "DonationsFunction",
+      "arn": "arn:aws:lambda:ap-south-1:206617159410:function:warmbridge-dev-DonationsFunction-XzSUyXF6cTnX",
+      "revision": "DISABLED"
+    },
+    {
+      "id": "HealthFunction",
+      "arn": "arn:aws:lambda:ap-south-1:206617159410:function:warmbridge-dev-HealthFunction-NnACLbQpnjMk",
+      "revision": "DISABLED"
+    },
+    {
+      "id": "IdentityFunction",
+      "arn": "arn:aws:lambda:ap-south-1:206617159410:function:warmbridge-dev-IdentityFunction-AP2tCVquLUkU",
+      "revision": "DISABLED"
+    },
+    {
+      "id": "OperationsFunction",
+      "arn": "arn:aws:lambda:ap-south-1:206617159410:function:warmbridge-dev-OperationsFunction-3rv5STYA7mmf",
+      "revision": "DISABLED"
+    },
+    {
+      "id": "PostConfirmationFunction",
+      "arn": "arn:aws:lambda:ap-south-1:206617159410:function:warmbridge-dev-post-confirmation",
+      "revision": "DISABLED"
+    },
+    {
+      "id": "RequirementsFunction",
+      "arn": "arn:aws:lambda:ap-south-1:206617159410:function:warmbridge-dev-RequirementsFunction-fXvMaTw8B6wR",
+      "revision": "DISABLED"
+    }
+  ],
+  "postConfirmation": {
+    "configuredArn": "arn:aws:lambda:ap-south-1:206617159410:function:warmbridge-dev-post-confirmation",
+    "expectedArn": "arn:aws:lambda:ap-south-1:206617159410:function:warmbridge-dev-post-confirmation",
+    "triggerMatches": true,
+    "invocationPermissionValid": true,
+    "state": "Active",
+    "update": "Successful",
+    "realSignupInvoked": false
+  },
+  "reconciliationPerformed": false,
+  "lifecycleEnabled": false
+}

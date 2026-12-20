@@ -1,3 +1,4 @@
+import { lifecycleOperationSchema } from "../schemas/lifecycle.js";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import { getEnvironment } from "../config/env.js";
@@ -69,11 +70,56 @@ export const auditSchema = z
       "DELIVERY_VERIFIED",
       "DISCREPANCY_WRITTEN_OFF",
       "ORGANIZATION_LOCATION_CONFIGURED",
+      "ORGANIZATION_CREATED",
+      "ORGANIZATION_UPDATED",
+      "USER_PROVISIONING_RESERVED",
+      "USER_PROVISIONING_ADVANCED",
+      "INVITATION_RESEND_RESERVED",
+      "INVITATION_RESEND_ADVANCED",
+      "MANAGED_USER_UPDATED",
+      "LIFECYCLE_RESERVED",
+      "LIFECYCLE_ADVANCED",
+      "ORGANIZATION_ACTIVATED",
+      "ORGANIZATION_DEACTIVATED",
+      "MANAGED_USER_ACTIVATED",
+      "MANAGED_USER_DEACTIVATED",
+      "LIFECYCLE_BOOTSTRAP_APPLIED",
+      "LIFECYCLE_COVERAGE_CERTIFIED",
+      "LIFECYCLE_OPERATOR_RECOVERED",
     ]),
     entityId: domainIdSchema,
     occurredAt: z.iso.datetime(),
     requestId: z.string().min(1),
     metadata: z.union([
+      z.strictObject({
+        operatorTool: z.literal(true),
+        manifestHash: z.string().regex(/^[a-f0-9]{64}$/),
+        step: z.string().min(1),
+      }),
+      z.strictObject({ management: z.literal(true) }),
+      z.strictObject({
+        management: z.literal(true),
+        operationId: z.uuid(),
+        kind: z.literal("RESEND_INVITATION"),
+        stage: z.enum([
+          "RESERVED",
+          "INVITE_REQUESTED",
+          "READY",
+          "REQUIRES_REVIEW",
+        ]),
+        targetId: domainIdSchema,
+        expectedVersion: z.number().int().positive(),
+        version: z.number().int().positive(),
+      }),
+      z.strictObject({
+        management: z.literal(true),
+        operationId: z.uuid(),
+        kind: lifecycleOperationSchema.shape.kind,
+        stage: lifecycleOperationSchema.shape.stage,
+        state: lifecycleOperationSchema.shape.state,
+        targetId: z.string().min(1),
+        managerId: z.string().min(1).optional(),
+      }),
       donationMetadata,
       requirementMetadata,
       allocationMetadata,
@@ -93,7 +139,21 @@ export const auditSchema = z
   .refine(
     (record) =>
       (record.actorRole === "OPERATOR") ===
-      (record.action === "ORGANIZATION_LOCATION_CONFIGURED"),
+      [
+        "ORGANIZATION_LOCATION_CONFIGURED",
+        "LIFECYCLE_BOOTSTRAP_APPLIED",
+        "LIFECYCLE_COVERAGE_CERTIFIED",
+        "LIFECYCLE_OPERATOR_RECOVERED",
+      ].includes(record.action),
+  )
+  .refine(
+    (record) =>
+      [
+        "LIFECYCLE_BOOTSTRAP_APPLIED",
+        "LIFECYCLE_COVERAGE_CERTIFIED",
+        "LIFECYCLE_OPERATOR_RECOVERED",
+      ].includes(record.action) ===
+      "operatorTool" in record.metadata,
   );
 export function prepareDeliveryAudit(
   actor: Actor,

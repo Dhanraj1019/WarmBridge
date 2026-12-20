@@ -1,7 +1,7 @@
 import { ShelterDeliveries } from "../features/shelter/ShelterDeliveries";
 import { CentreDeliveries } from "../features/centre/CentreDeliveries";
 import { VolunteerDeliveries } from "../features/volunteer/VolunteerDeliveries";
-import { DeliveryConnections } from "../features/maps/DeliveryConnections";
+import { DeliveryLocations } from "../features/deliveries/DeliveryLocations";
 import { useState } from "react";
 import { useAppSelector } from "../app/hooks";
 import {
@@ -19,11 +19,7 @@ import { Card } from "../components/ui/Card";
 import { Button } from "../components/ui/Button";
 import { Label } from "../components/ui/Label";
 import { Select } from "../components/ui/Select";
-function RoleDeliveriesPage({
-  available = false,
-}: {
-  available?: boolean;
-}) {
+function RoleDeliveriesPage({ available = false }: { available?: boolean }) {
   const profile = useAppSelector((state) => state.session.profile)!;
   const [filters, setFilters] = useState<AllocationsParams>({ limit: 25 }),
     [pages, setPages] = useState<string[]>([]);
@@ -127,9 +123,23 @@ function RoleDeliveriesPage({
           </Card>
         ) : (
           <>
-            {available ? <div className="record-grid">{availableQuery.currentData?.data.map((row) => (
-              <DeliverySummary key={row.id} row={row} base={deliveryBase(profile.role)} />
-            ))}</div> : <DeliveryConnections rows={scopedQuery.currentData?.data ?? []} base={deliveryBase(profile.role)} history={!!filters.state} />}
+            {available ? (
+              <div className="record-grid">
+                {availableQuery.currentData?.data.map((row) => (
+                  <DeliverySummary
+                    key={row.id}
+                    row={row}
+                    base={deliveryBase(profile.role)}
+                  />
+                ))}
+              </div>
+            ) : (
+              <DeliveryLocations
+                rows={scopedQuery.currentData?.data ?? []}
+                base={deliveryBase(profile.role)}
+                history={!!filters.state}
+              />
+            )}
             {!query.currentData?.data.length && (
               <Card>
                 <h2 className="font-semibold">No deliveries on this page</h2>
@@ -168,9 +178,19 @@ function RoleDeliveriesPage({
   );
 }
 
-export default function DeliveriesPage({ available = false }: { available?: boolean }) {
-  const profile = useAppSelector(state => state.session.profile)!;
-  if (profile.role === "SHELTER_MANAGER" && !available) return <ShelterDeliveries />;
-  if (profile.role === "CENTRE_MANAGER" && !available) return <CentreDeliveries />;
-  return profile.role === "VOLUNTEER" && !available ? <VolunteerDeliveries /> : <RoleDeliveriesPage available={available} />;
+export default function DeliveriesPage({
+  available = false,
+}: {
+  available?: boolean;
+}) {
+  const profile = useAppSelector((state) => state.session.profile)!;
+  if (profile.role === "SHELTER_MANAGER" && !available)
+    return <ShelterDeliveries />;
+  if (profile.role === "CENTRE_MANAGER" && !available)
+    return <CentreDeliveries />;
+  return profile.role === "VOLUNTEER" && !available ? (
+    <VolunteerDeliveries />
+  ) : (
+    <RoleDeliveriesPage available={available} />
+  );
 }

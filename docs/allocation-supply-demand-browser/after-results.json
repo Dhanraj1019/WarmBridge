@@ -1,0 +1,123 @@
+{
+  "results": [
+    {
+      "width": 375,
+      "scene": "long",
+      "overflow": false
+    },
+    {
+      "width": 375,
+      "overflow": false,
+      "maps": 0,
+      "directions": 2
+    },
+    {
+      "width": 390,
+      "scene": "long",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "maps": 0,
+      "directions": 2
+    },
+    {
+      "width": 640,
+      "scene": "long",
+      "overflow": false
+    },
+    {
+      "width": 640,
+      "overflow": false,
+      "maps": 0,
+      "directions": 2
+    },
+    {
+      "width": 768,
+      "scene": "long",
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "overflow": false,
+      "maps": 0,
+      "directions": 2
+    },
+    {
+      "width": 1024,
+      "scene": "long",
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "overflow": false,
+      "maps": 0,
+      "directions": 2
+    },
+    {
+      "width": 1280,
+      "scene": "long",
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "overflow": false,
+      "maps": 0,
+      "directions": 2
+    },
+    {
+      "width": 1440,
+      "scene": "long",
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "overflow": false,
+      "maps": 0,
+      "directions": 2
+    },
+    {
+      "width": 1920,
+      "scene": "long",
+      "overflow": false
+    },
+    {
+      "width": 1920,
+      "overflow": false,
+      "maps": 0,
+      "directions": 2
+    },
+    {
+      "scene": "empty",
+      "width": 375,
+      "overflow": false,
+      "alerts": 0
+    },
+    {
+      "scene": "error",
+      "width": 375,
+      "overflow": false,
+      "alerts": 3
+    },
+    {
+      "scene": "missing",
+      "width": 375,
+      "overflow": false,
+      "alerts": 1
+    },
+    {
+      "scene": "loading",
+      "width": 375,
+      "overflow": false,
+      "alerts": 0
+    },
+    {
+      "scene": "independent pagination",
+      "width": 390,
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "externalRequests": []
+}

@@ -1,4 +1,4 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { RefreshCw } from "lucide-react";
 import { PageEntrance } from "../../components/shared/PageEntrance";
 import { PageHeader } from "../../components/shared/PageHeader";
@@ -11,7 +11,7 @@ import { deliveryStates, stateLabels } from "../allocations/contracts";
 import type { AllocationsParams } from "../allocations/api";
 import { categories, categoryLabel } from "../donations/contracts";
 import { CentreDeliveryCard } from "./CentreDeliveryCard";
-import { CentreConnectionMap } from "./CentreConnectionMap";
+import { CentreDeliveryLocations } from "./CentreDeliveryLocations";
 import {
   centreViews as tabs,
   centreViewMatches,
@@ -245,7 +245,7 @@ export function CentreDeliveries() {
                 Next deliveries
               </Button>
             </nav>
-            <CentreConnectionMap
+            <CentreDeliveryLocations
               rows={visible}
               selected={chosen?.id}
               onSelect={setSelected}

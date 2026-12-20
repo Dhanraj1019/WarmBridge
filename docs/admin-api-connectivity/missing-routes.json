@@ -1,0 +1,26 @@
+{
+  "verifiedApi": "unqtngbkf4",
+  "localFunction": "AdminManagementFunction",
+  "deployedFunctionPresent": false,
+  "missingRoutes": [
+    "GET /management-operations",
+    "GET /management-operations/{id}",
+    "GET /management/organizations",
+    "GET /organizations/{id}",
+    "GET /users",
+    "GET /users/{id}",
+    "GET /users/{id}/invitation",
+    "PATCH /organizations/{id}",
+    "PATCH /users/{id}",
+    "POST /management-operations/{id}/retry",
+    "POST /organizations",
+    "POST /organizations/{id}/activate",
+    "POST /organizations/{id}/deactivate",
+    "POST /organizations/{id}/deactivate-with-last-manager",
+    "POST /users",
+    "POST /users/{id}/activate",
+    "POST /users/{id}/deactivate",
+    "POST /users/{id}/invitation"
+  ],
+  "count": 18
+}

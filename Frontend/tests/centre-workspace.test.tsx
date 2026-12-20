@@ -1,4 +1,4 @@
-﻿import { Provider } from "react-redux";
+import { Provider } from "react-redux";
 import { MemoryRouter } from "react-router-dom";
 import {
   act,
@@ -19,7 +19,6 @@ import { centreGuidance } from "../src/features/centre/delivery-view";
 import { CentreDeliveryCard } from "../src/features/centre/CentreDeliveryCard";
 import type { DeliveryDto } from "../src/features/deliveries/contracts";
 import type { Profile, Role } from "../src/features/auth/profile";
-import type { CanvasProps } from "../src/features/maps/MapPanel";
 
 vi.mock("aws-amplify/auth", () => ({
   fetchAuthSession: vi.fn(),
@@ -32,24 +31,7 @@ vi.mock("aws-amplify/auth", () => ({
 vi.mock("aws-amplify/utils", () => ({
   Hub: { listen: vi.fn(() => () => {}) },
 }));
-vi.mock("../src/features/maps/MapCanvas", () => ({
-  default: (props: CanvasProps) => (
-    <div data-testid="centre-map" data-tiles={!!props.config}>
-      {props.connections?.map((line) => (
-        <button
-          key={line.id}
-          aria-pressed={props.selectedConnection === line.id}
-          onClick={() => props.onConnectionSelect?.(line.id)}
-        >
-          Line {line.id}
-        </button>
-      ))}
-      {props.config && (
-        <button onClick={props.onProviderError}>Simulate tile failure</button>
-      )}
-    </div>
-  ),
-}));
+
 const now = "2026-12-18T00:00:00.000Z";
 const centre = {
   id: "centre-a",
@@ -505,7 +487,7 @@ describe("collection centre outgoing deliveries", () => {
     await screen.findByRole("list", { name: "Delivery records" });
     await userEvent.click(
       screen.getByRole("button", {
-        name: "Select delivery assigned-2 for map",
+        name: "Select delivery assigned-2 for locations",
       }),
     );
     rows = [rows[0]!];
@@ -515,7 +497,7 @@ describe("collection centre outgoing deliveries", () => {
     await waitFor(() =>
       expect(
         screen.queryByRole("button", {
-          name: "Select delivery assigned-2 for map",
+          name: "Select delivery assigned-2 for locations",
         }),
       ).not.toBeInTheDocument(),
     );
@@ -526,7 +508,7 @@ describe("collection centre outgoing deliveries", () => {
     await waitFor(() =>
       expect(
         screen.getByRole("button", {
-          name: "Select delivery assigned-2 for map",
+          name: "Select delivery assigned-2 for locations",
         }),
       ).toHaveAttribute("aria-pressed", "false"),
     );
@@ -627,51 +609,39 @@ describe("centre quantities and connection privacy", () => {
     expect(screen.getAllByText("Not recorded")).toHaveLength(3);
     expect(screen.queryByText("0 jackets")).not.toBeInTheDocument();
   });
-  it("places pagination before the closed optional map and synchronizes selection", async () => {
+  it("places location details after pagination and synchronizes record selection", async () => {
     route("/centre/deliveries");
     await screen.findByRole("list", { name: "Delivery records" });
-    const map = screen.getByLabelText("Optional delivery map");
+    const locations = screen.getByRole("region", {
+      name: "Delivery locations",
+    });
     expect(
       screen
         .getByLabelText("Delivery pagination")
-        .compareDocumentPosition(map) & Node.DOCUMENT_POSITION_FOLLOWING,
+        .compareDocumentPosition(locations) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
-    expect(screen.queryByTestId("centre-map")).not.toBeInTheDocument();
-    await userEvent.click(
-      screen.getByRole("button", { name: "Show delivery connection map" }),
-    );
-    await screen.findByTestId("centre-map");
-    await userEvent.click(
-      screen.getByRole("button", { name: "Line available" }),
+    await userEvent.selectOptions(
+      screen.getByLabelText("Selected delivery"),
+      "available",
     );
     expect(
-      screen.getByRole("button", { name: "Select delivery available for map" }),
+      screen.getByRole("button", {
+        name: "Select delivery available for locations",
+      }),
     ).toHaveAttribute("aria-pressed", "true");
-    await userEvent.click(screen.getByRole("button", { name: "Hide map" }));
-    expect(screen.queryByTestId("centre-map")).not.toBeInTheDocument();
+    expect(locations.querySelector("canvas, svg, .wb-map")).toBeNull();
   });
-  it("retains synthetic warnings, approved demo tiles and fallback after tile failure", async () => {
+  it("retains synthetic warnings and blocks external directions", async () => {
     route("/centre/deliveries");
     await screen.findByRole("list", { name: "Delivery records" });
-    await userEvent.click(
-      screen.getByRole("button", { name: "Show delivery connection map" }),
-    );
-    await waitFor(() =>
-      expect(screen.getByTestId("centre-map")).toHaveAttribute(
-        "data-tiles",
-        "true",
-      ),
-    );
     expect(
-      screen.getByText(/Demo locations are illustrative/),
-    ).toBeInTheDocument();
+      screen.getAllByText(/Demo location: external directions are disabled/)
+        .length,
+    ).toBeGreaterThan(0);
     expect(
       screen.queryByRole("link", { name: /Directions/ }),
     ).not.toBeInTheDocument();
-    await userEvent.click(
-      screen.getByRole("button", { name: "Simulate tile failure" }),
-    );
-    expect(await screen.findByText(/Mapbox unavailable/)).toBeVisible();
+    expect(document.querySelector("canvas, .wb-map")).toBeNull();
   });
   it.each(["private", "duplicate"])(
     "blocks external basemaps for %s operational snapshots",
@@ -683,13 +653,7 @@ describe("centre quantities and connection privacy", () => {
       if (mode === "private") rows = [rows[1]!];
       route("/centre/deliveries");
       await screen.findByRole("list", { name: "Delivery records" });
-      await userEvent.click(
-        screen.getByRole("button", { name: "Show delivery connection map" }),
-      );
-      expect(await screen.findByTestId("centre-map")).toHaveAttribute(
-        "data-tiles",
-        "false",
-      );
+      expect(document.querySelector("canvas, .wb-map")).toBeNull();
       expect(gets.some((u) => u.pathname === "/map-config.json")).toBe(false);
     },
   );
@@ -700,7 +664,7 @@ describe("centre quantities and connection privacy", () => {
     expect(
       within(list).getByRole("link", { name: "View delivery" }),
     ).toHaveAttribute("href", "/centre/deliveries/assigned");
-    expect(screen.getByText(/Coordinates unavailable/)).toBeVisible();
+    expect(screen.getAllByText(/Coordinates unavailable/)).toHaveLength(2);
     expect(
       screen.queryByRole("button", { name: "Show delivery connection map" }),
     ).not.toBeInTheDocument();

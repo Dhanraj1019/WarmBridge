@@ -15,9 +15,9 @@ import { Button } from "../../components/ui/Button";
 import { useGetDeliveriesQuery } from "../deliveries/api";
 import { deliveryError } from "../deliveries/contracts";
 import { useGetDonationsQuery } from "../donations/api";
-import { useGetOrganizationsQuery } from "../maps/api";
+import { useGetOrganizationsQuery } from "../locations/api";
 import { CentreDeliveryCard } from "./CentreDeliveryCard";
-import { CentreConnectionMap } from "./CentreConnectionMap";
+import { CentreDeliveryLocations } from "./CentreDeliveryLocations";
 import "./centre.css";
 const queryOptions = { refetchOnFocus: true, refetchOnReconnect: true };
 const actions = [
@@ -275,7 +275,7 @@ export function CentreOverview() {
         )}
       </section>
       {!pickups.isFetching && !pickups.isError && (
-        <CentreConnectionMap
+        <CentreDeliveryLocations
           rows={rows}
           selected={selected}
           onSelect={setSelected}

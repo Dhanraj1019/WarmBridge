@@ -1,7 +1,11 @@
+import {
+  organizationScope,
+  userScope,
+} from "../repositories/lifecycle.repository.js";
 import { getEnvironment } from "../config/env.js";
 import { getDelivery } from "../repositories/delivery.repository.js";
 import {
-  getProfileBySub,
+  getActorProfile,
   prepareActorCheck,
 } from "../repositories/profile.repository.js";
 import {
@@ -110,7 +114,7 @@ export async function transitionDelivery(
     ),
   };
   const authorize = async () => {
-    const profile = await getProfileBySub(actor.userId);
+    const profile = await getActorProfile(actor);
     if (
       !profile ||
       !profile.active ||
@@ -268,60 +272,73 @@ export async function transitionDelivery(
       ),
       data = toDeliveryDto(transition.next);
     try {
-      await commitTransaction([
-        prepareActorCheck(profile),
-        activeOrganizationCheck(centre, "CENTRE", action !== "release"),
-        activeOrganizationCheck(shelter, "SHELTER", action !== "release"),
-        transition.item,
-        ...(inventory
-          ? [
-              prepareTransportStock(
-                inventory,
-                delivery.quantity,
-                action === "verify",
-                now,
-                typeof body.actualQuantity === "number"
-                  ? body.actualQuantity
-                  : delivery.quantity,
-              ),
-            ]
-          : []),
-        ...(requirement
-          ? [
-              prepareVerifiedRequirement(
-                requirement,
-                delivery.quantity,
-                now,
-                typeof body.actualQuantity === "number"
-                  ? body.actualQuantity
-                  : delivery.quantity,
-              ),
-            ]
-          : []),
-        prepareDeliveryAudit(
-          actor,
-          id,
-          requestId,
-          now,
-          {
-            centreId: delivery.centreId,
-            shelterId: delivery.shelterId,
-            requirementId: delivery.requirementId,
-            category: delivery.category,
-            quantity: delivery.quantity,
-            ...(action === "verify" && typeof body.actualQuantity === "number"
-              ? {
-                  actualReceivedQty: body.actualQuantity,
-                  missingQty: delivery.quantity - body.actualQuantity,
-                }
-              : {}),
-            fromState: delivery.state,
-            toState: transition.next.state,
-          },
-          auditActions[action],
-        ),
-        prepareIdempotencyResult(scope, data, now, 200),
-      ]);
+      await commitTransaction(
+        [
+          prepareActorCheck(profile, actor),
+          activeOrganizationCheck(centre, "CENTRE", action !== "release"),
+          activeOrganizationCheck(shelter, "SHELTER", action !== "release"),
+          transition.item,
+          ...(inventory
+            ? [
+                prepareTransportStock(
+                  inventory,
+                  delivery.quantity,
+                  action === "verify",
+                  now,
+                  typeof body.actualQuantity === "number"
+                    ? body.actualQuantity
+                    : delivery.quantity,
+                ),
+              ]
+            : []),
+          ...(requirement
+            ? [
+                prepareVerifiedRequirement(
+                  requirement,
+                  delivery.quantity,
+                  now,
+                  typeof body.actualQuantity === "number"
+                    ? body.actualQuantity
+                    : delivery.quantity,
+                ),
+              ]
+            : []),
+          prepareDeliveryAudit(
+            actor,
+            id,
+            requestId,
+            now,
+            {
+              centreId: delivery.centreId,
+              shelterId: delivery.shelterId,
+              requirementId: delivery.requirementId,
+              category: delivery.category,
+              quantity: delivery.quantity,
+              ...(action === "verify" && typeof body.actualQuantity === "number"
+                ? {
+                    actualReceivedQty: body.actualQuantity,
+                    missingQty: delivery.quantity - body.actualQuantity,
+                  }
+                : {}),
+              fromState: delivery.state,
+              toState: transition.next.state,
+            },
+            auditActions[action],
+          ),
+          prepareIdempotencyResult(scope, data, now, 200),
+        ],
+        {
+          scopes: [
+            organizationScope(delivery.centreId),
+            organizationScope(delivery.shelterId),
+            ...(action === "claim"
+              ? [userScope(actor.userId)]
+              : delivery.volunteerId
+                ? [userScope(delivery.volunteerId)]
+                : []),
+          ],
+        },
+      );
       return { statusCode: 200, data };
     } catch (error) {
       const fresh = await authorize();

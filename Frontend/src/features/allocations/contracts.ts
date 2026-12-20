@@ -1,4 +1,4 @@
-import { locationSchema } from "../maps/location";
+import { locationSchema } from "../locations/location";
 import { z } from "zod";
 import { categories, categoryUnits } from "../donations/contracts";
 import { urgencies } from "../requirements/contracts";

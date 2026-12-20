@@ -1,0 +1,16 @@
+{
+  "filesChecked": 1665,
+  "changed": [
+    "Frontend/src/features/management/ManagementPanels.tsx",
+    "Frontend/src/features/management/api.ts",
+    "Frontend/src/features/management/contracts.ts",
+    "Frontend/src/features/management/useSubmission.ts",
+    "Frontend/src/pages/AdminOrganizationsPage.tsx",
+    "Frontend/src/pages/AdminVolunteersPage.tsx",
+    "docs/MILESTONE_13_2_TODO.md"
+  ],
+  "removed": [],
+  "backendChanged": [],
+  "allocationTestUnchanged": true,
+  "dependenciesUnchanged": true
+}

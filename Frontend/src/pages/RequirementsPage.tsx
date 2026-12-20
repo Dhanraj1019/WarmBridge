@@ -21,6 +21,8 @@ import { buttonStyles } from "../components/ui/buttonStyles";
 import { Card } from "../components/ui/Card";
 import { Label } from "../components/ui/Label";
 import { Select } from "../components/ui/Select";
+import { AdminRequirementCard } from "../features/requirements/AdminRequirementCard";
+import "../features/requirements/admin-requirements.css";
 export default function RequirementsPage() {
   const profile = useAppSelector((state) => state.session.profile)!;
   const admin = profile.role === "ADMIN";
@@ -28,7 +30,7 @@ export default function RequirementsPage() {
   const [cursors, setCursors] = useState<string[]>([]);
   const query = useGetRequirementsQuery({ ...filters, cursor: cursors.at(-1) });
   return (
-    <PageEntrance>
+    <PageEntrance className={admin ? "admin-requirements-page" : undefined}>
       <div className="flex flex-wrap items-start justify-between gap-4">
         <PageHeader
           title={admin ? "Campaign requirements" : "Shelter requirements"}
@@ -92,7 +94,10 @@ export default function RequirementsPage() {
           </Select>
         </div>
       </div>
-      <div className="mt-6 space-y-4" aria-busy={query.isFetching}>
+      <div
+        className={admin ? "ar-list" : "mt-6 space-y-4"}
+        aria-busy={query.isFetching}
+      >
         {query.isFetching ? (
           <RequirementLoading />
         ) : query.isError ? (
@@ -107,13 +112,21 @@ export default function RequirementsPage() {
           </Card>
         ) : (
           <>
-            {query.currentData?.data.map((row) => (
-              <RequirementSummary
-                key={row.id}
-                requirement={row}
-                admin={admin}
-              />
-            ))}
+            {admin
+              ? !!query.currentData?.data.length && (
+                  <div className="ar-grid">
+                    {query.currentData?.data.map((row) => (
+                      <AdminRequirementCard key={row.id} requirement={row} />
+                    ))}
+                  </div>
+                )
+              : query.currentData?.data.map((row) => (
+                  <RequirementSummary
+                    key={row.id}
+                    requirement={row}
+                    admin={admin}
+                  />
+                ))}
             {!query.currentData?.data.length && (
               <Card>
                 <h2 className="font-semibold">No requirements on this page</h2>
@@ -124,7 +137,9 @@ export default function RequirementsPage() {
                 </p>
               </Card>
             )}
-            <div className="flex flex-wrap gap-3">
+            <div
+              className={`flex flex-wrap gap-3${admin ? " ar-pagination" : ""}`}
+            >
               <Button
                 variant="secondary"
                 disabled={!cursors.length}

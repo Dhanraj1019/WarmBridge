@@ -1,4 +1,4 @@
-/** Real map renderer and application pages; all business responses below are synthetic, local and read-only. */
+/** Application pages without map rendering; all business responses below are synthetic, local and read-only. */
 import { createRoot } from "react-dom/client";
 import { Provider } from "react-redux";
 import { MemoryRouter } from "react-router-dom";

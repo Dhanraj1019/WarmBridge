@@ -1,0 +1,2261 @@
+
+> frontend@0.0.0 test
+> vitest run --maxWorkers=1 --reporter=default --reporter=json --outputFile=..\docs\admin-organization-frontend\frontend-regression.json
+
+
+ RUN  v5.1.2 C:/Users/dhanraj/OneDrive/Desktop/WarmBridge/Frontend
+
+ ❯ tests/deliveries.test.tsx (37 tests | 5 failed) 16924ms
+   ❯ role-specific delivery workspace (23)
+     × renders real available tasks and volunteer navigation without automatic claims 1308ms
+     ✓ blocks DONOR from volunteer routes 377ms
+     ✓ blocks CENTRE_MANAGER from volunteer routes 66ms
+     ✓ blocks SHELTER_MANAGER from volunteer routes 80ms
+     ✓ blocks ADMIN from volunteer routes 120ms
+     ✓ requires explicit claim review and submits only expectedVersion with a persistent key 1132ms
+     ✓ handles another volunteer's winning claim by refreshing the task and available listing 451ms
+     ✓ prevents duplicate claim clicks while pending 326ms
+     ✓ preserves exact key/body and reviewed data during uncertain retry even when a focus refresh loses access 393ms
+     ✓ releases only before pickup and preserves reservation messaging 295ms
+     ✓ centre manager counts, reviews and explicitly confirms pickup into transit 698ms
+     ✓ volunteer submits arrival without reporting verified fulfillment 423ms
+     ✓ shelter verifies physical receipt and refreshes requirement fulfillment from the server 855ms
+     ✓ requires an observation for partial physical receipt and makes no write 407ms
+     ✓ handles a stale verification rejection without optimistic stock or fulfillment changes 543ms
+     ✓ scope guards hide another shelter's verification action 116ms
+     ✓ filters personal history and preserves empty-page continuation 434ms
+     ✓ renders independent loading, error, retry and empty delivery states 192ms
+     × admin history reflects assigned/verified states and only available unclaimed tasks expose cancellation 1110ms
+     ✓ shows the scoped delivery workspace for CENTRE_MANAGER without caller-supplied organization filters 276ms
+     ✓ shows the scoped delivery workspace for SHELTER_MANAGER without caller-supplied organization filters 288ms
+     ✓ keeps administrator delivery detail read-only 123ms
+     ✓ refreshes subscribed delivery lists, details and requirement fulfillment after verification 176ms
+   ❯ M12.1 actual shelter receipt (9)
+     × reviews and confirms explicit actual receipt 46 without optimistic fulfillment 961ms
+     × reviews and confirms explicit actual receipt 0 without optimistic fulfillment 931ms
+     ✓ rejects empty or invalid actual quantity  185ms
+     ✓ rejects empty or invalid actual quantity -1 268ms
+     ✓ rejects empty or invalid actual quantity 1.5 299ms
+     ✓ rejects empty or invalid actual quantity 51 319ms
+     ✓ rejects whitespace observations 315ms
+     ✓ shows legacy verified receipt without applying fallback to an in-progress delivery 2ms
+     ✓ validates legacy and new inventory conservation with safe counters 5ms
+   ❯ M12.1 administrator review and stock presentation (5)
+     × filters pending/resolved cases with bounded requests and review links 1140ms
+     ✓ requires meaningful notes, reviews explicit write-off, invalidates inventory and preserves fulfillment 1168ms
+     ✓ preserves key and notes on uncertain write-off retry and prevents duplicate requests 926ms
+     ✓ shows seven inventory counters for ADMIN 98ms
+     ✓ shows seven inventory counters for CENTRE_MANAGER 109ms
+ ❯ tests/requirements.test.tsx (32 tests | 2 failed) 21675ms
+   ❯ shelter requirement creation (7)
+     × offers existing shelter navigation and assigned shelter without organization selection 1254ms
+     ✓ validates target 0 before review 711ms
+     ✓ validates target -1 before review 477ms
+     ✓ validates target 1.5 before review 443ms
+     ✓ validates target 1001 before review 402ms
+     × requires review, creates strict payload and displays only confirmed server values 1367ms
+     ✓ blocks duplicate creation and retains key/body after an uncertain response 1212ms
+   ✓ scoped list, detail and admin read-only workspace (10)
+     ✓ shows quantities, units and delivery distinction on list and details 322ms
+     ✓ shows overcommitment while preserving historical commitments 121ms
+     ✓ continues filtered-empty pages and clears cursor on category/status changes 413ms
+     ✓ renders a loading skeleton then an empty page 172ms
+     ✓ offers retry after a read failure 253ms
+     ✓ has admin requirements navigation with no create/edit/withdraw controls 482ms
+     ✓ blocks DONOR from shelter create route 74ms
+     ✓ blocks CENTRE_MANAGER from shelter create route 63ms
+     ✓ blocks VOLUNTEER from shelter create route 58ms
+     ✓ blocks ADMIN from shelter create route 56ms
+   ✓ dynamic editing and conflict recovery (9)
+     ✓ rejects an unrepresentable overcommitment preview without crashing or submitting 250ms
+     ✓ previews original/proposed target and submits only changed fields with expectedVersion 623ms
+     ✓ requires explicit withdrawal confirmation and preserves delivered/allocated quantities 473ms
+     ✓ supports urgency-only changes without resending protected fields 478ms
+     ✓ supports reason-only changes without resending protected fields 879ms
+     ✓ does not submit an unchanged edit 183ms
+     ✓ reopens a withdrawn requirement from the authoritative response 1195ms
+     ✓ refreshes stale details, discards the stale precondition and requires another deliberate review 2762ms
+     ✓ preserves the exact update key and body after a lost response 1526ms
+   ✓ cache and authorization boundary regressions (6)
+     ✓ fails closed if a forbidden action reveals a different cached account identity 1940ms
+     ✓ invalidates subscribed requirement list/detail after create and update 92ms
+     ✓ keeps a valid identity after business 403 and never retries the forbidden mutation 1920ms
+     ✓ fails closed when the authoritative identity is actually inactive 1364ms
+     ✓ does not turn resource 404 into an authentication failure 99ms
+     ✓ rejects inconsistent requirement DTOs instead of displaying fabricated quantities 3ms
+ ❯ tests/receipts.test.tsx (30 tests | 1 failed) 12334ms
+   ✓ centre workspace and receipt confirmation (11)
+     ✓ lists pending centre donations and performs one reference lookup 2204ms
+     ✓ rejects invalid actual count 0 before any mutation 362ms
+     ✓ rejects invalid actual count -1 before any mutation 341ms
+     ✓ rejects invalid actual count 1.5 before any mutation 381ms
+     ✓ rejects invalid actual count 11 before any mutation 425ms
+     ✓ shows partial difference, requires physical confirmation and sends the reviewed version and count 716ms
+     ✓ blocks duplicate submission while the original request is pending 773ms
+     ✓ retains exact receipt key/body and locks editing after an uncertain response 626ms
+     ✓ refreshes a STALE_VERSION conflict and never silently sends a new receipt 623ms
+     ✓ refreshes a INVALID_TRANSITION conflict and never silently sends a new receipt 580ms
+     ✓ leaves received and cancelled donations immutable 143ms
+   ✓ walk-in receipt (3)
+     ✓ uses profile centre, requires physical review and sends only category, quantity and condition 636ms
+     ✓ validates missing category/condition and zero quantity 219ms
+     ✓ retries an uncertain walk-in with the same key and no duplicate creation 672ms
+   ✓ donor cancellation and receipt history (4)
+     ✓ retains the cancellation key and version after an uncertain response 379ms
+     ✓ confirms cancellation, sends only expected version and displays the resulting terminal state 270ms
+     ✓ refreshes history on cancellation and never cancels a received pledge 214ms
+     ✓ refreshes a donor cancellation that loses to physical receipt 349ms
+   ❯ inventory projection, pagination, read-only admin and cache tags (12)
+     ✓ keeps an authorized admin signed in when a centre filter does not exist 795ms
+     × renders actual counters with responsive card grids and no stock editing controls 165ms
+     ✓ allows admin centre/category filters while retaining read-only actions 565ms
+     ✓ continues a filtered empty page, navigates back, and clears the cursor on filter changes 351ms
+     ✓ shows inventory errors and allows a deliberate retry 138ms
+     ✓ blocks DONOR from centre operations 45ms
+     ✓ blocks SHELTER_MANAGER from centre operations 55ms
+     ✓ blocks VOLUNTEER from centre operations 65ms
+     ✓ blocks ADMIN from centre operations 76ms
+     ✓ invalidates subscribed donations and inventory after receipt/walk-in, only donations after cancellation 37ms
+     ✓ rejects malformed, negative or nonconserving server inventory 2ms
+     ✓ offers all five centre destinations through the existing shell 115ms
+ ❯ tests/donations.test.tsx (15 tests | 3 failed) 8162ms
+   ❯ public directory and donor navigation (4)
+     × loads public centres without Cognito or bearer headers and labels synthetic locations 365ms
+     ✓ shows a loading state then handles an empty directory 402ms
+     ✓ offers retry after a directory error 237ms
+     ✓ offers all three donor destinations and blocks another role from the form 75ms
+   ❯ pledge review, commit and uncertain retries (5)
+     ✓ validates required fields and quantity before any mutation 316ms
+     × requires review, sends the strict payload once, then shows committed reference and drop-off instructions 771ms
+     ✓ prevents repeated pending submissions and never reports early success 734ms
+     ✓ reuses the exact key and payload after a lost response and requires explicit editing for a new action 1059ms
+     ✓ creates a new key only after the changed pledge is reviewed again 1208ms
+   ❯ history, detail and cache (6)
+     × retries a failed detail read without implying that a new pledge was submitted 322ms
+     ✓ renders history quantities, status, centre and donation detail 689ms
+     ✓ shows empty history without invented statistics 995ms
+     ✓ continues through a filtered-empty page and sends documented filters 785ms
+     ✓ shows safe inaccessible-detail and history-error states with retry 150ms
+     ✓ invalidates donation lists only after successful creation and clears protected cache on logout 45ms
+ ✓ tests/registration.test.tsx (24 tests) 33943ms
+   ✓ donor signup (9)
+     ✓ validates required fields and password confirmation accessibly 3114ms
+     ✓ submits only standard attributes and waits for email verification without authenticating 3572ms
+     ✓ prevents repeat SDK submissions while signup is pending 3075ms
+     ✓ sanitizes signup failure NetworkError 2286ms
+     ✓ sanitizes signup failure UsernameExistsException 1906ms
+     ✓ sanitizes signup failure CodeDeliveryFailureException 1905ms
+     ✓ sanitizes signup failure LimitExceededException 3037ms
+     ✓ uses functional signup navigation from the existing login 438ms
+   ✓ email confirmation and resend (15)
+     ✓ completes signup, confirmation and existing access-token login before the donor redirect 3882ms
+     ✓ confirms the code and returns to the existing login without persisting it 671ms
+     ✓ supports direct or refreshed verification navigation by accepting the email again 1472ms
+     ✓ handles CodeMismatchException without claiming account access 799ms
+     ✓ handles ExpiredCodeException without claiming account access 1018ms
+     ✓ handles NotAuthorizedException without claiming account access 781ms
+     ✓ handles NetworkError without claiming account access 468ms
+     ✓ handles UnexpectedLambdaException without claiming account access 409ms
+     ✓ does not redirect an incomplete confirmation to success 611ms
+     ✓ resends only on request and enforces the UX cooldown 730ms
+     ✓ handles resend LimitExceededException safely 431ms
+     ✓ handles resend NetworkError safely 410ms
+     ✓ routes an unconfirmed existing login to verification: next-step 1423ms
+     ✓ routes an unconfirmed existing login to verification: exception 1215ms
+ ✓ tests/allocations.test.tsx (29 tests) 38293ms
+   ✓ admin allocation workspace (28)
+     ✓ shows real bounded supply/demand, history and explicit preview generation 1776ms
+     ✓ preserves preview, reference drafts, applied filters, pagination and selection across keyboard tabs without new writes 4430ms
+     ✓ breaks summary quantities down by category instead of combining incompatible units 998ms
+     ✓ keeps unavailable quantities distinct from a recorded zero and long references collapsed 560ms
+     ✓ generates filtered read-only proposals with distance labels, reasons and unmet demand 1134ms
+     ✓ does not treat zero known distance as unavailable 875ms
+     ✓ shows an empty plan without inventing matches 885ms
+     ✓ shows planner-limit error with no partial results 990ms
+     ✓ renders loading then an error and allows explicit retry 1869ms
+     ✓ clears generated proposals on category change 1433ms
+     ✓ requires individual review and sends only the exact approved confirmation body 2151ms
+     ✓ prevents duplicate submissions while confirmation is pending 1639ms
+     ✓ retains the exact body and key across an uncertain confirmation retry 2350ms
+     ✓ clears the entire preview on STALE_VERSION and requires explicit replanning 3707ms
+     ✓ clears the entire preview on INSUFFICIENT_STOCK and requires explicit replanning 2204ms
+     ✓ clears the entire preview on REQUIREMENT_CHANGED and requires explicit replanning 1877ms
+     ✓ lists actual states and exposes cancellation only for available unclaimed tasks 666ms
+     ✓ confirms cancellation, sends only expectedVersion, refreshes all data and clears proposals 1981ms
+     ✓ cancellation conflict refreshes data without releasing locally or automatically replanning 1559ms
+     ✓ uses documented history filters and pagination and resets cursor when filters change 2354ms
+     ✓ handles empty filtered history with continuation 432ms
+     ✓ shows supply, demand and history errors independently and supports retry 663ms
+     ✓ manual refresh clears stale previews and performs no mutation 1147ms
+ ✓ tests/management.test.tsx (18 tests) 8203ms
+   ✓ creates a protected manual shelter with valid zero coordinates and no provider requests 2047ms
+   ✓ retains the idempotency key after an uncertain write 508ms
+   ✓ retains an edited draft and submission key after an uncertain update 500ms
+   ✓ shows the actual legacy classification and submits only the active organization's name 397ms
+   ✓ creates only a volunteer role from the volunteer form and navigates to durable status 417ms
+   ✓ binds manager invitations to the organization and shows no activation controls 471ms
+   ✓ exposes accepted operations even before any member profile exists 531ms
+   ✓ keeps protected location data unchanged during a name-only inactive edit 516ms
+   ✓ requires explicit public disclosure consent before submitting manual coordinates 488ms
+   ✓ provisions only a centre manager from a collection centre and explains inactive limits 476ms
+   ✓ continues a filtered-empty volunteer page using the server cursor 418ms
+   ✓ preserves volunteer drafts and retry keys and reports only confirmed profile success 312ms
+ ✓ tests/shelter-workspace.test.tsx (41 tests) 9857ms
+   ✓ shelter overview (11)
+     ✓ shows its own shelter, bounded page counts and verification-only queue 1447ms
+     ✓ offers only existing navigation and review links without inline verification 524ms
+     ✓ shows at most three open requirements ordered critical, high, normal 367ms
+     ✓ does not confuse a sparse verification page with an empty delivery history 338ms
+     ✓ retries requirements, delivery summaries and verification queue failures 500ms
+   ✓ shelter incoming delivery workspace (9)
+     ✓ defaults to awaiting verification and groups other lifecycle states on the current page 838ms
+     ✓ supports keyboard tab navigation without fetching or writing 500ms
+     ✓ preserves category/state filters and pagination through empty responses 628ms
+     ✓ refreshes and clears a selected delivery that leaves the current scope 643ms
+     ✓ has loading/error/retry states 384ms
+   ✓ shelter receipt accuracy and authorization (21)
+     ✓ places location details after pagination and synchronizes record selection 301ms
+ ✓ tests/centre-workspace.test.tsx (37 tests) 9827ms
+   ✓ collection centre overview (6)
+     ✓ shows own organization, scoped counts and only assigned pickups 1647ms
+     ✓ links the four existing workflows and delivery details without pickup mutations 565ms
+     ✓ retries independent summary and pickup errors 463ms
+   ✓ collection centre outgoing deliveries (10)
+     ✓ groups actual lifecycle states on this page and keeps terminal records accessible 714ms
+     ✓ supports arrow-key, Home and End tab navigation without fetching or writing 521ms
+     ✓ preserves server filters, cursors and refresh through an empty page 752ms
+     ✓ clears removed map selections before a record returns 612ms
+     ✓ has loading and retry states without stale records 328ms
+   ✓ centre quantities and connection privacy (21)
+     ✓ places location details after pagination and synchronizes record selection 367ms
+     ✓ retains synthetic warnings and blocks external directions 317ms
+ ✓ tests/volunteer-workspace.test.tsx (29 tests) 7029ms
+   ✓ volunteer overview (4)
+     ✓ personalizes the overview and counts its bounded page while displaying only active delivery cards 1094ms
+     ✓ shows page-scoped empty guidance and existing task/history navigation 345ms
+     ✓ never substitutes zero metrics while loading or after an error, and retries 422ms
+     ✓ removes the history section without leaving a container or losing history navigation and map data 357ms
+   ✓ My deliveries views and existing server queries (4)
+     ✓ defaults to Active and keeps historical, cancelled and other supported records accessible 492ms
+     ✓ preserves filter-bound continuation tokens across views and resets them when a filter changes 867ms
+     ✓ supports keyboard tabs and navigates to the existing detail route 303ms
+   ✓ volunteer map and quantities (5)
+     ✓ prioritizes active work and synchronizes location selection across views 416ms
+   ✓ volunteer refresh, fallback and navigation regressions (5)
+     ✓ drops selection when refresh removes a record from authorized results 503ms
+     ✓ uses the existing detail navigation without performing a transition 329ms
+ ✓ tests/donor-workspace.test.tsx (16 tests) 7520ms
+   ✓ donor workspace refinement (16)
+     ✓ shows page-scoped counts, pending receipt and existing detail navigation 1888ms
+     ✓ shows recorded receipt 0 and an accurate difference 349ms
+     ✓ shows recorded receipt 60 and an accurate difference 482ms
+     ✓ shows recorded receipt 61 and an accurate difference 417ms
+     ✓ refreshes and preserves server filters, page size and empty-page cursors 1179ms
+     ✓ has honest loading and retry states at /donor/donations 657ms
+     ✓ has honest loading and retry states at /donor/collection-centres 448ms
+     ✓ passes the chosen centre to the existing donation form without a mutation 505ms
+     ✓ preserves a continuation token on an empty centre page 436ms
+stderr | tests/auth.test.tsx > forms, routing and navigation > redirects CENTRE_MANAGER to its own workspace
+An unhandled error occurred processing a request for the endpoint "getDeliveries".
+In the case of an unhandled error, no tags will be "provided" or "invalidated". ZodError: [
+  {
+    "expected": "array",
+    "code": "invalid_type",
+    "path": [
+      "data"
+    ],
+    "message": "Invalid input: expected array, received object"
+  },
+  {
+    "expected": "object",
+    "code": "invalid_type",
+    "path": [
+      "meta"
+    ],
+    "message": "Invalid input: expected object, received undefined"
+  }
+]
+    at transformResponse (C:/Users/dhanraj/OneDrive/Desktop/WarmBridge/Frontend/src/features/deliveries/api.ts:49:70)
+    at executeRequest (file:///C:/Users/dhanraj/OneDrive/Desktop/WarmBridge/Frontend/node_modules/@reduxjs/toolkit/dist/query/rtk-query.modern.mjs:1082:37)
+    at async executeEndpoint (file:///C:/Users/dhanraj/OneDrive/Desktop/WarmBridge/Frontend/node_modules/@reduxjs/toolkit/dist/query/rtk-query.modern.mjs:1117:35)
+    at async file:///C:/Users/dhanraj/OneDrive/Desktop/WarmBridge/Frontend/node_modules/@reduxjs/toolkit/dist/redux-toolkit.modern.mjs:774:21
+An unhandled error occurred processing a request for the endpoint "getDeliveries".
+In the case of an unhandled error, no tags will be "provided" or "invalidated". ZodError: [
+  {
+    "expected": "array",
+    "code": "invalid_type",
+    "path": [
+      "data"
+    ],
+    "message": "Invalid input: expected array, received object"
+  },
+  {
+    "expected": "object",
+    "code": "invalid_type",
+    "path": [
+      "meta"
+    ],
+    "message": "Invalid input: expected object, received undefined"
+  }
+]
+    at transformResponse (C:/Users/dhanraj/OneDrive/Desktop/WarmBridge/Frontend/src/features/deliveries/api.ts:49:70)
+    at executeRequest (file:///C:/Users/dhanraj/OneDrive/Desktop/WarmBridge/Frontend/node_modules/@reduxjs/toolkit/dist/query/rtk-query.modern.mjs:1082:37)
+    at async executeEndpoint (file:///C:/Users/dhanraj/OneDrive/Desktop/WarmBridge/Frontend/node_modules/@reduxjs/toolkit/dist/query/rtk-query.modern.mjs:1117:35)
+    at async file:///C:/Users/dhanraj/OneDrive/Desktop/WarmBridge/Frontend/node_modules/@reduxjs/toolkit/dist/redux-toolkit.modern.mjs:774:21
+An unhandled error occurred processing a request for the endpoint "getDonations".
+In the case of an unhandled error, no tags will be "provided" or "invalidated". ZodError: [
+  {
+    "expected": "array",
+    "code": "invalid_type",
+    "path": [
+      "data"
+    ],
+    "message": "Invalid input: expected array, received object"
+  },
+  {
+    "expected": "object",
+    "code": "invalid_type",
+    "path": [
+      "meta"
+    ],
+    "message": "Invalid input: expected object, received undefined"
+  }
+]
+    at transformResponse (C:/Users/dhanraj/OneDrive/Desktop/WarmBridge/Frontend/src/features/donations/api.ts:36:68)
+    at executeRequest (file:///C:/Users/dhanraj/OneDrive/Desktop/WarmBridge/Frontend/node_modules/@reduxjs/toolkit/dist/query/rtk-query.modern.mjs:1082:37)
+    at async executeEndpoint (file:///C:/Users/dhanraj/OneDrive/Desktop/WarmBridge/Frontend/node_modules/@reduxjs/toolkit/dist/query/rtk-query.modern.mjs:1117:35)
+    at async file:///C:/Users/dhanraj/OneDrive/Desktop/WarmBridge/Frontend/node_modules/@reduxjs/toolkit/dist/redux-toolkit.modern.mjs:774:21
+An unhandled error occurred processing a request for the endpoint "getOrganizations".
+In the case of an unhandled error, no tags will be "provided" or "invalidated". ZodError: [
+  {
+    "expected": "array",
+    "code": "invalid_type",
+    "path": [
+      "data"
+    ],
+    "message": "Invalid input: expected array, received object"
+  },
+  {
+    "expected": "object",
+    "code": "invalid_type",
+    "path": [
+      "meta"
+    ],
+    "message": "Invalid input: expected object, received undefined"
+  }
+]
+    at transformResponse (C:/Users/dhanraj/OneDrive/Desktop/WarmBridge/Frontend/src/features/locations/api.ts:24:53)
+    at executeRequest (file:///C:/Users/dhanraj/OneDrive/Desktop/WarmBridge/Frontend/node_modules/@reduxjs/toolkit/dist/query/rtk-query.modern.mjs:1082:37)
+    at async executeEndpoint (file:///C:/Users/dhanraj/OneDrive/Desktop/WarmBridge/Frontend/node_modules/@reduxjs/toolkit/dist/query/rtk-query.modern.mjs:1117:35)
+    at async file:///C:/Users/dhanraj/OneDrive/Desktop/WarmBridge/Frontend/node_modules/@reduxjs/toolkit/dist/redux-toolkit.modern.mjs:774:21
+
+stderr | tests/auth.test.tsx > forms, routing and navigation > redirects SHELTER_MANAGER to its own workspace
+An unhandled error occurred processing a request for the endpoint "getDeliveries".
+In the case of an unhandled error, no tags will be "provided" or "invalidated". ZodError: [
+  {
+    "expected": "array",
+    "code": "invalid_type",
+    "path": [
+      "data"
+    ],
+    "message": "Invalid input: expected array, received object"
+  },
+  {
+    "expected": "object",
+    "code": "invalid_type",
+    "path": [
+      "meta"
+    ],
+    "message": "Invalid input: expected object, received undefined"
+  }
+]
+    at transformResponse (C:/Users/dhanraj/OneDrive/Desktop/WarmBridge/Frontend/src/features/deliveries/api.ts:49:70)
+    at executeRequest (file:///C:/Users/dhanraj/OneDrive/Desktop/WarmBridge/Frontend/node_modules/@reduxjs/toolkit/dist/query/rtk-query.modern.mjs:1082:37)
+    at async executeEndpoint (file:///C:/Users/dhanraj/OneDrive/Desktop/WarmBridge/Frontend/node_modules/@reduxjs/toolkit/dist/query/rtk-query.modern.mjs:1117:35)
+    at async file:///C:/Users/dhanraj/OneDrive/Desktop/WarmBridge/Frontend/node_modules/@reduxjs/toolkit/dist/redux-toolkit.modern.mjs:774:21
+An unhandled error occurred processing a request for the endpoint "getDeliveries".
+In the case of an unhandled error, no tags will be "provided" or "invalidated". ZodError: [
+  {
+    "expected": "array",
+    "code": "invalid_type",
+    "path": [
+      "data"
+    ],
+    "message": "Invalid input: expected array, received object"
+  },
+  {
+    "expected": "object",
+    "code": "invalid_type",
+    "path": [
+      "meta"
+    ],
+    "message": "Invalid input: expected object, received undefined"
+  }
+]
+    at transformResponse (C:/Users/dhanraj/OneDrive/Desktop/WarmBridge/Frontend/src/features/deliveries/api.ts:49:70)
+    at executeRequest (file:///C:/Users/dhanraj/OneDrive/Desktop/WarmBridge/Frontend/node_modules/@reduxjs/toolkit/dist/query/rtk-query.modern.mjs:1082:37)
+    at async executeEndpoint (file:///C:/Users/dhanraj/OneDrive/Desktop/WarmBridge/Frontend/node_modules/@reduxjs/toolkit/dist/query/rtk-query.modern.mjs:1117:35)
+    at async file:///C:/Users/dhanraj/OneDrive/Desktop/WarmBridge/Frontend/node_modules/@reduxjs/toolkit/dist/redux-toolkit.modern.mjs:774:21
+An unhandled error occurred processing a request for the endpoint "getRequirements".
+In the case of an unhandled error, no tags will be "provided" or "invalidated". ZodError: [
+  {
+    "expected": "array",
+    "code": "invalid_type",
+    "path": [
+      "data"
+    ],
+    "message": "Invalid input: expected array, received object"
+  },
+  {
+    "expected": "object",
+    "code": "invalid_type",
+    "path": [
+      "meta"
+    ],
+    "message": "Invalid input: expected object, received undefined"
+  }
+]
+    at transformResponse (C:/Users/dhanraj/OneDrive/Desktop/WarmBridge/Frontend/src/features/requirements/api.ts:28:36)
+    at executeRequest (file:///C:/Users/dhanraj/OneDrive/Desktop/WarmBridge/Frontend/node_modules/@reduxjs/toolkit/dist/query/rtk-query.modern.mjs:1082:37)
+    at async executeEndpoint (file:///C:/Users/dhanraj/OneDrive/Desktop/WarmBridge/Frontend/node_modules/@reduxjs/toolkit/dist/query/rtk-query.modern.mjs:1117:35)
+    at async file:///C:/Users/dhanraj/OneDrive/Desktop/WarmBridge/Frontend/node_modules/@reduxjs/toolkit/dist/redux-toolkit.modern.mjs:774:21
+An unhandled error occurred processing a request for the endpoint "getOrganizations".
+In the case of an unhandled error, no tags will be "provided" or "invalidated". ZodError: [
+  {
+    "expected": "array",
+    "code": "invalid_type",
+    "path": [
+      "data"
+    ],
+    "message": "Invalid input: expected array, received object"
+  },
+  {
+    "expected": "object",
+    "code": "invalid_type",
+    "path": [
+      "meta"
+    ],
+    "message": "Invalid input: expected object, received undefined"
+  }
+]
+    at transformResponse (C:/Users/dhanraj/OneDrive/Desktop/WarmBridge/Frontend/src/features/locations/api.ts:24:53)
+    at executeRequest (file:///C:/Users/dhanraj/OneDrive/Desktop/WarmBridge/Frontend/node_modules/@reduxjs/toolkit/dist/query/rtk-query.modern.mjs:1082:37)
+    at async executeEndpoint (file:///C:/Users/dhanraj/OneDrive/Desktop/WarmBridge/Frontend/node_modules/@reduxjs/toolkit/dist/query/rtk-query.modern.mjs:1117:35)
+    at async file:///C:/Users/dhanraj/OneDrive/Desktop/WarmBridge/Frontend/node_modules/@reduxjs/toolkit/dist/redux-toolkit.modern.mjs:774:21
+
+stderr | tests/auth.test.tsx > forms, routing and navigation > redirects VOLUNTEER to its own workspace
+An unhandled error occurred processing a request for the endpoint "getDeliveries".
+In the case of an unhandled error, no tags will be "provided" or "invalidated". ZodError: [
+  {
+    "expected": "array",
+    "code": "invalid_type",
+    "path": [
+      "data"
+    ],
+    "message": "Invalid input: expected array, received object"
+  },
+  {
+    "expected": "object",
+    "code": "invalid_type",
+    "path": [
+      "meta"
+    ],
+    "message": "Invalid input: expected object, received undefined"
+  }
+]
+    at transformResponse (C:/Users/dhanraj/OneDrive/Desktop/WarmBridge/Frontend/src/features/deliveries/api.ts:49:70)
+    at executeRequest (file:///C:/Users/dhanraj/OneDrive/Desktop/WarmBridge/Frontend/node_modules/@reduxjs/toolkit/dist/query/rtk-query.modern.mjs:1082:37)
+    at async executeEndpoint (file:///C:/Users/dhanraj/OneDrive/Desktop/WarmBridge/Frontend/node_modules/@reduxjs/toolkit/dist/query/rtk-query.modern.mjs:1117:35)
+    at async file:///C:/Users/dhanraj/OneDrive/Desktop/WarmBridge/Frontend/node_modules/@reduxjs/toolkit/dist/redux-toolkit.modern.mjs:774:21
+
+ ✓ tests/auth.test.tsx (37 tests) 3670ms
+   ✓ forms, routing and navigation (10)
+     ✓ provides labels, validation, keyboard navigation and a password toggle 1324ms
+     ✓ submits an existing password without imposing creation complexity rules 829ms
+ ✓ tests/location-contracts.test.tsx (6 tests) 2002ms
+   ✓ authorized delivery location disclosure (3)
+     ✓ preserves minimized unassigned volunteer details without shelter coordinates/address 994ms
+     ✓ removes restricted location display and cached coordinates immediately after confirmed release 697ms
+ ✓ tests/location-rendering.test.tsx (8 tests) 876ms
+   ✓ provider-independent location presentation (8)
+     ✓ shows the authorized name/address and explicit external directions without a map 521ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/deliveries.test.tsx > role-specific delivery workspace > renders real available tasks and volunteer navigation without automatic claims
+TestingLibraryElementError: Unable to find an element with the text: Blankets · 40 blankets. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"min-h-svh bg-background lg:flex"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"flex h-16 items-center justify-between gap-4 border-b border-border bg-card px-4 sm:px-6 lg:hidden"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"inline-flex w-44 shrink-0 items-center rounded-md bg-card "[39m
+        [36m>[39m
+          [36m<img[39m
+            [33malt[39m=[32m"WarmBridge"[39m
+            [33mclass[39m=[32m"block h-auto w-full"[39m
+            [33mheight[39m=[32m"724"[39m
+            [33msrc[39m=[32m"/src/assets/full_logo.png"[39m
+            [33mwidth[39m=[32m"2172"[39m
+          [36m/>[39m
+        [36m</span>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"workspace-navigation"[39m
+          [33maria-expanded[39m=[32m"false"[39m
+          [33maria-label[39m=[32m"Open navigation"[39m
+          [33mclass[39m=[32m"inline-flex shrink-0 items-center justify-center gap-2 rounded-md border border-transparent text-sm/5 font-medium no-underline transition-colors duration-150 lg:h-10 disabled:cursor-not-allowed disabled:border-transparent disabled:bg-disabled-bg disabled:text-disabled-text [&_svg]:shrink-0 bg-transparent text-foreground hover:bg-secondary active:bg-muted size-12 px-0"[39m
+          [33mtitle[39m=[32m"Open navigation"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-menu"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M4 5h16"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M4 12h16"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M4 19h16"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</button>[39m
+      [36m</header>[39m
+      [36m<aside[39m
+        [33mclass[39m=[32m"flex-col bg-primary px-4 py-4 text-primary-foreground lg:fixed lg:inset-y-0 lg:left-0 lg:flex lg:w-60 lg:overflow-y-auto lg:py-6 lg:pl-[max(16px,env(safe-area-inset-left))] hidden"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"hidden lg:block"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"inline-flex w-44 shrink-0 items-center rounded-md bg-card px-2"[39m
+          [36m>[39m
+            [36m<img[39m
+              [33malt[39m=[32m"WarmBridge"[39m
+              [33mclass[39m=[32m"block h-auto w-full"[39m
+              [33mheight[39m=[32m"724"[39m
+              [33msrc[39m=[32m"/src/assets/full_logo.png"[39m
+              [33mwidth[39m=[32m"2172"[39m
+            [36m/>[39m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"mb-3 px-3 text-xs/4.5 text-sidebar-muted lg:mt-8"[39m
+        [36m>[39m
+          [0mVolunteer[0m
+        [36m</p>[39m
+        [36m<nav[39m
+          [33maria-label[39m=[32m"Volunteer navigation"[39m
+          [33mclass[39m=[32m"grid gap-1 [&_a]:flex [&_a]:min-h-12 [&_a]:items-center [&_a]:gap-3 [&_a]:rounded-md [&_a]:border-l-2 [&_a]:border-transparent [&_a]:px-3 [&_a]:py-3 [&_a]:text-sm/5 [&_a]:text-sidebar-muted [&_a]:no-underline [&_a]:transition-colors [&_a]:duration-150 [&_a:hover]:bg-primary-hover [&_a:hover]:text-primary-foreground [&_a:active]:bg-primary-active [&_a:focus-visible]:outline-primary-foreground [&_a[aria-current=page]]:border-accent [&_a[aria-current=page]]:bg-primary-hover [&_a[aria-current=page]]:text-primary-foreground"[39m
+          [33mid[39m=[32m"workspace-navigation"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m""[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/volunteer"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-layout-dashboard shrink-0"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"20"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"20"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"9"[39m
+                [33mrx[39m=[32m"1"[39m
+                [33mwidth[39m=[32m"7"[39m
+                [33mx[39m=[32m"3"[39m
+                [33my[39m=[32m"3"[39m
+              [36m/>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"5"[39m
+                [33mrx[39m=[32m"1"[39m
+                [33mwidth[39m=[32m"7"[39m
+                [33mx[39m=[32m"14"[39m
+                [33my[39m=[32m"3"[39m
+              [36m/>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"9"[39m
+                [33mrx[39m=[32m"1"[39m
+                [33mwidth[39m=[32m"7"[39m
+                [33mx[39m=[32m"14"[39m
+                [33my[39m=[32m"12"[39m
+              [36m/>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"5"[39m
+                [33mrx[39m=[32m"1"[39m
+                [33mwidth[39m=[32m"7"[39m
+                [33mx[39m=[32m"3"[39m
+                [33my[39m=[32m"16"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [0mOverview[0m
+          [36m</a>[39m
+          [36m<a[39m
+            [33maria-current[39m=[32m"page"[39m
+            [33mclass[39m=[32m"active"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/volunteer/tasks"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-package-check"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"20"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-line...
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"min-h-svh bg-background lg:flex"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"flex h-16 items-center justify-between gap-4 border-b border-border bg-card px-4 sm:px-6 lg:hidden"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"inline-flex w-44 shrink-0 items-center rounded-md bg-card "[39m
+        [36m>[39m
+          [36m<img[39m
+            [33malt[39m=[32m"WarmBridge"[39m
+            [33mclass[39m=[32m"block h-auto w-full"[39m
+            [33mheight[39m=[32m"724"[39m
+            [33msrc[39m=[32m"/src/assets/full_logo.png"[39m
+            [33mwidth[39m=[32m"2172"[39m
+          [36m/>[39m
+        [36m</span>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"workspace-navigation"[39m
+          [33maria-expanded[39m=[32m"false"[39m
+          [33maria-label[39m=[32m"Open navigation"[39m
+          [33mclass[39m=[32m"inline-flex shrink-0 items-center justify-center gap-2 rounded-md border border-transparent text-sm/5 font-medium no-underline transition-colors duration-150 lg:h-10 disabled:cursor-not-allowed disabled:border-transparent disabled:bg-disabled-bg disabled:text-disabled-text [&_svg]:shrink-0 bg-transparent text-foreground hover:bg-secondary active:bg-muted size-12 px-0"[39m
+          [33mtitle[39m=[32m"Open navigation"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-menu"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M4 5h16"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M4 12h16"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M4 19h16"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</button>[39m
+      [36m</header>[39m
+      [36m<aside[39m
+        [33mclass[39m=[32m"flex-col bg-primary px-4 py-4 text-primary-foreground lg:fixed lg:inset-y-0 lg:left-0 lg:flex lg:w-60 lg:overflow-y-auto lg:py-6 lg:pl-[max(16px,env(safe-area-inset-left))] hidden"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"hidden lg:block"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"inline-flex w-44 shrink-0 items-center rounded-md bg-card px-2"[39m
+          [36m>[39m
+            [36m<img[39m
+              [33malt[39m=[32m"WarmBridge"[39m
+              [33mclass[39m=[32m"block h-auto w-full"[39m
+              [33mheight[39m=[32m"724"[39m
+              [33msrc[39m=[32m"/src/assets/full_logo.png"[39m
+              [33mwidth[39m=[32m"2172"[39m
+            [36m/>[39m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"mb-3 px-3 text-xs/4.5 text-sidebar-muted lg:mt-8"[39m
+        [36m>[39m
+          [0mVolunteer[0m
+        [36m</p>[39m
+        [36m<nav[39m
+          [33maria-label[39m=[32m"Volunteer navigation"[39m
+          [33mclass[39m=[32m"grid gap-1 [&_a]:flex [&_a]:min-h-12 [&_a]:items-center [&_a]:gap-3 [&_a]:rounded-md [&_a]:border-l-2 [&_a]:border-transparent [&_a]:px-3 [&_a]:py-3 [&_a]:text-sm/5 [&_a]:text-sidebar-muted [&_a]:no-underline [&_a]:transition-colors [&_a]:duration-150 [&_a:hover]:bg-primary-hover [&_a:hover]:text-primary-foreground [&_a:active]:bg-primary-active [&_a:focus-visible]:outline-primary-foreground [&_a[aria-current=page]]:border-accent [&_a[aria-current=page]]:bg-primary-hover [&_a[aria-current=page]]:text-primary-foreground"[39m
+          [33mid[39m=[32m"workspace-navigation"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m""[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/volunteer"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-layout-dashboard shrink-0"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"20"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"20"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"9"[39m
+                [33mrx[39m=[32m"1"[39m
+                [33mwidth[39m=[32m"7"[39m
+                [33mx[39m=[32m"3"[39m
+                [33my[39m=[32m"3"[39m
+              [36m/>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"5"[39m
+                [33mrx[39m=[32m"1"[39m
+                [33mwidth[39m=[32m"7"[39m
+                [33mx[39m=[32m"14"[39m
+                [33my[39m=[32m"3"[39m
+              [36m/>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"9"[39m
+                [33mrx[39m=[32m"1"[39m
+                [33mwidth[39m=[32m"7"[39m
+                [33mx[39m=[32m"14"[39m
+                [33my[39m=[32m"12"[39m
+              [36m/>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"5"[39m
+                [33mrx[39m=[32m"1"[39m
+                [33mwidth[39m=[32m"7"[39m
+                [33mx[39m=[32m"3"[39m
+                [33my[39m=[32m"16"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [0mOverview[0m
+          [36m</a>[39m
+          [36m<a[39m
+            [33maria-current[39m=[32m"page"[39m
+            [33mclass[39m=[32m"active"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/volunteer/tasks"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-package-check"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"20"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-line...
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/deliveries.test.tsx:307:20
+    305|     routes();
+    306|     expect(
+    307|       await screen.findByText("Blankets · 40 blankets"),
+       |                    ^
+    308|     ).toBeInTheDocument();
+    309|     expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  tests/deliveries.test.tsx > role-specific delivery workspace > admin history reflects assigned/verified states and only available unclaimed tasks expose cancellation
+TestingLibraryElementError: Unable to find an element with the text: Delivery delivery-a. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"min-h-svh bg-background lg:flex"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"flex h-16 items-center justify-between gap-4 border-b border-border bg-card px-4 sm:px-6 lg:hidden"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"inline-flex w-44 shrink-0 items-center rounded-md bg-card "[39m
+        [36m>[39m
+          [36m<img[39m
+            [33malt[39m=[32m"WarmBridge"[39m
+            [33mclass[39m=[32m"block h-auto w-full"[39m
+            [33mheight[39m=[32m"724"[39m
+            [33msrc[39m=[32m"/src/assets/full_logo.png"[39m
+            [33mwidth[39m=[32m"2172"[39m
+          [36m/>[39m
+        [36m</span>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"workspace-navigation"[39m
+          [33maria-expanded[39m=[32m"false"[39m
+          [33maria-label[39m=[32m"Open navigation"[39m
+          [33mclass[39m=[32m"inline-flex shrink-0 items-center justify-center gap-2 rounded-md border border-transparent text-sm/5 font-medium no-underline transition-colors duration-150 lg:h-10 disabled:cursor-not-allowed disabled:border-transparent disabled:bg-disabled-bg disabled:text-disabled-text [&_svg]:shrink-0 bg-transparent text-foreground hover:bg-secondary active:bg-muted size-12 px-0"[39m
+          [33mtitle[39m=[32m"Open navigation"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-menu"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M4 5h16"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M4 12h16"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M4 19h16"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</button>[39m
+      [36m</header>[39m
+      [36m<aside[39m
+        [33mclass[39m=[32m"flex-col bg-primary px-4 py-4 text-primary-foreground lg:fixed lg:inset-y-0 lg:left-0 lg:flex lg:w-60 lg:overflow-y-auto lg:py-6 lg:pl-[max(16px,env(safe-area-inset-left))] hidden"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"hidden lg:block"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"inline-flex w-44 shrink-0 items-center rounded-md bg-card px-2"[39m
+          [36m>[39m
+            [36m<img[39m
+              [33malt[39m=[32m"WarmBridge"[39m
+              [33mclass[39m=[32m"block h-auto w-full"[39m
+              [33mheight[39m=[32m"724"[39m
+              [33msrc[39m=[32m"/src/assets/full_logo.png"[39m
+              [33mwidth[39m=[32m"2172"[39m
+            [36m/>[39m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"mb-3 px-3 text-xs/4.5 text-sidebar-muted lg:mt-8"[39m
+        [36m>[39m
+          [0mAdministrator[0m
+        [36m</p>[39m
+        [36m<nav[39m
+          [33maria-label[39m=[32m"Administrator navigation"[39m
+          [33mclass[39m=[32m"grid gap-1 [&_a]:flex [&_a]:min-h-12 [&_a]:items-center [&_a]:gap-3 [&_a]:rounded-md [&_a]:border-l-2 [&_a]:border-transparent [&_a]:px-3 [&_a]:py-3 [&_a]:text-sm/5 [&_a]:text-sidebar-muted [&_a]:no-underline [&_a]:transition-colors [&_a]:duration-150 [&_a:hover]:bg-primary-hover [&_a:hover]:text-primary-foreground [&_a:active]:bg-primary-active [&_a:focus-visible]:outline-primary-foreground [&_a[aria-current=page]]:border-accent [&_a[aria-current=page]]:bg-primary-hover [&_a[aria-current=page]]:text-primary-foreground"[39m
+          [33mid[39m=[32m"workspace-navigation"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m""[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/admin"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-layout-dashboard shrink-0"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"20"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"20"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"9"[39m
+                [33mrx[39m=[32m"1"[39m
+                [33mwidth[39m=[32m"7"[39m
+                [33mx[39m=[32m"3"[39m
+                [33my[39m=[32m"3"[39m
+              [36m/>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"5"[39m
+                [33mrx[39m=[32m"1"[39m
+                [33mwidth[39m=[32m"7"[39m
+                [33mx[39m=[32m"14"[39m
+                [33my[39m=[32m"3"[39m
+              [36m/>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"9"[39m
+                [33mrx[39m=[32m"1"[39m
+                [33mwidth[39m=[32m"7"[39m
+                [33mx[39m=[32m"14"[39m
+                [33my[39m=[32m"12"[39m
+              [36m/>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"5"[39m
+                [33mrx[39m=[32m"1"[39m
+                [33mwidth[39m=[32m"7"[39m
+                [33mx[39m=[32m"3"[39m
+                [33my[39m=[32m"16"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [0mOverview[0m
+          [36m</a>[39m
+          [36m<a[39m
+            [33maria-current[39m=[32m"page"[39m
+            [33mclass[39m=[32m"active"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/admin/allocations"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-list-checks"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"20"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-...
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"min-h-svh bg-background lg:flex"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"flex h-16 items-center justify-between gap-4 border-b border-border bg-card px-4 sm:px-6 lg:hidden"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"inline-flex w-44 shrink-0 items-center rounded-md bg-card "[39m
+        [36m>[39m
+          [36m<img[39m
+            [33malt[39m=[32m"WarmBridge"[39m
+            [33mclass[39m=[32m"block h-auto w-full"[39m
+            [33mheight[39m=[32m"724"[39m
+            [33msrc[39m=[32m"/src/assets/full_logo.png"[39m
+            [33mwidth[39m=[32m"2172"[39m
+          [36m/>[39m
+        [36m</span>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"workspace-navigation"[39m
+          [33maria-expanded[39m=[32m"false"[39m
+          [33maria-label[39m=[32m"Open navigation"[39m
+          [33mclass[39m=[32m"inline-flex shrink-0 items-center justify-center gap-2 rounded-md border border-transparent text-sm/5 font-medium no-underline transition-colors duration-150 lg:h-10 disabled:cursor-not-allowed disabled:border-transparent disabled:bg-disabled-bg disabled:text-disabled-text [&_svg]:shrink-0 bg-transparent text-foreground hover:bg-secondary active:bg-muted size-12 px-0"[39m
+          [33mtitle[39m=[32m"Open navigation"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-menu"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M4 5h16"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M4 12h16"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M4 19h16"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</button>[39m
+      [36m</header>[39m
+      [36m<aside[39m
+        [33mclass[39m=[32m"flex-col bg-primary px-4 py-4 text-primary-foreground lg:fixed lg:inset-y-0 lg:left-0 lg:flex lg:w-60 lg:overflow-y-auto lg:py-6 lg:pl-[max(16px,env(safe-area-inset-left))] hidden"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"hidden lg:block"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"inline-flex w-44 shrink-0 items-center rounded-md bg-card px-2"[39m
+          [36m>[39m
+            [36m<img[39m
+              [33malt[39m=[32m"WarmBridge"[39m
+              [33mclass[39m=[32m"block h-auto w-full"[39m
+              [33mheight[39m=[32m"724"[39m
+              [33msrc[39m=[32m"/src/assets/full_logo.png"[39m
+              [33mwidth[39m=[32m"2172"[39m
+            [36m/>[39m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"mb-3 px-3 text-xs/4.5 text-sidebar-muted lg:mt-8"[39m
+        [36m>[39m
+          [0mAdministrator[0m
+        [36m</p>[39m
+        [36m<nav[39m
+          [33maria-label[39m=[32m"Administrator navigation"[39m
+          [33mclass[39m=[32m"grid gap-1 [&_a]:flex [&_a]:min-h-12 [&_a]:items-center [&_a]:gap-3 [&_a]:rounded-md [&_a]:border-l-2 [&_a]:border-transparent [&_a]:px-3 [&_a]:py-3 [&_a]:text-sm/5 [&_a]:text-sidebar-muted [&_a]:no-underline [&_a]:transition-colors [&_a]:duration-150 [&_a:hover]:bg-primary-hover [&_a:hover]:text-primary-foreground [&_a:active]:bg-primary-active [&_a:focus-visible]:outline-primary-foreground [&_a[aria-current=page]]:border-accent [&_a[aria-current=page]]:bg-primary-hover [&_a[aria-current=page]]:text-primary-foreground"[39m
+          [33mid[39m=[32m"workspace-navigation"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m""[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/admin"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-layout-dashboard shrink-0"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"20"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"20"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"9"[39m
+                [33mrx[39m=[32m"1"[39m
+                [33mwidth[39m=[32m"7"[39m
+                [33mx[39m=[32m"3"[39m
+                [33my[39m=[32m"3"[39m
+              [36m/>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"5"[39m
+                [33mrx[39m=[32m"1"[39m
+                [33mwidth[39m=[32m"7"[39m
+                [33mx[39m=[32m"14"[39m
+                [33my[39m=[32m"3"[39m
+              [36m/>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"9"[39m
+                [33mrx[39m=[32m"1"[39m
+                [33mwidth[39m=[32m"7"[39m
+                [33mx[39m=[32m"14"[39m
+                [33my[39m=[32m"12"[39m
+              [36m/>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"5"[39m
+                [33mrx[39m=[32m"1"[39m
+                [33mwidth[39m=[32m"7"[39m
+                [33mx[39m=[32m"3"[39m
+                [33my[39m=[32m"16"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [0mOverview[0m
+          [36m</a>[39m
+          [36m<a[39m
+            [33maria-current[39m=[32m"page"[39m
+            [33mclass[39m=[32m"active"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/admin/allocations"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-list-checks"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"20"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-...
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/deliveries.test.tsx:660:18
+    658|     row = delivery({ state: "ASSIGNED", volunteerId: "volunteer-a" });
+    659|     routes("/admin/allocations");
+    660|     await screen.findByText("Delivery delivery-a");
+       |                  ^
+    661|     expect(
+    662|       screen.queryByRole("button", { name: "Review cancellation" }),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  tests/deliveries.test.tsx > M12.1 actual shelter receipt > reviews and confirms explicit actual receipt 46 without optimistic fulfillment
+TestingLibraryElementError: Unable to find an element with the text: Actual verified receipt: 46 jackets. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"min-h-svh bg-background lg:flex"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"flex h-16 items-center justify-between gap-4 border-b border-border bg-card px-4 sm:px-6 lg:hidden"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"inline-flex w-44 shrink-0 items-center rounded-md bg-card "[39m
+        [36m>[39m
+          [36m<img[39m
+            [33malt[39m=[32m"WarmBridge"[39m
+            [33mclass[39m=[32m"block h-auto w-full"[39m
+            [33mheight[39m=[32m"724"[39m
+            [33msrc[39m=[32m"/src/assets/full_logo.png"[39m
+            [33mwidth[39m=[32m"2172"[39m
+          [36m/>[39m
+        [36m</span>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"workspace-navigation"[39m
+          [33maria-expanded[39m=[32m"false"[39m
+          [33maria-label[39m=[32m"Open navigation"[39m
+          [33mclass[39m=[32m"inline-flex shrink-0 items-center justify-center gap-2 rounded-md border border-transparent text-sm/5 font-medium no-underline transition-colors duration-150 lg:h-10 disabled:cursor-not-allowed disabled:border-transparent disabled:bg-disabled-bg disabled:text-disabled-text [&_svg]:shrink-0 bg-transparent text-foreground hover:bg-secondary active:bg-muted size-12 px-0"[39m
+          [33mtitle[39m=[32m"Open navigation"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-menu"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M4 5h16"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M4 12h16"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M4 19h16"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</button>[39m
+      [36m</header>[39m
+      [36m<aside[39m
+        [33mclass[39m=[32m"flex-col bg-primary px-4 py-4 text-primary-foreground lg:fixed lg:inset-y-0 lg:left-0 lg:flex lg:w-60 lg:overflow-y-auto lg:py-6 lg:pl-[max(16px,env(safe-area-inset-left))] hidden"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"hidden lg:block"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"inline-flex w-44 shrink-0 items-center rounded-md bg-card px-2"[39m
+          [36m>[39m
+            [36m<img[39m
+              [33malt[39m=[32m"WarmBridge"[39m
+              [33mclass[39m=[32m"block h-auto w-full"[39m
+              [33mheight[39m=[32m"724"[39m
+              [33msrc[39m=[32m"/src/assets/full_logo.png"[39m
+              [33mwidth[39m=[32m"2172"[39m
+            [36m/>[39m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"mb-3 px-3 text-xs/4.5 text-sidebar-muted lg:mt-8"[39m
+        [36m>[39m
+          [0mShelter[0m
+        [36m</p>[39m
+        [36m<nav[39m
+          [33maria-label[39m=[32m"Shelter navigation"[39m
+          [33mclass[39m=[32m"grid gap-1 [&_a]:flex [&_a]:min-h-12 [&_a]:items-center [&_a]:gap-3 [&_a]:rounded-md [&_a]:border-l-2 [&_a]:border-transparent [&_a]:px-3 [&_a]:py-3 [&_a]:text-sm/5 [&_a]:text-sidebar-muted [&_a]:no-underline [&_a]:transition-colors [&_a]:duration-150 [&_a:hover]:bg-primary-hover [&_a:hover]:text-primary-foreground [&_a:active]:bg-primary-active [&_a:focus-visible]:outline-primary-foreground [&_a[aria-current=page]]:border-accent [&_a[aria-current=page]]:bg-primary-hover [&_a[aria-current=page]]:text-primary-foreground"[39m
+          [33mid[39m=[32m"workspace-navigation"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m""[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/shelter"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-layout-dashboard shrink-0"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"20"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"20"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"9"[39m
+                [33mrx[39m=[32m"1"[39m
+                [33mwidth[39m=[32m"7"[39m
+                [33mx[39m=[32m"3"[39m
+                [33my[39m=[32m"3"[39m
+              [36m/>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"5"[39m
+                [33mrx[39m=[32m"1"[39m
+                [33mwidth[39m=[32m"7"[39m
+                [33mx[39m=[32m"14"[39m
+                [33my[39m=[32m"3"[39m
+              [36m/>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"9"[39m
+                [33mrx[39m=[32m"1"[39m
+                [33mwidth[39m=[32m"7"[39m
+                [33mx[39m=[32m"14"[39m
+                [33my[39m=[32m"12"[39m
+              [36m/>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"5"[39m
+                [33mrx[39m=[32m"1"[39m
+                [33mwidth[39m=[32m"7"[39m
+                [33mx[39m=[32m"3"[39m
+                [33my[39m=[32m"16"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [0mOverview[0m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m""[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/shelter/requirements"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-list-checks"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"20"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[...
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/deliveries.test.tsx:839:16
+    837|       );
+    838|       expect(
+    839|         screen.getByText(`Actual verified receipt: ${actual} jackets`),
+       |                ^
+    840|       ).toBeInTheDocument();
+    841|       await waitFor(() =>
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  tests/deliveries.test.tsx > M12.1 actual shelter receipt > reviews and confirms explicit actual receipt 0 without optimistic fulfillment
+TestingLibraryElementError: Unable to find an element with the text: Actual verified receipt: 0 jackets. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"min-h-svh bg-background lg:flex"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"flex h-16 items-center justify-between gap-4 border-b border-border bg-card px-4 sm:px-6 lg:hidden"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"inline-flex w-44 shrink-0 items-center rounded-md bg-card "[39m
+        [36m>[39m
+          [36m<img[39m
+            [33malt[39m=[32m"WarmBridge"[39m
+            [33mclass[39m=[32m"block h-auto w-full"[39m
+            [33mheight[39m=[32m"724"[39m
+            [33msrc[39m=[32m"/src/assets/full_logo.png"[39m
+            [33mwidth[39m=[32m"2172"[39m
+          [36m/>[39m
+        [36m</span>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"workspace-navigation"[39m
+          [33maria-expanded[39m=[32m"false"[39m
+          [33maria-label[39m=[32m"Open navigation"[39m
+          [33mclass[39m=[32m"inline-flex shrink-0 items-center justify-center gap-2 rounded-md border border-transparent text-sm/5 font-medium no-underline transition-colors duration-150 lg:h-10 disabled:cursor-not-allowed disabled:border-transparent disabled:bg-disabled-bg disabled:text-disabled-text [&_svg]:shrink-0 bg-transparent text-foreground hover:bg-secondary active:bg-muted size-12 px-0"[39m
+          [33mtitle[39m=[32m"Open navigation"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-menu"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M4 5h16"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M4 12h16"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M4 19h16"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</button>[39m
+      [36m</header>[39m
+      [36m<aside[39m
+        [33mclass[39m=[32m"flex-col bg-primary px-4 py-4 text-primary-foreground lg:fixed lg:inset-y-0 lg:left-0 lg:flex lg:w-60 lg:overflow-y-auto lg:py-6 lg:pl-[max(16px,env(safe-area-inset-left))] hidden"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"hidden lg:block"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"inline-flex w-44 shrink-0 items-center rounded-md bg-card px-2"[39m
+          [36m>[39m
+            [36m<img[39m
+              [33malt[39m=[32m"WarmBridge"[39m
+              [33mclass[39m=[32m"block h-auto w-full"[39m
+              [33mheight[39m=[32m"724"[39m
+              [33msrc[39m=[32m"/src/assets/full_logo.png"[39m
+              [33mwidth[39m=[32m"2172"[39m
+            [36m/>[39m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"mb-3 px-3 text-xs/4.5 text-sidebar-muted lg:mt-8"[39m
+        [36m>[39m
+          [0mShelter[0m
+        [36m</p>[39m
+        [36m<nav[39m
+          [33maria-label[39m=[32m"Shelter navigation"[39m
+          [33mclass[39m=[32m"grid gap-1 [&_a]:flex [&_a]:min-h-12 [&_a]:items-center [&_a]:gap-3 [&_a]:rounded-md [&_a]:border-l-2 [&_a]:border-transparent [&_a]:px-3 [&_a]:py-3 [&_a]:text-sm/5 [&_a]:text-sidebar-muted [&_a]:no-underline [&_a]:transition-colors [&_a]:duration-150 [&_a:hover]:bg-primary-hover [&_a:hover]:text-primary-foreground [&_a:active]:bg-primary-active [&_a:focus-visible]:outline-primary-foreground [&_a[aria-current=page]]:border-accent [&_a[aria-current=page]]:bg-primary-hover [&_a[aria-current=page]]:text-primary-foreground"[39m
+          [33mid[39m=[32m"workspace-navigation"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m""[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/shelter"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-layout-dashboard shrink-0"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"20"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"20"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"9"[39m
+                [33mrx[39m=[32m"1"[39m
+                [33mwidth[39m=[32m"7"[39m
+                [33mx[39m=[32m"3"[39m
+                [33my[39m=[32m"3"[39m
+              [36m/>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"5"[39m
+                [33mrx[39m=[32m"1"[39m
+                [33mwidth[39m=[32m"7"[39m
+                [33mx[39m=[32m"14"[39m
+                [33my[39m=[32m"3"[39m
+              [36m/>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"9"[39m
+                [33mrx[39m=[32m"1"[39m
+                [33mwidth[39m=[32m"7"[39m
+                [33mx[39m=[32m"14"[39m
+                [33my[39m=[32m"12"[39m
+              [36m/>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"5"[39m
+                [33mrx[39m=[32m"1"[39m
+                [33mwidth[39m=[32m"7"[39m
+                [33mx[39m=[32m"3"[39m
+                [33my[39m=[32m"16"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [0mOverview[0m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m""[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/shelter/requirements"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-list-checks"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"20"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[...
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/deliveries.test.tsx:839:16
+    837|       );
+    838|       expect(
+    839|         screen.getByText(`Actual verified receipt: ${actual} jackets`),
+       |                ^
+    840|       ).toBeInTheDocument();
+    841|       await waitFor(() =>
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  tests/deliveries.test.tsx > M12.1 administrator review and stock presentation > filters pending/resolved cases with bounded requests and review links
+TestingLibraryElementError: Unable to find an element with the text: Confirmed allocation history. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"min-h-svh bg-background lg:flex"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"flex h-16 items-center justify-between gap-4 border-b border-border bg-card px-4 sm:px-6 lg:hidden"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"inline-flex w-44 shrink-0 items-center rounded-md bg-card "[39m
+        [36m>[39m
+          [36m<img[39m
+            [33malt[39m=[32m"WarmBridge"[39m
+            [33mclass[39m=[32m"block h-auto w-full"[39m
+            [33mheight[39m=[32m"724"[39m
+            [33msrc[39m=[32m"/src/assets/full_logo.png"[39m
+            [33mwidth[39m=[32m"2172"[39m
+          [36m/>[39m
+        [36m</span>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"workspace-navigation"[39m
+          [33maria-expanded[39m=[32m"false"[39m
+          [33maria-label[39m=[32m"Open navigation"[39m
+          [33mclass[39m=[32m"inline-flex shrink-0 items-center justify-center gap-2 rounded-md border border-transparent text-sm/5 font-medium no-underline transition-colors duration-150 lg:h-10 disabled:cursor-not-allowed disabled:border-transparent disabled:bg-disabled-bg disabled:text-disabled-text [&_svg]:shrink-0 bg-transparent text-foreground hover:bg-secondary active:bg-muted size-12 px-0"[39m
+          [33mtitle[39m=[32m"Open navigation"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-menu"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M4 5h16"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M4 12h16"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M4 19h16"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</button>[39m
+      [36m</header>[39m
+      [36m<aside[39m
+        [33mclass[39m=[32m"flex-col bg-primary px-4 py-4 text-primary-foreground lg:fixed lg:inset-y-0 lg:left-0 lg:flex lg:w-60 lg:overflow-y-auto lg:py-6 lg:pl-[max(16px,env(safe-area-inset-left))] hidden"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"hidden lg:block"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"inline-flex w-44 shrink-0 items-center rounded-md bg-card px-2"[39m
+          [36m>[39m
+            [36m<img[39m
+              [33malt[39m=[32m"WarmBridge"[39m
+              [33mclass[39m=[32m"block h-auto w-full"[39m
+              [33mheight[39m=[32m"724"[39m
+              [33msrc[39m=[32m"/src/assets/full_logo.png"[39m
+              [33mwidth[39m=[32m"2172"[39m
+            [36m/>[39m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"mb-3 px-3 text-xs/4.5 text-sidebar-muted lg:mt-8"[39m
+        [36m>[39m
+          [0mAdministrator[0m
+        [36m</p>[39m
+        [36m<nav[39m
+          [33maria-label[39m=[32m"Administrator navigation"[39m
+          [33mclass[39m=[32m"grid gap-1 [&_a]:flex [&_a]:min-h-12 [&_a]:items-center [&_a]:gap-3 [&_a]:rounded-md [&_a]:border-l-2 [&_a]:border-transparent [&_a]:px-3 [&_a]:py-3 [&_a]:text-sm/5 [&_a]:text-sidebar-muted [&_a]:no-underline [&_a]:transition-colors [&_a]:duration-150 [&_a:hover]:bg-primary-hover [&_a:hover]:text-primary-foreground [&_a:active]:bg-primary-active [&_a:focus-visible]:outline-primary-foreground [&_a[aria-current=page]]:border-accent [&_a[aria-current=page]]:bg-primary-hover [&_a[aria-current=page]]:text-primary-foreground"[39m
+          [33mid[39m=[32m"workspace-navigation"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m""[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/admin"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-layout-dashboard shrink-0"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"20"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"20"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"9"[39m
+                [33mrx[39m=[32m"1"[39m
+                [33mwidth[39m=[32m"7"[39m
+                [33mx[39m=[32m"3"[39m
+                [33my[39m=[32m"3"[39m
+              [36m/>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"5"[39m
+                [33mrx[39m=[32m"1"[39m
+                [33mwidth[39m=[32m"7"[39m
+                [33mx[39m=[32m"14"[39m
+                [33my[39m=[32m"3"[39m
+              [36m/>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"9"[39m
+                [33mrx[39m=[32m"1"[39m
+                [33mwidth[39m=[32m"7"[39m
+                [33mx[39m=[32m"14"[39m
+                [33my[39m=[32m"12"[39m
+              [36m/>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"5"[39m
+                [33mrx[39m=[32m"1"[39m
+                [33mwidth[39m=[32m"7"[39m
+                [33mx[39m=[32m"3"[39m
+                [33my[39m=[32m"16"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [0mOverview[0m
+          [36m</a>[39m
+          [36m<a[39m
+            [33maria-current[39m=[32m"page"[39m
+            [33mclass[39m=[32m"active"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/admin/allocations"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-list-checks"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"20"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-...
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"min-h-svh bg-background lg:flex"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"flex h-16 items-center justify-between gap-4 border-b border-border bg-card px-4 sm:px-6 lg:hidden"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"inline-flex w-44 shrink-0 items-center rounded-md bg-card "[39m
+        [36m>[39m
+          [36m<img[39m
+            [33malt[39m=[32m"WarmBridge"[39m
+            [33mclass[39m=[32m"block h-auto w-full"[39m
+            [33mheight[39m=[32m"724"[39m
+            [33msrc[39m=[32m"/src/assets/full_logo.png"[39m
+            [33mwidth[39m=[32m"2172"[39m
+          [36m/>[39m
+        [36m</span>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"workspace-navigation"[39m
+          [33maria-expanded[39m=[32m"false"[39m
+          [33maria-label[39m=[32m"Open navigation"[39m
+          [33mclass[39m=[32m"inline-flex shrink-0 items-center justify-center gap-2 rounded-md border border-transparent text-sm/5 font-medium no-underline transition-colors duration-150 lg:h-10 disabled:cursor-not-allowed disabled:border-transparent disabled:bg-disabled-bg disabled:text-disabled-text [&_svg]:shrink-0 bg-transparent text-foreground hover:bg-secondary active:bg-muted size-12 px-0"[39m
+          [33mtitle[39m=[32m"Open navigation"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-menu"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M4 5h16"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M4 12h16"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M4 19h16"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</button>[39m
+      [36m</header>[39m
+      [36m<aside[39m
+        [33mclass[39m=[32m"flex-col bg-primary px-4 py-4 text-primary-foreground lg:fixed lg:inset-y-0 lg:left-0 lg:flex lg:w-60 lg:overflow-y-auto lg:py-6 lg:pl-[max(16px,env(safe-area-inset-left))] hidden"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"hidden lg:block"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"inline-flex w-44 shrink-0 items-center rounded-md bg-card px-2"[39m
+          [36m>[39m
+            [36m<img[39m
+              [33malt[39m=[32m"WarmBridge"[39m
+              [33mclass[39m=[32m"block h-auto w-full"[39m
+              [33mheight[39m=[32m"724"[39m
+              [33msrc[39m=[32m"/src/assets/full_logo.png"[39m
+              [33mwidth[39m=[32m"2172"[39m
+            [36m/>[39m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"mb-3 px-3 text-xs/4.5 text-sidebar-muted lg:mt-8"[39m
+        [36m>[39m
+          [0mAdministrator[0m
+        [36m</p>[39m
+        [36m<nav[39m
+          [33maria-label[39m=[32m"Administrator navigation"[39m
+          [33mclass[39m=[32m"grid gap-1 [&_a]:flex [&_a]:min-h-12 [&_a]:items-center [&_a]:gap-3 [&_a]:rounded-md [&_a]:border-l-2 [&_a]:border-transparent [&_a]:px-3 [&_a]:py-3 [&_a]:text-sm/5 [&_a]:text-sidebar-muted [&_a]:no-underline [&_a]:transition-colors [&_a]:duration-150 [&_a:hover]:bg-primary-hover [&_a:hover]:text-primary-foreground [&_a:active]:bg-primary-active [&_a:focus-visible]:outline-primary-foreground [&_a[aria-current=page]]:border-accent [&_a[aria-current=page]]:bg-primary-hover [&_a[aria-current=page]]:text-primary-foreground"[39m
+          [33mid[39m=[32m"workspace-navigation"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m""[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/admin"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-layout-dashboard shrink-0"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"20"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"20"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"9"[39m
+                [33mrx[39m=[32m"1"[39m
+                [33mwidth[39m=[32m"7"[39m
+                [33mx[39m=[32m"3"[39m
+                [33my[39m=[32m"3"[39m
+              [36m/>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"5"[39m
+                [33mrx[39m=[32m"1"[39m
+                [33mwidth[39m=[32m"7"[39m
+                [33mx[39m=[32m"14"[39m
+                [33my[39m=[32m"3"[39m
+              [36m/>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"9"[39m
+                [33mrx[39m=[32m"1"[39m
+                [33mwidth[39m=[32m"7"[39m
+                [33mx[39m=[32m"14"[39m
+                [33my[39m=[32m"12"[39m
+              [36m/>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"5"[39m
+                [33mrx[39m=[32m"1"[39m
+                [33mwidth[39m=[32m"7"[39m
+                [33mx[39m=[32m"3"[39m
+                [33my[39m=[32m"16"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [0mOverview[0m
+          [36m</a>[39m
+          [36m<a[39m
+            [33maria-current[39m=[32m"page"[39m
+            [33mclass[39m=[32m"active"[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/admin/allocations"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-list-checks"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"20"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-...
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ tests/deliveries.test.tsx:955:18
+    953|     row = pending();
+    954|     routes("/admin/allocations");
+    955|     await screen.findByText("Confirmed allocation history");
+       |                  ^
+    956|     await userEvent.selectOptions(
+    957|       screen.getByLabelText("Discrepancy review status"),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL  tests/donations.test.tsx > public directory and donor navigation > loads public centres without Cognito or bearer headers and labels synthetic locations
+TestingLibraryElementError: Unable to find an element with the text: /Demo location · synthetic address/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"min-h-svh"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"flex min-h-20 flex-wrap items-center justify-between gap-3 border-b border-border bg-card px-4 sm:px-8"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"inline-flex w-44 shrink-0 items-center rounded-md bg-card "[39m
+        [36m>[39m
+          [36m<img[39m
+            [33malt[39m=[32m"WarmBridge"[39m
+            [33mclass[39m=[32m"block h-auto w-full"[39m
+            [33mheight[39m=[32m"724"[39m
+            [33msrc[39m=[32m"/src/assets/full_logo.png"[39m
+            [33mwidth[39m=[32m"2172"[39m
+          [36m/>[39m
+        [36m</span>[39m
+        [36m<a[39m
+          [33mclass[39m=[32m"inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-md border px-4 text-sm/5 font-medium no-underline transition-colors duration-150 lg:h-10 disabled:cursor-not-allowed disabled:border-transparent disabled:bg-disabled-bg disabled:text-disabled-text [&_svg]:shrink-0 border-control-border bg-card text-foreground hover:bg-secondary active:bg-muted"[39m
+          [33mdata-discover[39m=[32m"true"[39m
+          [33mhref[39m=[32m"/"[39m
+        [36m>[39m
+          [0mMy workspace[0m
+        [36m</a>[39m
+      [36m</header>[39m
+      [36m<main[39m
+        [33mclass[39m=[32m"mx-auto max-w-[1200px] p-4 sm:p-8"[39m
+        [33mid[39m=[32m"main-content"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mstyle[39m=[32m"opacity: 0.98; transform: translateY(4px);"[39m
+        [36m>[39m
+          [36m<header[39m
+            [33mclass[39m=[32m"flex flex-wrap items-start justify-between gap-4"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"min-w-0"[39m
+            [36m>[39m
+              [36m<h1[39m
+                [33mclass[39m=[32m"text-2xl/8 font-semibold break-words lg:text-[30px]/[38px]"[39m
+              [36m>[39m
+                [0mCollection centres[0m
+              [36m</h1>[39m
+              [36m<p[39m
+                [33mclass[39m=[32m"mt-2 max-w-prose text-base/6 text-muted-foreground lg:text-sm/5.5"[39m
+              [36m>[39m
+                [0mFind a collection point for your winter essentials. Confirm the location before travelling.[0m
+              [36m</p>[39m
+            [36m</div>[39m
+          [36m</header>[39m
+          [36m<div[39m
+            [33maria-busy[39m=[32m"false"[39m
+            [33mclass[39m=[32m"mt-6 space-y-5"[39m
+          [36m>[39m
+            [36m<p[39m
+              [33mclass[39m=[32m"text-sm/6 text-muted-foreground"[39m
+            [36m>[39m
+              [0mActive centres on this page only. Use pagination to inspect more locations.[0m
+            [36m</p>[39m
+            [36m<ul[39m
+              [33maria-label[39m=[32m"Collection centres on this page"[39m
+              [33mclass[39m=[32m"grid gap-4 sm:grid-cols-2"[39m
+            [36m>[39m
+              [36m<li>[39m
+                [36m<section[39m
+                  [33mclass[39m=[32m"rounded-lg border border-border bg-card p-4 text-card-foreground sm:p-6"[39m
+                [36m>[39m
+                  [36m<div[39m
+                    [33mclass[39m=[32m"min-w-0 space-y-1 break-words text-sm/6"[39m
+                  [36m>[39m
+                    [36m<h3[39m
+                      [33mclass[39m=[32m"font-semibold"[39m
+                    [36m>[39m
+                      [0mCollection centre[0m
+                    [36m</h3>[39m
+                    [36m<p>[39m
+                      [0mDemo collection centre[0m
+                    [36m</p>[39m
+                    [36m<p>[39m
+                      [0mSynthetic drop-off address[0m
+                    [36m</p>[39m
+                    [36m<p[39m
+                      [33mclass[39m=[32m"text-sm text-muted-foreground"[39m
+                    [36m>[39m
+                      [0mCoordinates unavailable. Use the listed address.[0m
+                    [36m</p>[39m
+                    [36m<p[39m
+                      [33mclass[39m=[32m"text-sm/6 text-muted-foreground"[39m
+                    [36m>[39m
+                      [0mDemo location: external directions are disabled. Confirm genuine pickup and destination details with your coordinator.[0m
+                    [36m</p>[39m
+                  [36m</div>[39m
+                  [36m<a[39m
+                    [33mclass[39m=[32m"inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-md border border-transparent px-4 text-sm/5 font-medium no-underline transition-colors duration-150 lg:h-10 disabled:cursor-not-allowed disabled:border-transparent disabled:bg-disabled-bg disabled:text-disabled-text [&_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary-hover active:bg-primary-active"[39m
+                    [33mdata-discover[39m=[32m"true"[39m
+                    [33mhref[39m=[32m"/login"[39m
+                  [36m>[39m
+                    [0mSign in to donate[0m
+                  [36m</a>[39m
+                [36m</section>[39m
+              [36m</li>[39m
+            [36m</ul>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"flex flex-wrap gap-3"[39m
+            [36m>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-md border px-4 text-sm/5 font-medium no-underline transition-colors duration-150 lg:h-10 disabled:cursor-not-allowed disabled:border-transparent disabled:bg-disabled-bg disabled:text-disabled-text [&_svg]:shrink-0 border-control-border bg-card text-foreground hover:bg-secondary active:bg-muted"[39m
+                [33mdisabled[39m=[32m""[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mPrevious centres[0m
+              [36m</button>[39m
+              [36m<button[39m
+                [33mclass[39m=[32m"inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-md border px-4 text-sm/5 font-medium no-underline transition-colors duration-150 lg:h-10 disabled:cursor-not-allowed disabled:border-transparent disabled:bg-disabled-bg disabled:text-disabled-text [&_svg]:shrink-0 border-control-border bg-card text-foreground hover:bg-secondary active:bg-muted"[39m
+                [33mdisabled[39m=[32m""[39m
+                [33mtype[39m=[32m"button"[39m
+              [36m>[39m
+                [0mNext centres[0m
+              [36m</button>[39m
+            [36m</div>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</main>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/donations.test.tsx:147:19
+    145|     await screen.findByText(centre.name);
+    146|     await capture("directory");
+    147|     expect(screen.getByText(/Demo location · synthetic address/)).toBe…
+       |                   ^
+    148|     expect(
+    149|       screen.getByRole("link", { name: "Sign in to donate" }),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+ FAIL  tests/donations.test.tsx > pledge review, commit and uncertain retries > requires review, sends the strict payload once, then shows committed reference and drop-off instructions
+Error: expect(element).toBeVisible()
+
+Received element is not visible:
+  <dd />
+ ❯ tests/donations.test.tsx:219:43
+    217|     expect(posts[0]!.headers.get("Idempotency-Key")).toMatch(/^[a-f0-9…
+    218|     expect(posts[0]!.headers.get("Authorization")).toBe("Bearer mock-a…
+    219|     expect(screen.getByText(donation.id)).toBeVisible();
+       |                                           ^
+    220|     expect(
+    221|       screen.getByRole("heading", { name: "Before you drop off" }),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+
+ FAIL  tests/donations.test.tsx > history, detail and cache > retries a failed detail read without implying that a new pledge was submitted
+Error: expect(element).toBeVisible()
+
+Received element is not visible:
+  <dd />
+ ❯ tests/donations.test.tsx:325:50
+    323|     );
+    324|     await userEvent.click(screen.getByRole("button", { name: "Retry" }…
+    325|     expect(await screen.findByText(donation.id)).toBeVisible();
+       |                                                  ^
+    326|     expect(posts).toHaveLength(0);
+    327|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
+
+ FAIL  tests/receipts.test.tsx > inventory projection, pagination, read-only admin and cache tags > renders actual counters with responsive card grids and no stock editing controls
+Error: expect(element).toHaveClass("grid-cols-2 xl:grid-cols-5")
+
+Expected the element to have class:
+  grid-cols-2 xl:grid-cols-5
+Received:
+  grid grid-cols-2 gap-4 sm:grid-cols-4 xl:grid-cols-7
+ ❯ tests/receipts.test.tsx:573:7
+    571|     expect(
+    572|       screen.getByText("Available", { selector: "dt" }).closest("dl"),
+    573|     ).toHaveClass("grid-cols-2", "xl:grid-cols-5");
+       |       ^
+    574|     expect(
+    575|       screen.queryByRole("button", { name: /edit|receive|reset/i }),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯
+
+ FAIL  tests/requirements.test.tsx > shelter requirement creation > offers existing shelter navigation and assigned shelter without organization selection
+TestingLibraryElementError: Found multiple elements with the text: shelter-a
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+[36m<p[39m
+  [33mclass[39m=[32m"mt-1 font-medium break-words"[39m
+[36m>[39m
+  [0mshelter-a[0m
+[36m</p>[39m
+
+Ignored nodes: comments, script, style
+[36m<dd>[39m
+  [0mshelter-a[0m
+[36m</dd>[39m
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"min-h-svh bg-background lg:flex"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"flex h-16 items-center justify-between gap-4 border-b border-border bg-card px-4 sm:px-6 lg:hidden"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"inline-flex w-44 shrink-0 items-center rounded-md bg-card "[39m
+        [36m>[39m
+          [36m<img[39m
+            [33malt[39m=[32m"WarmBridge"[39m
+            [33mclass[39m=[32m"block h-auto w-full"[39m
+            [33mheight[39m=[32m"724"[39m
+            [33msrc[39m=[32m"/src/assets/full_logo.png"[39m
+            [33mwidth[39m=[32m"2172"[39m
+          [36m/>[39m
+        [36m</span>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"workspace-navigation"[39m
+          [33maria-expanded[39m=[32m"false"[39m
+          [33maria-label[39m=[32m"Open navigation"[39m
+          [33mclass[39m=[32m"inline-flex shrink-0 items-center justify-center gap-2 rounded-md border border-transparent text-sm/5 font-medium no-underline transition-colors duration-150 lg:h-10 disabled:cursor-not-allowed disabled:border-transparent disabled:bg-disabled-bg disabled:text-disabled-text [&_svg]:shrink-0 bg-transparent text-foreground hover:bg-secondary active:bg-muted size-12 px-0"[39m
+          [33mtitle[39m=[32m"Open navigation"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-menu"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M4 5h16"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M4 12h16"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M4 19h16"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</button>[39m
+      [36m</header>[39m
+      [36m<aside[39m
+        [33mclass[39m=[32m"flex-col bg-primary px-4 py-4 text-primary-foreground lg:fixed lg:inset-y-0 lg:left-0 lg:flex lg:w-60 lg:overflow-y-auto lg:py-6 lg:pl-[max(16px,env(safe-area-inset-left))] hidden"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"hidden lg:block"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"inline-flex w-44 shrink-0 items-center rounded-md bg-card px-2"[39m
+          [36m>[39m
+            [36m<img[39m
+              [33malt[39m=[32m"WarmBridge"[39m
+              [33mclass[39m=[32m"block h-auto w-full"[39m
+              [33mheight[39m=[32m"724"[39m
+              [33msrc[39m=[32m"/src/assets/full_logo.png"[39m
+              [33mwidth[39m=[32m"2172"[39m
+            [36m/>[39m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"mb-3 px-3 text-xs/4.5 text-sidebar-muted lg:mt-8"[39m
+        [36m>[39m
+          [0mShelter[0m
+        [36m</p>[39m
+        [36m<nav[39m
+          [33maria-label[39m=[32m"Shelter navigation"[39m
+          [33mclass[39m=[32m"grid gap-1 [&_a]:flex [&_a]:min-h-12 [&_a]:items-center [&_a]:gap-3 [&_a]:rounded-md [&_a]:border-l-2 [&_a]:border-transparent [&_a]:px-3 [&_a]:py-3 [&_a]:text-sm/5 [&_a]:text-sidebar-muted [&_a]:no-underline [&_a]:transition-colors [&_a]:duration-150 [&_a:hover]:bg-primary-hover [&_a:hover]:text-primary-foreground [&_a:active]:bg-primary-active [&_a:focus-visible]:outline-primary-foreground [&_a[aria-current=page]]:border-accent [&_a[aria-current=page]]:bg-primary-hover [&_a[aria-current=page]]:text-primary-foreground"[39m
+          [33mid[39m=[32m"workspace-navigation"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m""[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/shelter"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-layout-dashboard shrink-0"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"20"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"20"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"9"[39m
+                [33mrx[39m=[32m"1"[39m
+                [33mwidth[39m=[32m"7"[39m
+                [33mx[39m=[32m"3"[39m
+                [33my[39m=[32m"3"[39m
+              [36m/>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"5"[39m
+                [33mrx[39m=[32m"1"[39m
+                [33mwidth[39m=[32m"7"[39m
+                [33mx[39m=[32m"14"[39m
+                [33my[39m=[32m"3"[39m
+              [36m/>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"9"[39m
+                [33mrx[39m=[32m"1"[39m
+                [33mwidth[39m=[32m"7"[39m
+                [33mx[39m=[32m"14"[39m
+                [33my[39m=[32m"12"[39m
+              [36m/>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"5"[39m
+                [33mrx[39m=[32m"1"[39m
+                [33mwidth[39m=[32m"7"[39m
+                [33mx[39m=[32m"3"[39m
+                [33my[39m=[32m"16"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [0mOverview[0m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m""[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/shelter/requirements"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-list-checks"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"20"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[...
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getElementError node_modules/@testing-library/dom/dist/query-helpers.js:20:35
+ ❯ getMultipleElementsFoundError node_modules/@testing-library/dom/dist/query-helpers.js:23:10
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:55:13
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/requirements.test.tsx:240:19
+    238|     ])
+    239|       expect(within(nav).getByRole("link", { name })).toBeInTheDocumen…
+    240|     expect(screen.getByText("shelter-a")).toBeVisible();
+       |                   ^
+    241|     expect(screen.queryByLabelText(/Choose.*shelter/)).not.toBeInTheDo…
+    242|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/11]⎯
+
+ FAIL  tests/requirements.test.tsx > shelter requirement creation > requires review, creates strict payload and displays only confirmed server values
+TestingLibraryElementError: Unable to find an element with the text: /Reference: req-new/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"min-h-svh bg-background lg:flex"[39m
+    [36m>[39m
+      [36m<header[39m
+        [33mclass[39m=[32m"flex h-16 items-center justify-between gap-4 border-b border-border bg-card px-4 sm:px-6 lg:hidden"[39m
+      [36m>[39m
+        [36m<span[39m
+          [33mclass[39m=[32m"inline-flex w-44 shrink-0 items-center rounded-md bg-card "[39m
+        [36m>[39m
+          [36m<img[39m
+            [33malt[39m=[32m"WarmBridge"[39m
+            [33mclass[39m=[32m"block h-auto w-full"[39m
+            [33mheight[39m=[32m"724"[39m
+            [33msrc[39m=[32m"/src/assets/full_logo.png"[39m
+            [33mwidth[39m=[32m"2172"[39m
+          [36m/>[39m
+        [36m</span>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"workspace-navigation"[39m
+          [33maria-expanded[39m=[32m"false"[39m
+          [33maria-label[39m=[32m"Open navigation"[39m
+          [33mclass[39m=[32m"inline-flex shrink-0 items-center justify-center gap-2 rounded-md border border-transparent text-sm/5 font-medium no-underline transition-colors duration-150 lg:h-10 disabled:cursor-not-allowed disabled:border-transparent disabled:bg-disabled-bg disabled:text-disabled-text [&_svg]:shrink-0 bg-transparent text-foreground hover:bg-secondary active:bg-muted size-12 px-0"[39m
+          [33mtitle[39m=[32m"Open navigation"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [36m<svg[39m
+            [33maria-hidden[39m=[32m"true"[39m
+            [33mclass[39m=[32m"lucide lucide-menu"[39m
+            [33mfill[39m=[32m"none"[39m
+            [33mheight[39m=[32m"24"[39m
+            [33mstroke[39m=[32m"currentColor"[39m
+            [33mstroke-linecap[39m=[32m"round"[39m
+            [33mstroke-linejoin[39m=[32m"round"[39m
+            [33mstroke-width[39m=[32m"2"[39m
+            [33mviewBox[39m=[32m"0 0 24 24"[39m
+            [33mwidth[39m=[32m"24"[39m
+            [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+          [36m>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M4 5h16"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M4 12h16"[39m
+            [36m/>[39m
+            [36m<path[39m
+              [33md[39m=[32m"M4 19h16"[39m
+            [36m/>[39m
+          [36m</svg>[39m
+        [36m</button>[39m
+      [36m</header>[39m
+      [36m<aside[39m
+        [33mclass[39m=[32m"flex-col bg-primary px-4 py-4 text-primary-foreground lg:fixed lg:inset-y-0 lg:left-0 lg:flex lg:w-60 lg:overflow-y-auto lg:py-6 lg:pl-[max(16px,env(safe-area-inset-left))] hidden"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mclass[39m=[32m"hidden lg:block"[39m
+        [36m>[39m
+          [36m<span[39m
+            [33mclass[39m=[32m"inline-flex w-44 shrink-0 items-center rounded-md bg-card px-2"[39m
+          [36m>[39m
+            [36m<img[39m
+              [33malt[39m=[32m"WarmBridge"[39m
+              [33mclass[39m=[32m"block h-auto w-full"[39m
+              [33mheight[39m=[32m"724"[39m
+              [33msrc[39m=[32m"/src/assets/full_logo.png"[39m
+              [33mwidth[39m=[32m"2172"[39m
+            [36m/>[39m
+          [36m</span>[39m
+        [36m</div>[39m
+        [36m<p[39m
+          [33mclass[39m=[32m"mb-3 px-3 text-xs/4.5 text-sidebar-muted lg:mt-8"[39m
+        [36m>[39m
+          [0mShelter[0m
+        [36m</p>[39m
+        [36m<nav[39m
+          [33maria-label[39m=[32m"Shelter navigation"[39m
+          [33mclass[39m=[32m"grid gap-1 [&_a]:flex [&_a]:min-h-12 [&_a]:items-center [&_a]:gap-3 [&_a]:rounded-md [&_a]:border-l-2 [&_a]:border-transparent [&_a]:px-3 [&_a]:py-3 [&_a]:text-sm/5 [&_a]:text-sidebar-muted [&_a]:no-underline [&_a]:transition-colors [&_a]:duration-150 [&_a:hover]:bg-primary-hover [&_a:hover]:text-primary-foreground [&_a:active]:bg-primary-active [&_a:focus-visible]:outline-primary-foreground [&_a[aria-current=page]]:border-accent [&_a[aria-current=page]]:bg-primary-hover [&_a[aria-current=page]]:text-primary-foreground"[39m
+          [33mid[39m=[32m"workspace-navigation"[39m
+        [36m>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m""[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/shelter"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-layout-dashboard shrink-0"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"20"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"20"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"9"[39m
+                [33mrx[39m=[32m"1"[39m
+                [33mwidth[39m=[32m"7"[39m
+                [33mx[39m=[32m"3"[39m
+                [33my[39m=[32m"3"[39m
+              [36m/>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"5"[39m
+                [33mrx[39m=[32m"1"[39m
+                [33mwidth[39m=[32m"7"[39m
+                [33mx[39m=[32m"14"[39m
+                [33my[39m=[32m"3"[39m
+              [36m/>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"9"[39m
+                [33mrx[39m=[32m"1"[39m
+                [33mwidth[39m=[32m"7"[39m
+                [33mx[39m=[32m"14"[39m
+                [33my[39m=[32m"12"[39m
+              [36m/>[39m
+              [36m<rect[39m
+                [33mheight[39m=[32m"5"[39m
+                [33mrx[39m=[32m"1"[39m
+                [33mwidth[39m=[32m"7"[39m
+                [33mx[39m=[32m"3"[39m
+                [33my[39m=[32m"16"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+            [0mOverview[0m
+          [36m</a>[39m
+          [36m<a[39m
+            [33mclass[39m=[32m""[39m
+            [33mdata-discover[39m=[32m"true"[39m
+            [33mhref[39m=[32m"/shelter/requirements"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-list-checks"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"20"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[...
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ tests/requirements.test.tsx:279:19
+    277|       screen.getByRole("progressbar", { name: "Verified delivery progr…
+    278|     ).toHaveAttribute("value", "0");
+    279|     expect(screen.getByText(/Reference: req-new/)).toBeVisible();
+       |                   ^
+    280|   });
+    281|   it("blocks duplicate creation and retains key/body after an uncertai…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/11]⎯
+
+
+ Test Files  4 failed | 10 passed (14)
+      Tests  11 failed | 348 passed (359)
+   Start at  00:32:15
+   Duration  427.58s (tests 43%, environment 30%, import 20%, setup 5%, transform 1%)
+
+Environment  jsdom was created 14 times · 127.27s total, 30% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+JSON report written to C:/Users/dhanraj/OneDrive/Desktop/WarmBridge/docs/admin-organization-frontend/frontend-regression.json

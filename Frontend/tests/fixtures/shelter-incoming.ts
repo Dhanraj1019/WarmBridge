@@ -1,0 +1,117 @@
+import type { DeliveryDto } from "../../src/features/deliveries/contracts";
+export const incomingTime = "2026-12-18T04:00:00.000Z";
+export const incomingCentre = {
+  id: "centre-a",
+  name: "Jaipur community collection centre",
+  publicAddress: "DEMO ONLY: synthetic pickup address",
+  latitude: 26.9,
+  longitude: 75.8,
+};
+export const incomingShelter = {
+  id: "shelter-a",
+  name: "Community shelter",
+  publicAddress: "DEMO ONLY: synthetic shelter address",
+  latitude: 26.91,
+  longitude: 75.81,
+};
+export function incomingDelivery(
+  changes: Partial<DeliveryDto> = {},
+): DeliveryDto {
+  return {
+    id: "awaiting-a",
+    centreId: incomingCentre.id,
+    shelterId: incomingShelter.id,
+    requirementId: "requirement-a",
+    category: "JACKET",
+    unit: "jacket",
+    quantity: 50,
+    state: "AWAITING_VERIFICATION",
+    volunteerId: "volunteer-1234567890-abcdefghij",
+    dispatchedQty: 50,
+    version: 1,
+    createdAt: incomingTime,
+    updatedAt: incomingTime,
+    pickedUpAt: incomingTime,
+    arrivedAt: incomingTime,
+    centre: incomingCentre,
+    shelter: incomingShelter,
+    ...changes,
+  };
+}
+export const incomingRows: DeliveryDto[] = [
+  incomingDelivery(),
+  incomingDelivery({ id: "awaiting-b", category: "SOCKS", unit: "pair" }),
+  incomingDelivery({
+    id: "available",
+    state: "AVAILABLE",
+    volunteerId: undefined,
+    dispatchedQty: undefined,
+    pickedUpAt: undefined,
+    arrivedAt: undefined,
+  }),
+  incomingDelivery({
+    id: "assigned",
+    state: "ASSIGNED",
+    dispatchedQty: undefined,
+    pickedUpAt: undefined,
+    arrivedAt: undefined,
+  }),
+  incomingDelivery({
+    id: "transit",
+    state: "IN_TRANSIT",
+    arrivedAt: undefined,
+  }),
+  incomingDelivery({
+    id: "partial",
+    state: "VERIFIED",
+    actualReceivedQty: 46,
+    missingQty: 4,
+    discrepancyStatus: "PENDING_REVIEW",
+    discrepancyReason: "Four items were absent from physical receipt",
+    verifiedAt: incomingTime,
+  }),
+  incomingDelivery({
+    id: "zero",
+    state: "VERIFIED",
+    actualReceivedQty: 0,
+    missingQty: 50,
+    discrepancyStatus: "PENDING_REVIEW",
+    discrepancyReason: "No items were present at physical receipt",
+    verifiedAt: incomingTime,
+  }),
+  incomingDelivery({
+    id: "resolved",
+    state: "VERIFIED",
+    actualReceivedQty: 48,
+    missingQty: 2,
+    discrepancyStatus: "RESOLVED",
+    discrepancyReason: "Two items missing in physical receipt",
+    resolutionNotes: "Reviewed through the existing process",
+    resolvedAt: incomingTime,
+    resolvedBy: "admin-sub",
+    verifiedAt: incomingTime,
+  }),
+  incomingDelivery({
+    id: "complete",
+    state: "VERIFIED",
+    actualReceivedQty: 50,
+    missingQty: 0,
+    discrepancyStatus: "NONE",
+    verifiedAt: incomingTime,
+  }),
+  incomingDelivery({
+    id: "legacy",
+    state: "VERIFIED",
+    dispatchedQty: undefined,
+    verifiedAt: incomingTime,
+  }),
+  incomingDelivery({
+    id: "cancelled",
+    state: "CANCELLED",
+    volunteerId: undefined,
+    dispatchedQty: undefined,
+    pickedUpAt: undefined,
+    arrivedAt: undefined,
+    cancelledAt: incomingTime,
+  }),
+];

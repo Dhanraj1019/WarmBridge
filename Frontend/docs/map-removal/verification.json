@@ -1,0 +1,119 @@
+{
+  "task": "Complete legacy map implementation removal",
+  "scope": {
+    "backendFilesChanged": [],
+    "backendUnchanged": true,
+    "envLocalUnchanged": true,
+    "envLocalGitIgnored": true,
+    "deletedMapsDirectoryAbsent": true,
+    "mapboxManifestVersion": "3.37.0",
+    "mapboxLockVersion": "3.37.0",
+    "obsoleteLeafletPackages": [],
+    "coordinateBusinessHelperRelocated": true
+  },
+  "dependencies": {
+    "version": "0.0.0",
+    "name": "frontend",
+    "dependencies": {
+      "mapbox-gl": {
+        "version": "3.37.0",
+        "resolved": "https://registry.npmjs.org/mapbox-gl/-/mapbox-gl-3.37.0.tgz",
+        "overridden": false
+      }
+    }
+  },
+  "frontendTests": {
+    "baseline": {
+      "numTotalTests": 432,
+      "numPassedTests": 421,
+      "numFailedTests": 11
+    },
+    "cleanup": {
+      "numTotalTests": 338,
+      "numPassedTests": 327,
+      "numFailedTests": 11
+    },
+    "newFailures": [],
+    "remainingBaselineFailures": [
+      "M12.1 actual shelter receipt reviews and confirms explicit actual receipt 0 without optimistic fulfillment",
+      "M12.1 actual shelter receipt reviews and confirms explicit actual receipt 46 without optimistic fulfillment",
+      "M12.1 administrator review and stock presentation filters pending/resolved cases with bounded requests and review links",
+      "history, detail and cache retries a failed detail read without implying that a new pledge was submitted",
+      "inventory projection, pagination, read-only admin and cache tags renders actual counters with responsive card grids and no stock editing controls",
+      "pledge review, commit and uncertain retries requires review, sends the strict payload once, then shows committed reference and drop-off instructions",
+      "public directory and donor navigation loads public centres without Cognito or bearer headers and labels synthetic locations",
+      "role-specific delivery workspace admin history reflects assigned/verified states and only available unclaimed tasks expose cancellation",
+      "role-specific delivery workspace renders real available tasks and volunteer navigation without automatic claims",
+      "shelter requirement creation offers existing shelter navigation and assigned shelter without organization selection",
+      "shelter requirement creation requires review, creates strict payload and displays only confirmed server values"
+    ],
+    "countChangeExplanation": "Removed 63 SDK/geometry renderer tests, 15 basemap-initialization policy cases and 30 old shared-map cases; retained 6 coordinate/navigation/DTO/disclosure/cache cases and added 8 provider-free rendering cases. All role regression cases remain."
+  },
+  "newLocationRenderingTests": {
+    "total": 8,
+    "passed": 8
+  },
+  "retainedLocationAndRoleSuites": {
+    "total": 137,
+    "passed": 137
+  },
+  "geographicalBusinessTests": {
+    "total": 46,
+    "passed": 46
+  },
+  "frontendTypecheck": "passed",
+  "frontendLint": {
+    "status": "failed",
+    "preExistingErrors": 2,
+    "newErrors": 0,
+    "files": [
+      "Frontend/src/components/shared/RecordDetails.tsx:3",
+      "Frontend/src/features/deliveries/DeliverySummary.tsx:13"
+    ]
+  },
+  "productionBuild": "passed",
+  "diffCheck": "passed",
+  "artifactAudit": {
+    "productionOutputHasNoMapCodeOrObsoleteStyles": true,
+    "unexpectedArtifactSignatures": [],
+    "noLegacyMarkerAssets": true,
+    "noProviderChunk": true
+  },
+  "tokenHygiene": {
+    "configuredTokenPreserved": true,
+    "tokenLeaksInSourceTestsReports": [],
+    "unusedTokenAbsentFromProductionOutput": true,
+    "temporaryBrowserProfileRemoved": true
+  },
+  "browser": {
+    "roleChecks": {
+      "centre": 23,
+      "shelter": 23,
+      "volunteer": 23,
+      "donor": 16,
+      "allocations": 24
+    },
+    "total": 109,
+    "widths": [
+      375,
+      390,
+      640,
+      768,
+      1024,
+      1280,
+      1440,
+      1920
+    ],
+    "externalRequests": 0,
+    "runtimeErrors": 0,
+    "donorNavigation": "Selected centre details preserved; pre-existing visible-selection reset reproduces in unchanged-form baseline."
+  },
+  "globallyGreen": false,
+  "limitations": "11 pre-existing frontend test failures and two pre-existing lint errors; Chrome fixture checks do not certify live AWS mutation flows or physical devices.",
+  "backendRedeploymentRequired": false,
+  "backendModified": false,
+  "awsWrites": false,
+  "deployed": false,
+  "committed": false,
+  "pushed": false
+}

@@ -726,11 +726,12 @@ describe("inventory projection, pagination, read-only admin and cache tags", () 
       "Receive donations",
       "Walk-in donation",
       "Inventory",
-      "My profile",
     ])
       expect(
         within(nav).getByRole("link", { name: label }),
       ).toBeInTheDocument();
+    expect(within(nav).queryByRole("link", { name: "My profile" })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "View my profile" })).toHaveAttribute("href", "/centre/profile");
     expect(mockFetch).not.toHaveBeenCalled();
   });
 });

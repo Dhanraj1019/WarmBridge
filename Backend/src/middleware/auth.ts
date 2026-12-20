@@ -1,6 +1,7 @@
 import type { APIGatewayProxyEventV2WithJWTAuthorizer } from "aws-lambda";
 import { getProfileBySub } from "../repositories/profile.repository.js";
 import type { Actor, Role, UserProfile } from "../types/profile.js";
+import { bindAuthorizationEpoch } from "../utils/authorization-context.js";
 import { forbidden, unauthorized } from "../utils/errors.js";
 
 function toActor(profile: UserProfile): Actor {
@@ -36,7 +37,36 @@ export async function authenticate(
 
   const profile = await getProfileBySub(sub);
   if (!profile || !profile.active) throw forbidden();
-  return toActor(profile);
+  if (profile.tokensValidAfter !== undefined) {
+    const issued = verifiedTimestamp(claims?.iat);
+    const authenticated = verifiedTimestamp(claims?.auth_time);
+    if (
+      issued === null ||
+      authenticated === null ||
+      issued < profile.tokensValidAfter ||
+      authenticated < profile.tokensValidAfter ||
+      authenticated > issued
+    )
+      throw forbidden();
+  }
+  return bindAuthorizationEpoch(
+    toActor(profile),
+    profile.authorizationEpoch ?? 0,
+  );
+}
+
+function verifiedTimestamp(value: unknown): number | null {
+  if (
+    typeof value !== "number" &&
+    (typeof value !== "string" || !/^(0|[1-9]\d*)$/.test(value))
+  )
+    return null;
+  const number = Number(value);
+  return Number.isSafeInteger(number) &&
+    number >= 0 &&
+    number <= Math.floor(Date.now() / 1000)
+    ? number
+    : null;
 }
 
 export function requireRole(actor: Actor, allowedRoles: readonly Role[]): void {

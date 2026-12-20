@@ -1,10 +1,14 @@
 import {
+  organizationScope,
+  userScope,
+} from "../repositories/lifecycle.repository.js";
+import {
   assertAdmin,
   getDelivery,
 } from "../repositories/delivery.repository.js";
 import { getInventory } from "../repositories/inventory.repository.js";
 import {
-  getProfileBySub,
+  getActorProfile,
   prepareActorCheck,
 } from "../repositories/profile.repository.js";
 import { prepareDiscrepancyResolution } from "../repositories/discrepancy-write.repository.js";
@@ -65,7 +69,7 @@ export async function resolveDiscrepancy(
     ),
   };
   const authorize = async () => {
-    const profile = await getProfileBySub(actor.userId);
+    const profile = await getActorProfile(actor);
     if (
       !profile ||
       !profile.active ||
@@ -107,29 +111,38 @@ export async function resolveDiscrepancy(
     const next = resolution.next;
     const data = toDeliveryDto(next, true);
     try {
-      await commitTransaction([
-        prepareActorCheck(profile),
-        ...resolution.items,
-        prepareDeliveryAudit(
-          actor,
-          id,
-          requestId,
-          now,
-          {
-            centreId: delivery.centreId,
-            shelterId: delivery.shelterId,
-            requirementId: delivery.requirementId,
-            category: delivery.category,
-            quantity: delivery.quantity,
-            actualReceivedQty: delivery.actualReceivedQty!,
-            missingQty: delivery.missingQty,
-            fromState: "VERIFIED",
-            toState: "VERIFIED",
-          },
-          "DISCREPANCY_WRITTEN_OFF",
-        ),
-        prepareIdempotencyResult(scope, data, now, 200),
-      ]);
+      await commitTransaction(
+        [
+          prepareActorCheck(profile, actor),
+          ...resolution.items,
+          prepareDeliveryAudit(
+            actor,
+            id,
+            requestId,
+            now,
+            {
+              centreId: delivery.centreId,
+              shelterId: delivery.shelterId,
+              requirementId: delivery.requirementId,
+              category: delivery.category,
+              quantity: delivery.quantity,
+              actualReceivedQty: delivery.actualReceivedQty!,
+              missingQty: delivery.missingQty,
+              fromState: "VERIFIED",
+              toState: "VERIFIED",
+            },
+            "DISCREPANCY_WRITTEN_OFF",
+          ),
+          prepareIdempotencyResult(scope, data, now, 200),
+        ],
+        {
+          scopes: [
+            organizationScope(delivery.centreId),
+            organizationScope(delivery.shelterId),
+            ...(delivery.volunteerId ? [userScope(delivery.volunteerId)] : []),
+          ],
+        },
+      );
       return { statusCode: 200, data };
     } catch (error) {
       await authorize();

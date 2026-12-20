@@ -1,4 +1,4 @@
-﻿import { Provider } from "react-redux";
+import { Provider } from "react-redux";
 import { MemoryRouter } from "react-router-dom";
 import {
   act,
@@ -19,7 +19,6 @@ import { nextSteps } from "../src/features/volunteer/delivery-view";
 import { VolunteerDeliveryCard } from "../src/features/volunteer/VolunteerDeliveryCard";
 import type { DeliveryDto } from "../src/features/deliveries/contracts";
 import type { Profile, Role } from "../src/features/auth/profile";
-import type { CanvasProps } from "../src/features/maps/MapPanel";
 
 vi.mock("aws-amplify/auth", () => ({
   fetchAuthSession: vi.fn(),
@@ -32,24 +31,7 @@ vi.mock("aws-amplify/auth", () => ({
 vi.mock("aws-amplify/utils", () => ({
   Hub: { listen: vi.fn(() => () => {}) },
 }));
-vi.mock("../src/features/maps/MapCanvas", () => ({
-  default: (props: CanvasProps) => (
-    <div data-testid="volunteer-map" data-tiles={!!props.config}>
-      {props.connections?.map((line) => (
-        <button
-          key={line.id}
-          aria-pressed={props.selectedConnection === line.id}
-          onClick={() => props.onConnectionSelect?.(line.id)}
-        >
-          Line {line.id}
-        </button>
-      ))}
-      {props.config && (
-        <button onClick={props.onProviderError}>Simulate tile failure</button>
-      )}
-    </div>
-  ),
-}));
+
 const now = "2026-12-18T00:00:00.000Z";
 const centre = {
   id: "centre-a",
@@ -306,15 +288,10 @@ describe("volunteer overview", () => {
       name: "Available tasks shortcut",
     });
     expect(shortcut.nextElementSibling).toBe(
-      screen.getByRole("region", { name: "Optional delivery map" }),
+      screen.getByRole("region", { name: "Delivery locations" }),
     );
     expect(rows).toHaveLength(9);
-    await userEvent.click(
-      screen.getByRole("button", { name: "Show delivery connection map" }),
-    );
-    expect(
-      await screen.findByRole("button", { name: "Line verified-first" }),
-    ).toBeInTheDocument();
+    expect(screen.getByLabelText("Selected delivery")).toHaveValue("assigned");
   });
 });
 describe("My deliveries views and existing server queries", () => {
@@ -411,38 +388,31 @@ describe("My deliveries views and existing server queries", () => {
   });
 });
 describe("volunteer map and quantities", () => {
-  it("opens only explicitly, prioritizes active work and synchronizes list, map and view selection", async () => {
+  it("prioritizes active work and synchronizes location selection across views", async () => {
     route("/volunteer/deliveries");
     await screen.findByRole("list", { name: "Delivery records" });
-    expect(screen.queryByTestId("volunteer-map")).not.toBeInTheDocument();
-    expect(gets.some((u) => u.pathname === "/map-config.json")).toBe(false);
-    await userEvent.click(
-      screen.getByRole("button", { name: "Show delivery connection map" }),
+    expect(screen.getByLabelText("Selected delivery")).toHaveValue("assigned");
+    await userEvent.selectOptions(
+      screen.getByLabelText("Selected delivery"),
+      "transit",
     );
     expect(
-      await screen.findByRole("button", { name: "Line assigned" }),
+      screen.getByRole("button", {
+        name: "Select delivery transit for locations",
+      }),
     ).toHaveAttribute("aria-pressed", "true");
-    await userEvent.click(screen.getByRole("button", { name: "Line transit" }));
-    expect(screen.getByLabelText("Selected delivery")).toHaveValue("transit");
     await userEvent.click(screen.getByRole("tab", { name: "History" }));
     expect(screen.getByLabelText("Selected delivery")).toHaveValue(
       "verified-first",
     );
-    await userEvent.click(screen.getByRole("button", { name: "Hide map" }));
-    expect(screen.queryByTestId("volunteer-map")).not.toBeInTheDocument();
+    expect(document.querySelector("canvas, .wb-map")).toBeNull();
     expect(writes).toHaveLength(0);
   });
   it("keeps unapproved private coordinates off tile providers and preserves the address fallback", async () => {
     rows = rows.map((r) => ({ ...r, centre: { ...centre, latitude: 27 } }));
     route("/volunteer/deliveries");
     await screen.findByRole("list", { name: "Delivery records" });
-    await userEvent.click(
-      screen.getByRole("button", { name: "Show delivery connection map" }),
-    );
-    expect(await screen.findByTestId("volunteer-map")).toHaveAttribute(
-      "data-tiles",
-      "false",
-    );
+    expect(document.querySelector("canvas, .wb-map")).toBeNull();
     expect(gets.some((u) => u.pathname === "/map-config.json")).toBe(false);
     expect(screen.getByText(centre.publicAddress)).toBeInTheDocument();
   });
@@ -453,7 +423,7 @@ describe("volunteer map and quantities", () => {
       shelter: { ...shelter, latitude: undefined, longitude: undefined },
     }));
     route("/volunteer/deliveries");
-    await screen.findByText(/Coordinates unavailable. Authorized addresses/);
+    await screen.findAllByText(/Coordinates unavailable/);
     expect(
       screen.queryByRole("button", { name: "Show delivery connection map" }),
     ).not.toBeInTheDocument();
@@ -494,38 +464,27 @@ describe("volunteer map and quantities", () => {
   });
 });
 describe("volunteer refresh, fallback and navigation regressions", () => {
-  it("selects active work before a verified first record on the overview map", async () => {
+  it("selects active work before a verified first record in location details", async () => {
     route();
     await screen.findByRole("region", { name: "Delivery summary" });
-    await userEvent.click(
-      screen.getByRole("button", { name: "Show delivery connection map" }),
-    );
-    expect(
-      await screen.findByRole("button", { name: "Line assigned" }),
-    ).toHaveAttribute("aria-pressed", "true");
-    expect(
-      screen.getByRole("button", { name: "Line verified-first" }),
-    ).toHaveAttribute("aria-pressed", "false");
+    expect(screen.getByLabelText("Selected delivery")).toHaveValue("assigned");
   });
-  it("keeps the list and authorized locations after a basemap failure", async () => {
+  it("keeps the list and authorized location details independent of map providers", async () => {
     route("/volunteer/deliveries");
     await screen.findByRole("list", { name: "Delivery records" });
-    await userEvent.click(
-      screen.getByRole("button", { name: "Show delivery connection map" }),
-    );
-    await userEvent.click(
-      await screen.findByRole("button", { name: "Simulate tile failure" }),
-    );
-    expect(screen.getByText(/Mapbox unavailable/)).toBeInTheDocument();
+    expect(screen.getByText(centre.publicAddress)).toBeVisible();
+    expect(document.querySelector("canvas, .wb-map")).toBeNull();
     expect(
-      screen.getByRole("list", { name: "Delivery records" }),
-    ).toBeInTheDocument();
+      gets.every((url) => !/mapbox|openstreetmap|nominatim/.test(url.hostname)),
+    ).toBe(true);
   });
   it("drops selection when refresh removes a record from authorized results", async () => {
     route("/volunteer/deliveries");
     await screen.findByRole("list", { name: "Delivery records" });
     await userEvent.click(
-      screen.getByRole("button", { name: "Select delivery transit for map" }),
+      screen.getByRole("button", {
+        name: "Select delivery transit for locations",
+      }),
     );
     rows = [delivery({ id: "replacement" })];
     await userEvent.click(
@@ -534,11 +493,13 @@ describe("volunteer refresh, fallback and navigation regressions", () => {
     await screen.findByRole("article");
     expect(
       screen.getByRole("button", {
-        name: "Select delivery replacement for map",
+        name: "Select delivery replacement for locations",
       }),
     ).toHaveAttribute("aria-pressed", "true");
     expect(
-      screen.queryByRole("button", { name: "Select delivery transit for map" }),
+      screen.queryByRole("button", {
+        name: "Select delivery transit for locations",
+      }),
     ).not.toBeInTheDocument();
   });
   it("retries failed My deliveries reads and keeps filter state", async () => {

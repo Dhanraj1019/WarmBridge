@@ -1,0 +1,56 @@
+{
+  "mode": "DIRECTORY_ONLY_PROPOSAL",
+  "applied": false,
+  "privateDirectory": "C:\\Users\\dhanraj\\AppData\\Local\\Temp\\warmbridge-member-review-38f66706d51b43c29bdf55cc63c627b8",
+  "manifestId": "ce7e2e80-fdb8-4050-8693-a8d2070737ca",
+  "manifestHash": "5efff49cc9c8d854c06bbe83e0449ac9d7d0199b21273acd0600cf24811a6637",
+  "transactionHash": "ebaa4824c27774256d00cc0be33d1f62a457b83e98839b920c38ea3acbbd51cc",
+  "reconciliationReference": "14b93443-5e9c-4e63-bff0-6bae83402716",
+  "managedProfiles": [
+    {
+      "role": "CENTRE_MANAGER",
+      "userId": "91230d3a-a0d1-7001-1f26-b4af2f7c3556",
+      "organizationId": "centre-a",
+      "version": 1,
+      "active": true,
+      "cognitoSubjectMatches": true,
+      "cognitoEnabled": true,
+      "cognitoStatus": "CONFIRMED"
+    },
+    {
+      "role": "VOLUNTEER",
+      "userId": "91d30d8a-e041-70cb-8724-a6d0244c8fa1",
+      "organizationId": null,
+      "version": 1,
+      "active": true,
+      "cognitoSubjectMatches": true,
+      "cognitoEnabled": true,
+      "cognitoStatus": "CONFIRMED"
+    },
+    {
+      "role": "SHELTER_MANAGER",
+      "userId": "5173ed8a-30f1-7069-7733-f31c2d7dac71",
+      "organizationId": "shelter-a",
+      "version": 1,
+      "active": true,
+      "cognitoSubjectMatches": true,
+      "cognitoEnabled": true,
+      "cognitoStatus": "CONFIRMED"
+    }
+  ],
+  "missingMembers": 3,
+  "memberPuts": 3,
+  "profileConditions": 3,
+  "organizationConditions": 2,
+  "lifecycleAbsenceConditions": 6,
+  "auditPuts": 1,
+  "checkpointPuts": 1,
+  "totalTransactionItems": 16,
+  "sourceInventoryComplete": true,
+  "profileWrites": 0,
+  "cognitoWrites": 0,
+  "guardWrites": 0,
+  "coverageWrites": 0,
+  "currentCliDirectoryOnlyApplySupported": false,
+  "fullBootstrapApplyWouldCertifyCoverage": true
+}

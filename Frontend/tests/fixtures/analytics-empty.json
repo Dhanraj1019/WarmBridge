@@ -1,0 +1,364 @@
+{
+  "campaignId": "winter-demo-2026",
+  "generatedAt": "2026-12-20T12:00:00.000Z",
+  "period": {
+    "key": "campaign",
+    "timezone": "UTC",
+    "from": null,
+    "to": "2026-12-20T12:00:00.000Z",
+    "scope": "Activity and trends only; other metrics are current or campaign-wide"
+  },
+  "organizations": {
+    "centres": 0,
+    "activeCentres": 0,
+    "shelters": 0,
+    "activeShelters": 0
+  },
+  "donations": {
+    "records": 0,
+    "pendingRecords": 0,
+    "receivedRecords": 0,
+    "cancelledRecords": 0,
+    "walkInRecords": 0,
+    "pledged": 0,
+    "pendingPledged": 0,
+    "received": 0
+  },
+  "donationCategories": [
+    {
+      "records": 0,
+      "pendingRecords": 0,
+      "receivedRecords": 0,
+      "cancelledRecords": 0,
+      "walkInRecords": 0,
+      "pledged": 0,
+      "pendingPledged": 0,
+      "received": 0,
+      "category": "BLANKET"
+    },
+    {
+      "records": 0,
+      "pendingRecords": 0,
+      "receivedRecords": 0,
+      "cancelledRecords": 0,
+      "walkInRecords": 0,
+      "pledged": 0,
+      "pendingPledged": 0,
+      "received": 0,
+      "category": "JACKET"
+    },
+    {
+      "records": 0,
+      "pendingRecords": 0,
+      "receivedRecords": 0,
+      "cancelledRecords": 0,
+      "walkInRecords": 0,
+      "pledged": 0,
+      "pendingPledged": 0,
+      "received": 0,
+      "category": "SWEATER"
+    },
+    {
+      "records": 0,
+      "pendingRecords": 0,
+      "receivedRecords": 0,
+      "cancelledRecords": 0,
+      "walkInRecords": 0,
+      "pledged": 0,
+      "pendingPledged": 0,
+      "received": 0,
+      "category": "SOCKS"
+    }
+  ],
+  "inventory": {
+    "received": 0,
+    "available": 0,
+    "reserved": 0,
+    "inTransit": 0,
+    "delivered": 0,
+    "unaccounted": 0,
+    "writtenOff": 0
+  },
+  "inventoryCategories": [
+    {
+      "received": 0,
+      "available": 0,
+      "reserved": 0,
+      "inTransit": 0,
+      "delivered": 0,
+      "unaccounted": 0,
+      "writtenOff": 0,
+      "category": "BLANKET"
+    },
+    {
+      "received": 0,
+      "available": 0,
+      "reserved": 0,
+      "inTransit": 0,
+      "delivered": 0,
+      "unaccounted": 0,
+      "writtenOff": 0,
+      "category": "JACKET"
+    },
+    {
+      "received": 0,
+      "available": 0,
+      "reserved": 0,
+      "inTransit": 0,
+      "delivered": 0,
+      "unaccounted": 0,
+      "writtenOff": 0,
+      "category": "SWEATER"
+    },
+    {
+      "received": 0,
+      "available": 0,
+      "reserved": 0,
+      "inTransit": 0,
+      "delivered": 0,
+      "unaccounted": 0,
+      "writtenOff": 0,
+      "category": "SOCKS"
+    }
+  ],
+  "requirements": {
+    "records": 0,
+    "open": 0,
+    "fulfilledRecords": 0,
+    "withdrawn": 0,
+    "requested": 0,
+    "fulfilled": 0,
+    "creditedFulfilled": 0,
+    "outstanding": 0,
+    "committed": 0,
+    "overcommitted": 0,
+    "critical": 0,
+    "high": 0,
+    "normal": 0,
+    "fulfillmentPercent": null
+  },
+  "requirementCategories": [
+    {
+      "records": 0,
+      "open": 0,
+      "fulfilledRecords": 0,
+      "withdrawn": 0,
+      "requested": 0,
+      "fulfilled": 0,
+      "creditedFulfilled": 0,
+      "outstanding": 0,
+      "committed": 0,
+      "overcommitted": 0,
+      "critical": 0,
+      "high": 0,
+      "normal": 0,
+      "fulfillmentPercent": null,
+      "category": "BLANKET"
+    },
+    {
+      "records": 0,
+      "open": 0,
+      "fulfilledRecords": 0,
+      "withdrawn": 0,
+      "requested": 0,
+      "fulfilled": 0,
+      "creditedFulfilled": 0,
+      "outstanding": 0,
+      "committed": 0,
+      "overcommitted": 0,
+      "critical": 0,
+      "high": 0,
+      "normal": 0,
+      "fulfillmentPercent": null,
+      "category": "JACKET"
+    },
+    {
+      "records": 0,
+      "open": 0,
+      "fulfilledRecords": 0,
+      "withdrawn": 0,
+      "requested": 0,
+      "fulfilled": 0,
+      "creditedFulfilled": 0,
+      "outstanding": 0,
+      "committed": 0,
+      "overcommitted": 0,
+      "critical": 0,
+      "high": 0,
+      "normal": 0,
+      "fulfillmentPercent": null,
+      "category": "SWEATER"
+    },
+    {
+      "records": 0,
+      "open": 0,
+      "fulfilledRecords": 0,
+      "withdrawn": 0,
+      "requested": 0,
+      "fulfilled": 0,
+      "creditedFulfilled": 0,
+      "outstanding": 0,
+      "committed": 0,
+      "overcommitted": 0,
+      "critical": 0,
+      "high": 0,
+      "normal": 0,
+      "fulfillmentPercent": null,
+      "category": "SOCKS"
+    }
+  ],
+  "priorities": [
+    {
+      "priority": "CRITICAL",
+      "records": 0,
+      "outstanding": 0,
+      "fulfilled": 0
+    },
+    {
+      "priority": "HIGH",
+      "records": 0,
+      "outstanding": 0,
+      "fulfilled": 0
+    },
+    {
+      "priority": "NORMAL",
+      "records": 0,
+      "outstanding": 0,
+      "fulfilled": 0
+    }
+  ],
+  "deliveries": {
+    "records": 0,
+    "ongoing": 0,
+    "awaitingAssignment": 0,
+    "awaitingPickup": 0,
+    "awaitingVerification": 0,
+    "verified": 0,
+    "cancelled": 0,
+    "allocated": 0,
+    "dispatched": 0,
+    "verifiedReceived": 0,
+    "missing": 0,
+    "unresolved": 0,
+    "resolved": 0,
+    "unresolvedMissing": 0,
+    "writtenOff": 0,
+    "completionPercent": null,
+    "states": [
+      {
+        "state": "AVAILABLE",
+        "records": 0
+      },
+      {
+        "state": "ASSIGNED",
+        "records": 0
+      },
+      {
+        "state": "IN_TRANSIT",
+        "records": 0
+      },
+      {
+        "state": "AWAITING_VERIFICATION",
+        "records": 0
+      },
+      {
+        "state": "VERIFIED",
+        "records": 0
+      },
+      {
+        "state": "CANCELLED",
+        "records": 0
+      }
+    ],
+    "duration": {
+      "minutes": null,
+      "samples": 0,
+      "unavailable": 0
+    },
+    "pickupToArrival": {
+      "minutes": null,
+      "samples": 0,
+      "unavailable": 0
+    },
+    "arrivalToVerification": {
+      "minutes": null,
+      "samples": 0,
+      "unavailable": 0
+    }
+  },
+  "volunteers": {
+    "total": 0,
+    "active": 0,
+    "inactive": 0,
+    "withAssignments": 0,
+    "withCompletions": 0,
+    "withoutCompletions": 0,
+    "unattributedDeliveries": 0
+  },
+  "centres": [],
+  "shelters": [],
+  "volunteerContributions": [],
+  "activity": {
+    "received": 0,
+    "verifiedDelivered": 0,
+    "verifiedDeliveries": 0
+  },
+  "trends": {
+    "available": true,
+    "missingVerificationTimestamps": 0,
+    "days": []
+  },
+  "attention": [
+    {
+      "kind": "critical",
+      "label": "Critical unmet requirements",
+      "count": 0,
+      "href": "/admin/requirements"
+    },
+    {
+      "kind": "verification",
+      "label": "Deliveries awaiting shelter verification",
+      "count": 0,
+      "href": "/admin/allocations"
+    },
+    {
+      "kind": "discrepancy",
+      "label": "Unresolved delivery discrepancies",
+      "count": 0,
+      "href": "/admin/allocations"
+    },
+    {
+      "kind": "assignment",
+      "label": "Deliveries awaiting assignment",
+      "count": 0,
+      "href": "/admin/allocations"
+    },
+    {
+      "kind": "inventory",
+      "label": "Available items for distribution",
+      "count": 0,
+      "href": "/admin/inventory"
+    },
+    {
+      "kind": "quality",
+      "label": "Data quality and completeness notices",
+      "count": 0,
+      "href": "/admin/analytics#data-quality"
+    }
+  ],
+  "quality": {
+    "complete": true,
+    "consistency": "Near-current, strongly consistent partition reads; not an atomic campaign snapshot",
+    "sourceCounts": {
+      "organizations": 0,
+      "inventory": 0,
+      "requirements": 0,
+      "donations": 0,
+      "deliveries": 0,
+      "members": 0
+    },
+    "warnings": [],
+    "inventoryImbalances": 0,
+    "unresolvedReferences": 0
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "authenticated": false,
+  "results": [
+    {
+      "path": "/management/organizations?type=CENTRE",
+      "status": 401,
+      "allowOrigin": "http://localhost:5173",
+      "body": {
+        "message": "Unauthorized"
+      }
+    },
+    {
+      "path": "/management/organizations?type=SHELTER",
+      "status": 401,
+      "allowOrigin": "http://localhost:5173",
+      "body": {
+        "message": "Unauthorized"
+      }
+    },
+    {
+      "path": "/users?role=VOLUNTEER",
+      "error": "TIMEOUT"
+    }
+  ]
+}

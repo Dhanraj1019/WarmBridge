@@ -1,0 +1,135 @@
+import type { InventoryDto } from "../../src/features/inventory/api";
+import type { RequirementDto } from "../../src/features/requirements/contracts";
+import { requirementQuantities } from "../../src/features/requirements/contracts";
+import type { OrganizationDto } from "../../src/features/locations/api";
+
+const updatedAt = "2026-12-18T00:00:00.000Z";
+export const organizations: OrganizationDto[] = [
+  {
+    id: "centre-a",
+    name: "Northern community collection centre",
+    publicAddress: "12 Community Road, Jaipur",
+    latitude: 0,
+    longitude: 0,
+    type: "CENTRE",
+    active: true,
+    version: 1,
+    updatedAt,
+  },
+  {
+    id: "centre-b",
+    name: "Demo winter collection centre",
+    publicAddress: "Synthetic location for local review",
+    latitude: 26,
+    longitude: 75,
+    type: "CENTRE",
+    active: true,
+    version: 1,
+    updatedAt,
+  },
+  {
+    id: "shelter-a",
+    name: "Shastri Nagar shelter",
+    publicAddress: "Authorized address unavailable",
+    type: "SHELTER",
+    active: true,
+    version: 1,
+    updatedAt,
+  },
+  {
+    id: "shelter-b",
+    name: "Community shelter",
+    publicAddress: "18 Community Road, Jaipur",
+    latitude: 26.9,
+    longitude: 75.8,
+    type: "SHELTER",
+    active: true,
+    version: 1,
+    updatedAt,
+  },
+];
+export const inventory: InventoryDto[] = [
+  {
+    centreId: "centre-a",
+    category: "BLANKET",
+    unit: "blanket",
+    available: 80,
+    receivedTotal: 100,
+    reserved: 20,
+    inTransit: 0,
+    deliveredTotal: 0,
+    unaccountedQty: 0,
+    writtenOffTotal: 0,
+    version: 1,
+    updatedAt,
+  },
+  {
+    centreId: "centre-a",
+    category: "SOCKS",
+    unit: "pair",
+    available: 35,
+    receivedTotal: 35,
+    reserved: 0,
+    inTransit: 0,
+    deliveredTotal: 0,
+    unaccountedQty: 0,
+    writtenOffTotal: 0,
+    version: 1,
+    updatedAt,
+  },
+  {
+    centreId: "centre-b",
+    category: "JACKET",
+    unit: "jacket",
+    available: 0,
+    receivedTotal: 10,
+    reserved: 10,
+    inTransit: 0,
+    deliveredTotal: 0,
+    unaccountedQty: 0,
+    writtenOffTotal: 0,
+    version: 1,
+    updatedAt,
+  },
+  {
+    centreId: "centre-unlisted",
+    category: "BLANKET",
+    unit: "blanket",
+    available: 20,
+    receivedTotal: 20,
+    reserved: 0,
+    inTransit: 0,
+    deliveredTotal: 0,
+    unaccountedQty: 0,
+    writtenOffTotal: 0,
+    version: 1,
+    updatedAt,
+  },
+];
+function requirement(
+  id: string,
+  shelterId: string,
+  urgency: RequirementDto["urgency"],
+  requestedQty: number,
+  deliveredQty: number,
+  activeAllocatedQty: number,
+): RequirementDto {
+  const row = {
+    id,
+    shelterId,
+    category: "BLANKET" as const,
+    unit: "blanket" as const,
+    urgency,
+    requestedQty,
+    deliveredQty,
+    activeAllocatedQty,
+    version: 1,
+    updatedAt,
+  };
+  return { ...row, ...requirementQuantities(row) };
+}
+export const requirements = [
+  requirement("req-critical", "shelter-a", "CRITICAL", 100, 20, 30),
+  requirement("req-high", "shelter-b", "HIGH", 60, 10, 50),
+  requirement("req-normal", "shelter-unlisted", "NORMAL", 25, 0, 0),
+];

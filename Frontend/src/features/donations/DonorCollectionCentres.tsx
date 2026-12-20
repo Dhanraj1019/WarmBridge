@@ -7,19 +7,16 @@ import { PageHeader } from "../../components/shared/PageHeader";
 import { Card } from "../../components/ui/Card";
 import { Button } from "../../components/ui/Button";
 import { buttonStyles } from "../../components/ui/buttonStyles";
-import { MapPanel } from "../maps/MapPanel";
-import { Directions } from "../maps/Directions";
-import { coordinates, isDemoLocation } from "../maps/location";
+import { Directions } from "../locations/Directions";
+import { coordinates, isDemoLocation } from "../locations/location";
 import "./donor.css";
 export function DonorCollectionCentres() {
-  const [selected, setSelected] = useState<string>();
   const [cursors, setCursors] = useState<string[]>([]);
   const query = useGetCollectionCentresQuery({
     limit: 25,
     cursor: cursors.at(-1),
   });
   const centres = query.currentData?.data ?? [];
-  const chosen = centres.find((centre) => centre.id === selected) ?? centres[0];
   return (
     <PageEntrance className="donor-workspace">
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -65,10 +62,7 @@ export function DonorCollectionCentres() {
               >
                 {centres.map((centre) => (
                   <li key={centre.id}>
-                    <Card
-                      className="donor-centre-card"
-                      data-selected={selected === centre.id}
-                    >
+                    <Card className="donor-centre-card">
                       <h2 className="flex items-start gap-2 font-semibold">
                         <Warehouse
                           size={20}
@@ -86,14 +80,6 @@ export function DonorCollectionCentres() {
                         </p>
                       )}
                       <div className="donor-centre-actions">
-                        <Button
-                          variant="quiet"
-                          aria-pressed={selected === centre.id}
-                          onClick={() => setSelected(centre.id)}
-                        >
-                          Select centre
-                          <span className="sr-only">: {centre.name}</span>
-                        </Button>
                         <Link
                           className={buttonStyles()}
                           to="/donor/donate"
@@ -132,7 +118,6 @@ export function DonorCollectionCentres() {
                 variant="secondary"
                 disabled={!cursors.length}
                 onClick={() => {
-                  setSelected(undefined);
                   setCursors(cursors.slice(0, -1));
                 }}
               >
@@ -142,54 +127,12 @@ export function DonorCollectionCentres() {
                 variant="secondary"
                 disabled={!query.currentData?.meta.nextCursor}
                 onClick={() => {
-                  setSelected(undefined);
                   setCursors([...cursors, query.currentData!.meta.nextCursor!]);
                 }}
               >
                 Next centres
               </Button>
             </nav>
-            {centres.some((centre) => coordinates(centre)) && (
-              <div className="donor-centre-map">
-                <MapPanel
-                  title="Collection centre map"
-                  publicTiles
-                  locations={centres.map((c) => ({
-                    ...c,
-                    type: "CENTRE" as const,
-                  }))}
-                  selectedLocation={selected}
-                  onLocationSelect={setSelected}
-                  aside={
-                    chosen && (
-                      <div className="space-y-3">
-                        <h3 className="font-semibold">{chosen.name}</h3>
-                        <p className="text-sm/6">{chosen.publicAddress}</p>
-                        {!coordinates(chosen) && (
-                          <p className="text-sm text-muted-foreground">
-                            Coordinates unavailable. Use the listed address.
-                          </p>
-                        )}
-                        <Link
-                          className={buttonStyles()}
-                          to="/donor/donate"
-                          state={{ centre: chosen }}
-                        >
-                          Donate here
-                        </Link>
-                        {!isDemoLocation(chosen) && (
-                          <Directions
-                            location={chosen}
-                            publicAddress
-                            label="Get directions"
-                          />
-                        )}
-                      </div>
-                    )
-                  }
-                />
-              </div>
-            )}
           </>
         )}
       </div>

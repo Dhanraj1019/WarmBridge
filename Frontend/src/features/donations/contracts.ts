@@ -14,7 +14,7 @@ export type {
   ListResponse,
   ApiResponse,
 } from "../../../../Backend/src/types/donations";
-import { locationSchema } from "../maps/location";
+import { locationSchema } from "../locations/location";
 export const publicCentreSchema = locationSchema;
 export const pledgeFormSchema = z.strictObject({
   centreId: z.string().min(1, "Choose a collection centre."),

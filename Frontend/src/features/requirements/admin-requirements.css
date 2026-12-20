@@ -1,0 +1,225 @@
+.admin-requirements-page .workspace-toolbar {
+  gap: 16px;
+  margin-top: 20px;
+}
+.admin-requirements-page .ar-list {
+  margin-top: 20px;
+}
+.admin-requirements-page .ar-grid {
+  display: grid;
+  gap: 16px;
+  align-items: stretch;
+}
+.admin-requirements-page .admin-requirement-card {
+  min-width: 0;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #172b3a;
+}
+.admin-requirements-page .ar-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+.admin-requirements-page .ar-identity {
+  min-width: 0;
+  flex: 1 1 160px;
+}
+.admin-requirements-page .ar-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.admin-requirements-page .ar-header h2 svg {
+  flex-shrink: 0;
+  color: #527a94;
+}
+.admin-requirements-page .ar-shelter {
+  margin-top: 4px;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  color: #526474;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.admin-requirements-page .ar-shelter svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+.admin-requirements-page .ar-shelter span {
+  min-width: 0;
+}
+.admin-requirements-page .ar-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 100%;
+}
+.admin-requirements-page .ar-badges > span {
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 3px 7px;
+}
+.admin-requirements-page .ar-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.admin-requirements-page .ar-metrics > div {
+  min-width: 0;
+  background: #f1f5f9;
+  border-radius: 6px;
+  padding: 8px;
+}
+.admin-requirements-page .ar-metrics [data-kind="allocated"] {
+  background: #fbf2e3;
+}
+.admin-requirements-page .ar-metrics [data-kind="verified"] {
+  background: #edf7f1;
+}
+.admin-requirements-page :is(.ar-metrics, .ar-remaining) dt {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #526474;
+}
+.admin-requirements-page .ar-metrics dd {
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+.admin-requirements-page .ar-metrics dd span {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  color: #526474;
+  margin-top: 0;
+  line-height: 1.4;
+}
+.admin-requirements-page .ar-progress-label {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.admin-requirements-page .ar-progress-label strong {
+  font-variant-numeric: tabular-nums;
+}
+.admin-requirements-page .ar-progress-track {
+  height: 6px;
+  background: #e8eff5;
+  border-radius: 4px;
+  margin-block: 4px;
+  overflow: hidden;
+}
+.admin-requirements-page .ar-progress-track > span {
+  display: block;
+  height: 100%;
+  background: #94a3b8;
+}
+.admin-requirements-page [data-progress="partial"] .ar-progress-track > span {
+  background: #527a94;
+}
+.admin-requirements-page [data-progress="fulfilled"] .ar-progress-track > span {
+  background: #27845a;
+}
+.admin-requirements-page .ar-progress p {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #526474;
+}
+.admin-requirements-page .ar-remaining {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  border-top: 1px solid #dce4eb;
+  padding-top: 8px;
+}
+.admin-requirements-page .ar-remaining dd {
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.admin-requirements-page .ar-overcommitted {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: #fbf2e3;
+  color: #92400e;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.admin-requirements-page .ar-overcommitted svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.admin-requirements-page .ar-footer {
+  border-top: 1px solid #dce4eb;
+  padding-top: 8px;
+  margin-top: auto;
+}
+.admin-requirements-page .ar-updated {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  justify-content: space-between;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #526474;
+}
+.admin-requirements-page .ar-footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px 12px;
+  justify-content: space-between;
+  margin-top: 4px;
+}
+.admin-requirements-page .ar-footer .record-details {
+  min-width: 0;
+  max-width: 100%;
+  flex: 1 1 110px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.admin-requirements-page .ar-footer summary {
+  min-height: 44px;
+  align-content: center;
+  font-size: 12px;
+}
+.admin-requirements-page .ar-footer a {
+  min-height: 44px;
+  font-size: 13px;
+  padding-inline: 12px;
+}
+.admin-requirements-page .ar-pagination {
+  margin-top: 16px;
+}
+@media (min-width: 1280px) {
+  .admin-requirements-page .ar-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .admin-requirements-page .ar-metrics dd span {
+    display: inline-block;
+    margin-left: 4px;
+  }
+}

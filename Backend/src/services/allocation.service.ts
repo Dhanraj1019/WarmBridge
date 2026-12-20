@@ -1,3 +1,4 @@
+import { organizationScope } from "../repositories/lifecycle.repository.js";
 import { locationDto } from "../repositories/organization-map.repository.js";
 import { randomUUID } from "node:crypto";
 import { getEnvironment } from "../config/env.js";
@@ -25,7 +26,7 @@ import {
   plannerLimitFailure,
 } from "../repositories/allocation-input.repository.js";
 import {
-  getProfileBySub,
+  getActorProfile,
   prepareActorCheck,
 } from "../repositories/profile.repository.js";
 import {
@@ -65,7 +66,7 @@ import type { Actor } from "../types/profile.js";
 
 async function currentAdmin(actor: Actor) {
   assertAdmin(actor);
-  const profile = await getProfileBySub(actor.userId);
+  const profile = await getActorProfile(actor);
   if (
     !profile ||
     !profile.active ||
@@ -278,32 +279,37 @@ async function mutate(
     const data = toDeliveryDto(next),
       delta = confirmation ? quantity : -quantity;
     try {
-      await commitTransaction([
-        prepareActorCheck(profile),
-        activeOrganizationCheck(centre, "CENTRE", !!confirmation),
-        activeOrganizationCheck(shelter, "SHELTER", !!confirmation),
-        prepareReservation(inventory, delta, now),
-        prepareCommitment(requirement, delta, now),
-        delivery
-          ? prepareDeliveryCancellation(delivery, now)
-          : conditionalPut(next),
-        prepareAllocationAudit(
-          actor,
-          id,
-          requestId,
-          now,
-          {
-            centreId,
-            shelterId: requirement.shelterId,
-            requirementId: requirement.id,
-            category: requirement.category,
-            quantity,
-            toState: confirmation ? "AVAILABLE" : "CANCELLED",
-          },
-          confirmation ? "ALLOCATION_CONFIRMED" : "DELIVERY_CANCELLED",
-        ),
-        prepareIdempotencyResult(scope, data, now, statusCode),
-      ]);
+      await commitTransaction(
+        [
+          prepareActorCheck(profile, actor),
+          activeOrganizationCheck(centre, "CENTRE", !!confirmation),
+          activeOrganizationCheck(shelter, "SHELTER", !!confirmation),
+          prepareReservation(inventory, delta, now),
+          prepareCommitment(requirement, delta, now),
+          delivery
+            ? prepareDeliveryCancellation(delivery, now)
+            : conditionalPut(next),
+          prepareAllocationAudit(
+            actor,
+            id,
+            requestId,
+            now,
+            {
+              centreId,
+              shelterId: requirement.shelterId,
+              requirementId: requirement.id,
+              category: requirement.category,
+              quantity,
+              toState: confirmation ? "AVAILABLE" : "CANCELLED",
+            },
+            confirmation ? "ALLOCATION_CONFIRMED" : "DELIVERY_CANCELLED",
+          ),
+          prepareIdempotencyResult(scope, data, now, statusCode),
+        ],
+        {
+          scopes: [organizationScope(centre.id), organizationScope(shelter.id)],
+        },
+      );
       return { statusCode, data };
     } catch (error) {
       await currentAdmin(actor);

@@ -1,0 +1,12 @@
+version = 0.1
+
+# Used only to prepare a non-executed change set; execution needs separate approval.
+# Reuses the verified existing stack and deployment artifact bucket.
+[review.deploy.parameters]
+stack_name = "warmbridge-dev"
+region = "ap-south-1"
+capabilities = "CAPABILITY_IAM"
+confirm_changeset = true
+resolve_s3 = false
+s3_bucket = "aws-sam-cli-managed-default-samclisourcebucket-cat9zgd3fvjv"
+s3_prefix = "warmbridge-dev/admin-api-connectivity-20261220"

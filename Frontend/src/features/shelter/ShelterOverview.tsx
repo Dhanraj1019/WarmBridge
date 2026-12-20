@@ -10,9 +10,9 @@ import { useGetDeliveriesQuery } from "../deliveries/api";
 import { deliveryError } from "../deliveries/contracts";
 import { useGetRequirementsQuery } from "../requirements/api";
 import { requirementError } from "../requirements/contracts";
-import { useGetOrganizationsQuery } from "../maps/api";
+import { useGetOrganizationsQuery } from "../locations/api";
 import { ShelterDeliveryCard } from "./ShelterDeliveryCard";
-import { ShelterConnectionMap } from "./ShelterConnectionMap";
+import { ShelterDeliveryLocations } from "./ShelterDeliveryLocations";
 import { PriorityRequirementCard } from "./PriorityRequirementCard";
 import { isOpenRequirement, priorityRequirements } from "./delivery-view";
 import "./shelter.css";
@@ -299,7 +299,7 @@ export function ShelterOverview() {
         )}
       </section>
       {!verification.isFetching && !verification.isError && (
-        <ShelterConnectionMap
+        <ShelterDeliveryLocations
           rows={rows}
           selected={selected}
           onSelect={setSelected}

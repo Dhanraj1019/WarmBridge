@@ -1,0 +1,215 @@
+{
+  "results": [
+    {
+      "width": 375,
+      "page": "overview",
+      "heading": "Shelter overview",
+      "overflow": false,
+      "mapNodes": 0,
+      "mapActions": 0,
+      "syntheticDirections": 0,
+      "emptySections": 0
+    },
+    {
+      "width": 375,
+      "page": "deliveries",
+      "heading": "Incoming deliveries",
+      "overflow": false,
+      "mapNodes": 0,
+      "mapActions": 0,
+      "syntheticDirections": 0,
+      "emptySections": 0
+    },
+    {
+      "width": 390,
+      "page": "overview",
+      "heading": "Shelter overview",
+      "overflow": false,
+      "mapNodes": 0,
+      "mapActions": 0,
+      "syntheticDirections": 0,
+      "emptySections": 0
+    },
+    {
+      "width": 390,
+      "page": "deliveries",
+      "heading": "Incoming deliveries",
+      "overflow": false,
+      "mapNodes": 0,
+      "mapActions": 0,
+      "syntheticDirections": 0,
+      "emptySections": 0
+    },
+    {
+      "width": 640,
+      "page": "overview",
+      "heading": "Shelter overview",
+      "overflow": false,
+      "mapNodes": 0,
+      "mapActions": 0,
+      "syntheticDirections": 0,
+      "emptySections": 0
+    },
+    {
+      "width": 640,
+      "page": "deliveries",
+      "heading": "Incoming deliveries",
+      "overflow": false,
+      "mapNodes": 0,
+      "mapActions": 0,
+      "syntheticDirections": 0,
+      "emptySections": 0
+    },
+    {
+      "width": 768,
+      "page": "overview",
+      "heading": "Shelter overview",
+      "overflow": false,
+      "mapNodes": 0,
+      "mapActions": 0,
+      "syntheticDirections": 0,
+      "emptySections": 0
+    },
+    {
+      "width": 768,
+      "page": "deliveries",
+      "heading": "Incoming deliveries",
+      "overflow": false,
+      "mapNodes": 0,
+      "mapActions": 0,
+      "syntheticDirections": 0,
+      "emptySections": 0
+    },
+    {
+      "width": 1024,
+      "page": "overview",
+      "heading": "Shelter overview",
+      "overflow": false,
+      "mapNodes": 0,
+      "mapActions": 0,
+      "syntheticDirections": 0,
+      "emptySections": 0
+    },
+    {
+      "width": 1024,
+      "page": "deliveries",
+      "heading": "Incoming deliveries",
+      "overflow": false,
+      "mapNodes": 0,
+      "mapActions": 0,
+      "syntheticDirections": 0,
+      "emptySections": 0
+    },
+    {
+      "width": 1280,
+      "page": "overview",
+      "heading": "Shelter overview",
+      "overflow": false,
+      "mapNodes": 0,
+      "mapActions": 0,
+      "syntheticDirections": 0,
+      "emptySections": 0
+    },
+    {
+      "width": 1280,
+      "page": "deliveries",
+      "heading": "Incoming deliveries",
+      "overflow": false,
+      "mapNodes": 0,
+      "mapActions": 0,
+      "syntheticDirections": 0,
+      "emptySections": 0
+    },
+    {
+      "width": 1440,
+      "page": "overview",
+      "heading": "Shelter overview",
+      "overflow": false,
+      "mapNodes": 0,
+      "mapActions": 0,
+      "syntheticDirections": 0,
+      "emptySections": 0
+    },
+    {
+      "width": 1440,
+      "page": "deliveries",
+      "heading": "Incoming deliveries",
+      "overflow": false,
+      "mapNodes": 0,
+      "mapActions": 0,
+      "syntheticDirections": 0,
+      "emptySections": 0
+    },
+    {
+      "width": 1920,
+      "page": "overview",
+      "heading": "Shelter overview",
+      "overflow": false,
+      "mapNodes": 0,
+      "mapActions": 0,
+      "syntheticDirections": 0,
+      "emptySections": 0
+    },
+    {
+      "width": 1920,
+      "page": "deliveries",
+      "heading": "Incoming deliveries",
+      "overflow": false,
+      "mapNodes": 0,
+      "mapActions": 0,
+      "syntheticDirections": 0,
+      "emptySections": 0
+    },
+    {
+      "width": 375,
+      "variant": "missing",
+      "overflow": false,
+      "mapNodes": 0,
+      "missing": true
+    },
+    {
+      "width": 375,
+      "variant": "private",
+      "overflow": false,
+      "mapNodes": 0,
+      "missing": false
+    },
+    {
+      "width": 375,
+      "variant": "mixed",
+      "overflow": false,
+      "mapNodes": 0,
+      "missing": false
+    },
+    {
+      "width": 375,
+      "variant": "long",
+      "overflow": false,
+      "mapNodes": 0,
+      "missing": false
+    },
+    {
+      "width": 375,
+      "variant": "empty",
+      "overflow": false,
+      "mapNodes": 0,
+      "missing": false
+    },
+    {
+      "width": 375,
+      "variant": "error",
+      "overflow": false,
+      "mapNodes": 0,
+      "missing": false
+    },
+    {
+      "width": 375,
+      "variant": "loading",
+      "overflow": false,
+      "mapNodes": 0,
+      "missing": false
+    }
+  ],
+  "errors": [],
+  "externalRequests": []
+}

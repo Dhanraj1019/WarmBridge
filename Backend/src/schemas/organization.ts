@@ -16,6 +16,12 @@ export const organizationSchema = z
     version: z.number().int().min(1).max(Number.MAX_SAFE_INTEGER),
     createdAt: z.iso.datetime(),
     updatedAt: z.iso.datetime(),
+    locationPrivacy: z
+      .enum(["PUBLIC", "PROTECTED", "DEMONSTRATION"])
+      .optional(),
+    locationSource: z.literal("MANUAL").optional(),
+    locationReviewedBy: text.optional(),
+    locationReviewedAt: z.iso.datetime().optional(),
     latitude: z.number().finite().min(-90).max(90).optional(),
     longitude: z.number().finite().min(-180).max(180).optional(),
   })

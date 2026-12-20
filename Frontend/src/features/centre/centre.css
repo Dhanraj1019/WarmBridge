@@ -144,7 +144,7 @@
   justify-content: space-between;
   margin-top: auto;
 }
-.centre-map-select {
+.centre-location-select {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
@@ -153,13 +153,12 @@
   color: var(--muted-foreground);
   font-size: 0.8125rem;
 }
-.centre-map-select[aria-pressed="true"] {
+.centre-location-select[aria-pressed="true"] {
   color: var(--primary);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.centre-state,
-.centre-map-fallback {
+.centre-state {
   padding: 1rem;
   background: var(--card);
   border: 1px solid var(--border);
@@ -216,33 +215,6 @@
   outline: 2px solid var(--ring);
   outline-offset: 3px;
 }
-.centre-connection-map {
-  margin-top: 1.25rem;
-}
-.centre-connection-map > section {
-  margin-top: 0;
-  padding: 1rem;
-}
-.centre-connection-map
-  > section:has(> header button[aria-expanded="false"])
-  > :not(header) {
-  display: none;
-}
-.centre-connection-map .map-workspace-grid {
-  grid-template-columns: minmax(0, 1fr);
-}
-.centre-connection-map .map-workspace-visual {
-  order: 1;
-}
-.centre-connection-map .map-workspace-aside {
-  order: 2;
-  border: 0;
-  padding: 0;
-}
-.centre-workspace .centre-connection-map .wb-map {
-  height: 20rem;
-  min-height: 0;
-}
 @media (min-width: 640px) {
   .centre-quick-actions a {
     flex-direction: row;
@@ -261,9 +233,6 @@
   .centre-toolbar > button {
     margin-left: auto;
   }
-  .centre-workspace .centre-connection-map .wb-map {
-    height: 25rem;
-  }
 }
 @media (min-width: 1280px) {
   .centre-toolbar-count {
@@ -272,8 +241,5 @@
   }
   .centre-quick-actions {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .centre-connection-map .map-workspace-grid {
-    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
   }
 }

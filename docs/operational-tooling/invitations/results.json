@@ -1,0 +1,423 @@
+{
+  "mode": "SYNTHETIC_ONLY",
+  "checks": 104,
+  "results": [
+    {
+      "width": 375,
+      "label": "/admin/collection-centres/centre-a"
+    },
+    {
+      "width": 375,
+      "label": "confirmation"
+    },
+    {
+      "width": 375,
+      "label": "accepted"
+    },
+    {
+      "width": 375,
+      "label": "/admin/shelters/shelter-a"
+    },
+    {
+      "width": 375,
+      "label": "confirmation"
+    },
+    {
+      "width": 375,
+      "label": "accepted"
+    },
+    {
+      "width": 375,
+      "label": "/admin/volunteers/volunteer-a"
+    },
+    {
+      "width": 375,
+      "label": "confirmation"
+    },
+    {
+      "width": 375,
+      "label": "accepted"
+    },
+    {
+      "width": 375,
+      "label": "pending-review"
+    },
+    {
+      "width": 375,
+      "label": "confirmed-acceptance"
+    },
+    {
+      "width": 375,
+      "label": "ineligible"
+    },
+    {
+      "width": 375,
+      "label": "long-error"
+    },
+    {
+      "width": 390,
+      "label": "/admin/collection-centres/centre-a"
+    },
+    {
+      "width": 390,
+      "label": "confirmation"
+    },
+    {
+      "width": 390,
+      "label": "accepted"
+    },
+    {
+      "width": 390,
+      "label": "/admin/shelters/shelter-a"
+    },
+    {
+      "width": 390,
+      "label": "confirmation"
+    },
+    {
+      "width": 390,
+      "label": "accepted"
+    },
+    {
+      "width": 390,
+      "label": "/admin/volunteers/volunteer-a"
+    },
+    {
+      "width": 390,
+      "label": "confirmation"
+    },
+    {
+      "width": 390,
+      "label": "accepted"
+    },
+    {
+      "width": 390,
+      "label": "pending-review"
+    },
+    {
+      "width": 390,
+      "label": "confirmed-acceptance"
+    },
+    {
+      "width": 390,
+      "label": "ineligible"
+    },
+    {
+      "width": 390,
+      "label": "long-error"
+    },
+    {
+      "width": 640,
+      "label": "/admin/collection-centres/centre-a"
+    },
+    {
+      "width": 640,
+      "label": "confirmation"
+    },
+    {
+      "width": 640,
+      "label": "accepted"
+    },
+    {
+      "width": 640,
+      "label": "/admin/shelters/shelter-a"
+    },
+    {
+      "width": 640,
+      "label": "confirmation"
+    },
+    {
+      "width": 640,
+      "label": "accepted"
+    },
+    {
+      "width": 640,
+      "label": "/admin/volunteers/volunteer-a"
+    },
+    {
+      "width": 640,
+      "label": "confirmation"
+    },
+    {
+      "width": 640,
+      "label": "accepted"
+    },
+    {
+      "width": 640,
+      "label": "pending-review"
+    },
+    {
+      "width": 640,
+      "label": "confirmed-acceptance"
+    },
+    {
+      "width": 640,
+      "label": "ineligible"
+    },
+    {
+      "width": 640,
+      "label": "long-error"
+    },
+    {
+      "width": 768,
+      "label": "/admin/collection-centres/centre-a"
+    },
+    {
+      "width": 768,
+      "label": "confirmation"
+    },
+    {
+      "width": 768,
+      "label": "accepted"
+    },
+    {
+      "width": 768,
+      "label": "/admin/shelters/shelter-a"
+    },
+    {
+      "width": 768,
+      "label": "confirmation"
+    },
+    {
+      "width": 768,
+      "label": "accepted"
+    },
+    {
+      "width": 768,
+      "label": "/admin/volunteers/volunteer-a"
+    },
+    {
+      "width": 768,
+      "label": "confirmation"
+    },
+    {
+      "width": 768,
+      "label": "accepted"
+    },
+    {
+      "width": 768,
+      "label": "pending-review"
+    },
+    {
+      "width": 768,
+      "label": "confirmed-acceptance"
+    },
+    {
+      "width": 768,
+      "label": "ineligible"
+    },
+    {
+      "width": 768,
+      "label": "long-error"
+    },
+    {
+      "width": 1024,
+      "label": "/admin/collection-centres/centre-a"
+    },
+    {
+      "width": 1024,
+      "label": "confirmation"
+    },
+    {
+      "width": 1024,
+      "label": "accepted"
+    },
+    {
+      "width": 1024,
+      "label": "/admin/shelters/shelter-a"
+    },
+    {
+      "width": 1024,
+      "label": "confirmation"
+    },
+    {
+      "width": 1024,
+      "label": "accepted"
+    },
+    {
+      "width": 1024,
+      "label": "/admin/volunteers/volunteer-a"
+    },
+    {
+      "width": 1024,
+      "label": "confirmation"
+    },
+    {
+      "width": 1024,
+      "label": "accepted"
+    },
+    {
+      "width": 1024,
+      "label": "pending-review"
+    },
+    {
+      "width": 1024,
+      "label": "confirmed-acceptance"
+    },
+    {
+      "width": 1024,
+      "label": "ineligible"
+    },
+    {
+      "width": 1024,
+      "label": "long-error"
+    },
+    {
+      "width": 1280,
+      "label": "/admin/collection-centres/centre-a"
+    },
+    {
+      "width": 1280,
+      "label": "confirmation"
+    },
+    {
+      "width": 1280,
+      "label": "accepted"
+    },
+    {
+      "width": 1280,
+      "label": "/admin/shelters/shelter-a"
+    },
+    {
+      "width": 1280,
+      "label": "confirmation"
+    },
+    {
+      "width": 1280,
+      "label": "accepted"
+    },
+    {
+      "width": 1280,
+      "label": "/admin/volunteers/volunteer-a"
+    },
+    {
+      "width": 1280,
+      "label": "confirmation"
+    },
+    {
+      "width": 1280,
+      "label": "accepted"
+    },
+    {
+      "width": 1280,
+      "label": "pending-review"
+    },
+    {
+      "width": 1280,
+      "label": "confirmed-acceptance"
+    },
+    {
+      "width": 1280,
+      "label": "ineligible"
+    },
+    {
+      "width": 1280,
+      "label": "long-error"
+    },
+    {
+      "width": 1440,
+      "label": "/admin/collection-centres/centre-a"
+    },
+    {
+      "width": 1440,
+      "label": "confirmation"
+    },
+    {
+      "width": 1440,
+      "label": "accepted"
+    },
+    {
+      "width": 1440,
+      "label": "/admin/shelters/shelter-a"
+    },
+    {
+      "width": 1440,
+      "label": "confirmation"
+    },
+    {
+      "width": 1440,
+      "label": "accepted"
+    },
+    {
+      "width": 1440,
+      "label": "/admin/volunteers/volunteer-a"
+    },
+    {
+      "width": 1440,
+      "label": "confirmation"
+    },
+    {
+      "width": 1440,
+      "label": "accepted"
+    },
+    {
+      "width": 1440,
+      "label": "pending-review"
+    },
+    {
+      "width": 1440,
+      "label": "confirmed-acceptance"
+    },
+    {
+      "width": 1440,
+      "label": "ineligible"
+    },
+    {
+      "width": 1440,
+      "label": "long-error"
+    },
+    {
+      "width": 1920,
+      "label": "/admin/collection-centres/centre-a"
+    },
+    {
+      "width": 1920,
+      "label": "confirmation"
+    },
+    {
+      "width": 1920,
+      "label": "accepted"
+    },
+    {
+      "width": 1920,
+      "label": "/admin/shelters/shelter-a"
+    },
+    {
+      "width": 1920,
+      "label": "confirmation"
+    },
+    {
+      "width": 1920,
+      "label": "accepted"
+    },
+    {
+      "width": 1920,
+      "label": "/admin/volunteers/volunteer-a"
+    },
+    {
+      "width": 1920,
+      "label": "confirmation"
+    },
+    {
+      "width": 1920,
+      "label": "accepted"
+    },
+    {
+      "width": 1920,
+      "label": "pending-review"
+    },
+    {
+      "width": 1920,
+      "label": "confirmed-acceptance"
+    },
+    {
+      "width": 1920,
+      "label": "ineligible"
+    },
+    {
+      "width": 1920,
+      "label": "long-error"
+    }
+  ],
+  "errors": []
+}

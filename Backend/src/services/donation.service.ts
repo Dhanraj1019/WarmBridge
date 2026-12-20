@@ -1,7 +1,8 @@
+import { organizationScope } from "../repositories/lifecycle.repository.js";
 import { randomUUID } from "node:crypto";
 import { getEnvironment } from "../config/env.js";
 import {
-  getProfileBySub,
+  getActorProfile,
   prepareActorCheck,
 } from "../repositories/profile.repository.js";
 import {
@@ -55,7 +56,7 @@ export async function createPledge(
   const body = validateRequest(pledgeRequestSchema, raw);
   const parsedKey = idempotencyKeySchema.safeParse(key);
   if (!parsedKey.success) throw invalidRequest();
-  const profile = await getProfileBySub(actor.userId);
+  const profile = await getActorProfile(actor);
   if (
     !profile ||
     !profile.active ||
@@ -101,7 +102,7 @@ export async function createPledge(
   });
   const data = toDonationDto(donation);
   const items = [
-    prepareActorCheck(profile),
+    prepareActorCheck(profile, actor),
     activeCentreCheck(org),
     prepareDonationCreation(donation),
     prepareDonationAudit(actor, id, requestId, now, {
@@ -112,9 +113,10 @@ export async function createPledge(
     prepareIdempotencyResult(scope, data, now, 201),
   ];
   try {
-    await commitTransaction(items);
+    await commitTransaction(items, { scopes: [organizationScope(org.id)] });
   } catch (error) {
     // Covers a committed response lost in transit and concurrent identical submits.
+    await getActorProfile(actor);
     const winner = await readCommittedResult(scope, donationDtoSchema, 201);
     if (winner) return winner;
     const failure = error as {

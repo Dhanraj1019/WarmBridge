@@ -137,13 +137,13 @@ export function CentreDeliveryCard({
           {onSelect && (
             <button
               type="button"
-              className="centre-map-select"
+              className="centre-location-select"
               aria-pressed={selected}
-              aria-label={`Select delivery ${shortReference(row.id)} for map`}
+              aria-label={`Select delivery ${shortReference(row.id)} for locations`}
               onClick={onSelect}
             >
               <MapPin size={16} aria-hidden="true" />
-              Select for map
+              Select for locations
             </button>
           )}
           <Link

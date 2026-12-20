@@ -144,7 +144,7 @@
   justify-content: space-between;
   margin-top: auto;
 }
-.shelter-map-select {
+.shelter-location-select {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
@@ -153,13 +153,12 @@
   color: var(--muted-foreground);
   font-size: 0.8125rem;
 }
-.shelter-map-select[aria-pressed="true"] {
+.shelter-location-select[aria-pressed="true"] {
   color: var(--primary);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.shelter-state,
-.shelter-map-fallback {
+.shelter-state {
   padding: 1rem;
   background: var(--card);
   border: 1px solid var(--border);
@@ -219,33 +218,6 @@
   outline: 2px solid var(--ring);
   outline-offset: 3px;
 }
-.shelter-connection-map {
-  margin-top: 1.25rem;
-}
-.shelter-connection-map > section {
-  margin-top: 0;
-  padding: 1rem;
-}
-.shelter-connection-map
-  > section:has(> header button[aria-expanded="false"])
-  > :not(header) {
-  display: none;
-}
-.shelter-connection-map .map-workspace-grid {
-  grid-template-columns: minmax(0, 1fr);
-}
-.shelter-connection-map .map-workspace-visual {
-  order: 1;
-}
-.shelter-connection-map .map-workspace-aside {
-  order: 2;
-  border: 0;
-  padding: 0;
-}
-.shelter-workspace .shelter-connection-map .wb-map {
-  height: 20rem;
-  min-height: 0;
-}
 @media (min-width: 640px) {
   .shelter-quick-actions a {
     flex-direction: row;
@@ -267,9 +239,6 @@
   .shelter-toolbar > button {
     margin-left: auto;
   }
-  .shelter-workspace .shelter-connection-map .wb-map {
-    height: 25rem;
-  }
 }
 @media (min-width: 1280px) {
   .shelter-toolbar-count {
@@ -278,9 +247,6 @@
   }
   .shelter-quick-actions {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .shelter-connection-map .map-workspace-grid {
-    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
   }
 }
 

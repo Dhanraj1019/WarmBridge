@@ -1,4 +1,4 @@
-﻿import { Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { ArrowRight, MapPin } from "lucide-react";
 import {
   DeliveryState,
@@ -119,13 +119,13 @@ export function VolunteerDeliveryCard({
           {onSelect && (
             <button
               type="button"
-              className="volunteer-map-select"
+              className="volunteer-location-select"
               aria-pressed={selected}
-              aria-label={`Select delivery ${shortReference(row.id)} for map`}
+              aria-label={`Select delivery ${shortReference(row.id)} for locations`}
               onClick={onSelect}
             >
               <MapPin size={16} aria-hidden="true" />
-              Select for map
+              Select for locations
             </button>
           )}
           <Link

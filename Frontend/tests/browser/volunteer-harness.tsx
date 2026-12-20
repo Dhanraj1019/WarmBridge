@@ -1,4 +1,4 @@
-﻿/** Real map renderer and application pages; all business responses below are synthetic, local and read-only. */
+/** Application pages without map rendering; all business responses below are synthetic, local and read-only. */
 import { createRoot } from "react-dom/client";
 import { Provider } from "react-redux";
 import { MemoryRouter } from "react-router-dom";
@@ -152,7 +152,7 @@ window.fetch = async (input, init) => {
   const url = new URL(request.url);
   if (url.hostname !== "warmbridge.test") return originalFetch(input, init);
   if (request.method !== "GET" && url.pathname !== "/allocations/generate")
-    throw Error("Browser map harness blocks business mutations");
+    throw Error("Browser location harness blocks business mutations");
   if (url.pathname === "/me") return ok(profile);
   if (url.pathname === "/collection-centres") return ok([centre], true);
   if (url.pathname === "/organizations")

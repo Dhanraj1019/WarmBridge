@@ -1,0 +1,22 @@
+{
+  "total": 44,
+  "passed": 42,
+  "failed": 2,
+  "files": [
+    {
+      "file": "admin-requirements.test.tsx",
+      "passed": 12,
+      "failed": 0
+    },
+    {
+      "file": "requirements.test.tsx",
+      "passed": 30,
+      "failed": 2
+    }
+  ],
+  "baselineFailures": [
+    "shelter requirement creation offers existing shelter navigation and assigned shelter without organization selection",
+    "shelter requirement creation requires review, creates strict payload and displays only confirmed server values"
+  ],
+  "newFailures": []
+}

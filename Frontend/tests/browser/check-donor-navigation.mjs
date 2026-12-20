@@ -1,16 +1,9 @@
-import { connectBrowser, mkdir, writeFile } from "./mapbox-browser.mjs";
+import { connectBrowser, mkdir, writeFile } from "./browser-client.mjs";
 const reportDir =
-  process.env.MAP_REPORT_DIR ?? "docs/mapbox-migration/donor-navigation";
+  process.env.MAP_REPORT_DIR ?? "docs/map-removal/donor-navigation";
 let activeScene;
 let errors = [];
-const {
-  cdp,
-  evaluate,
-  until,
-  click,
-  ws,
-  requests: tileRequests,
-} = await connectBrowser(
+const { cdp, evaluate, until, ws } = await connectBrowser(
   () => activeScene,
   () => errors,
 );
