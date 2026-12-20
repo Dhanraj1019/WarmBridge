@@ -1,5 +1,9 @@
 # Milestone 13.2 implementation
 
+## Milestone 13.2.1 follow-up
+
+Dual administrator location selection is implemented locally under the revised map-picker scope. Provider use and lifecycle flags remain disabled. The current checklist, actual verification and remaining account/deployment gates are maintained in [the location milestone report](ADMIN_ORGANIZATION_MAPBOX_LOCATION_MILESTONE.md). Existing milestone history below is preserved.
+
 Owner approval: local implementation only. No deployment, cloud mutations, commits or pushes.
 
 - [x] 1. Backward-compatible contracts and first-login authentication. Recovery: stale challenge failures cannot sign out a newer session; 37 authentication and 24 public-registration tests pass.

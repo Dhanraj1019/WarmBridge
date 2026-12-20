@@ -1,5 +1,15 @@
 # WarmBridge — DynamoDB Database Schema & Transaction Design
 
+### Milestone 13.2.1 — permanent location provenance (local, provider disabled)
+
+No new table/index or capacity changes. Existing ORGANIZATION keys remain `CAMP#campaign#ORG / id`. Optional `locationSource` now accepts MAPBOX in addition to MANUAL; MAPBOX requires PUBLIC classification, paired valid coordinates and strict `geocodingProvenance: { provider: MAPBOX, permanent: true, method: SEARCH|MAP_MARKER, featureId, resolvedAt }`. Provenance is forbidden for other sources. Legacy missing fields remain valid. Name-only writes preserve location and provenance. Explicit manual replacement clears old Mapbox provenance. The legacy coordinate-only operator tool refuses Mapbox-sourced records so it cannot retain false provenance after a rewrite; use the administrator form for those records.
+
+New records share `CAMP#campaign#GEO`. `GEOCODING_QUOTA` keys identify temporary/permanent actor-minute and campaign-day buckets; version/count replacement is conditional and atomic with actor authorization and dispatch reservation. Quota records expire after two days; expiry is housekeeping, never authorization. Fixed allowances are 30 temporary/5 permanent attempts per actor-minute and 100 temporary/10 permanent attempts per campaign-day. Contended reservation fails closed; no unbounded scan or in-memory-only quota.
+
+`GEOCODING_OPERATION / OP-<request fingerprint>` binds actor, campaign and ticket/context fingerprint. DISPATCHING is durably reserved before outbound permanent traffic; it stores no temporary address, coordinates, feature reference or ticket. RESOLVED adds only validated permanent data. COMMITTED adds organization ID/version and submission hash. The RESOLVED-to-COMMITTED conditional replacement shares the organization/audit/idempotency transaction, preventing duplicate organization creation or permanent-result consumption. Operation records have no TTL that could permit a second paid dispatch after uncertain outcomes. Audits add LOCATION_RESOLUTION_RESERVED and LOCATION_RESOLUTION_COMPLETED with existing minimal management metadata, without addresses, credentials or raw provider messages.
+
+These operational GEO transactions do not alter inventory or lifecycle calculations. Final organization transactions retain existing actor/epoch, expected-version and scoped guard behavior. Scoped enforcement and lifecycle actions are not enabled by this addition.
+
 **Version:** 1.1 (modular documentation)  
 **Date:** 17 December 2026 (IST)  
 **Project:** WarmBridge — Blanket Run (PS-05), WeMakeDevs × AWS Winter Hacks  

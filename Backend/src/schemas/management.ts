@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { lifecycleOperationSchema } from "./lifecycle.js";
+import { providerLocationSchema } from "./location.js";
 
 export const managementText = (min: number, max: number) =>
   z
@@ -26,7 +27,7 @@ export const manualLocationSchema = z.strictObject({
 });
 const organizationFields = {
   name: managementText(2, 150),
-  location: manualLocationSchema,
+  location: z.union([manualLocationSchema, providerLocationSchema]),
   locationPrivacy: privacySchema,
   reviewReason: managementText(5, 500),
   confirmPublicDisclosure: z.boolean().optional(),

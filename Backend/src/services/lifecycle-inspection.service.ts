@@ -298,7 +298,7 @@ export async function inspectLifecycle(
         !org.locationPrivacy ||
         !org.locationReviewedBy ||
         !org.locationReviewedAt ||
-        org.locationSource !== "MANUAL")
+        (org.locationSource !== "MANUAL" && org.locationSource !== "MAPBOX"))
     )
       block("DATA_REVIEW_REQUIRED");
   }

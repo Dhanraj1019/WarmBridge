@@ -4,6 +4,24 @@ Transform: AWS::Serverless-2016-10-31
 
 Description: WarmBridge Serverless Backend
 
+Parameters:
+  LocationProviderEnabled:
+    Type: String
+    Default: "false"
+    AllowedValues: ["false", "true"]
+  MapboxBillingApproved:
+    Type: String
+    Default: "false"
+    AllowedValues: ["false", "true"]
+  MapboxServerToken:
+    Type: String
+    NoEcho: true
+    Default: ""
+  LocationSelectionSigningKey:
+    Type: String
+    NoEcho: true
+    Default: ""
+
 Globals:
   Function:
     Runtime: nodejs22.x
@@ -550,9 +568,27 @@ Resources:
           TABLE_NAME: !Ref WarmBridgeTable
           USER_POOL_ID: !Ref WarmBridgeUserPool
           LIFECYCLE_ACTIONS_ENABLED: "false"
+          LOCATION_PROVIDER_ENABLED: !Ref LocationProviderEnabled
+          MAPBOX_BILLING_APPROVED: !Ref MapboxBillingApproved
+          MAPBOX_SERVER_TOKEN: !Ref MapboxServerToken
+          LOCATION_SELECTION_SIGNING_KEY: !Ref LocationSelectionSigningKey
       Policies:
         - Version: "2012-10-17"
           Statement:
+            - Effect: Allow
+              Action: dynamodb:GetItem
+              Resource: !GetAtt WarmBridgeTable.Arn
+              Condition:
+                ForAllValues:StringLike:
+                  dynamodb:LeadingKeys: ["CAMP#winter-demo-2026#GEO"]
+            - Effect: Allow
+              Action: dynamodb:PutItem
+              Resource: !GetAtt WarmBridgeTable.Arn
+              Condition:
+                ForAnyValue:StringEquals:
+                  dynamodb:EnclosingOperation: [TransactWriteItems]
+                ForAllValues:StringLike:
+                  dynamodb:LeadingKeys: ["CAMP#winter-demo-2026#GEO"]
             - Effect: Allow
               Action: dynamodb:GetItem
               Resource: !GetAtt WarmBridgeTable.Arn
@@ -690,6 +726,30 @@ Resources:
             ApiId: !Ref WarmBridgeApi
             Path: /management-operations
             Method: GET
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
+        LocationConfiguration:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /locations/config
+            Method: GET
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
+        LocationSuggestions:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /locations/suggestions
+            Method: POST
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
+        LocationReversePreview:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /locations/preview-reverse
+            Method: POST
             Auth:
               Authorizer: WarmBridgeJwtAuthorizer
         ManagedUserInvitationStatus:

@@ -135,6 +135,29 @@ describe("operator-only organization location configuration", () => {
       expect.stringContaining('"latitude": 0'),
     );
   });
+  it("refuses to retain Mapbox provenance after a legacy coordinate-only rewrite", async () => {
+    db.save(
+      org("centre-a", "CENTRE", {
+        locationPrivacy: "PUBLIC",
+        locationSource: "MAPBOX",
+        latitude: 26.9,
+        longitude: 75.8,
+        geocodingProvenance: {
+          provider: "MAPBOX",
+          permanent: true,
+          method: "SEARCH",
+          featureId: "synthetic-feature",
+          resolvedAt: stamp,
+        },
+      }),
+    );
+    await expect(
+      configureLocation(locationOptions([...args, "--apply"]), deps),
+    ).rejects.toThrow("cannot preserve permanent geocoding provenance");
+    expect(
+      db.calls.some((command) => command instanceof TransactWriteCommand),
+    ).toBe(false);
+  });
   it("applies a versioned coordinate-only update with immutable operator audit after typed approval", async () => {
     await configureLocation(locationOptions([...args, "--apply"]), deps);
     expect(deps.confirm).toHaveBeenCalledWith(

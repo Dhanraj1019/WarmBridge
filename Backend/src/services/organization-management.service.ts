@@ -26,6 +26,12 @@ import {
   replaceVersioned,
 } from "../repositories/management.repository.js";
 import { HttpError, DatabaseOperationError } from "../utils/errors.js";
+import {
+  authorizeLocation,
+  resolveSubmittedLocation,
+  consumeResolution,
+  type ResolvedLocation,
+} from "./location.service.js";
 
 export function organizationManagementDto(org: Organization) {
   return {
@@ -101,12 +107,49 @@ export async function saveOrganization(
   )
     throw conflict();
   const configuration = "location" in body ? body : null;
-  const coordinates = configuration
-    ? configuration.location.coordinates
-    : old?.latitude === undefined
-      ? null
-      : { latitude: old.latitude, longitude: old.longitude! };
-  const address = configuration?.location.publicAddress ?? old!.publicAddress;
+  let resolved: ResolvedLocation | undefined;
+  if (configuration?.location.mode === "MAPBOX") {
+    if (old?.active) throw conflict();
+    const context = await authorizeLocation(actor, {
+      type: old?.type ?? ("type" in body ? body.type : undefined),
+      ...(old ? { organizationId: old.id, expectedVersion: old.version } : {}),
+      locationPrivacy: configuration.locationPrivacy,
+      confirmPublicDisclosure: configuration.confirmPublicDisclosure,
+    });
+    resolved = await resolveSubmittedLocation(
+      actor,
+      context,
+      configuration.location.ticket,
+      requestId,
+    );
+    if (resolved.operation.stage === "COMMITTED") {
+      if (resolved.operation.submissionHash !== scope.requestHash)
+        throw conflict();
+      return {
+        data: {
+          id: resolved.operation.organizationId!,
+          version: resolved.operation.organizationVersion!,
+          active: false,
+        },
+        statusCode: id ? 200 : 201,
+      };
+    }
+  }
+  const coordinates = resolved
+    ? {
+        latitude: resolved.location.latitude,
+        longitude: resolved.location.longitude,
+      }
+    : configuration?.location.mode === "MANUAL"
+      ? configuration.location.coordinates
+      : old?.latitude === undefined
+        ? null
+        : { latitude: old.latitude, longitude: old.longitude! };
+  const address =
+    resolved?.location.publicAddress ??
+    (configuration?.location.mode === "MANUAL"
+      ? configuration.location.publicAddress
+      : old!.publicAddress);
   const privacy = configuration?.locationPrivacy ?? old?.locationPrivacy;
   const locationChanged =
     old &&
@@ -141,7 +184,10 @@ export async function saveOrganization(
     locationPrivacy: privacy,
     ...(configuration
       ? {
-          locationSource: "MANUAL",
+          locationSource: resolved ? "MAPBOX" : "MANUAL",
+          ...(resolved
+            ? { geocodingProvenance: resolved.location.provenance }
+            : {}),
           locationReviewedBy: actor.userId,
           locationReviewedAt: now,
         }
@@ -149,6 +195,7 @@ export async function saveOrganization(
           locationSource: old?.locationSource,
           locationReviewedBy: old?.locationReviewedBy,
           locationReviewedAt: old?.locationReviewedAt,
+          geocodingProvenance: old?.geocodingProvenance,
         }),
     ...(coordinates ?? {}),
   });
@@ -160,6 +207,9 @@ export async function saveOrganization(
     id ? 200 : 201,
     data,
     [
+      ...(resolved
+        ? [consumeResolution(resolved, orgId, next.version, scope.requestHash)]
+        : []),
       old ? replaceVersioned(next, old.version) : conditionalPut(next),
       managementAudit(
         actor,

@@ -135,6 +135,8 @@ beforeEach(() => {
       const request = input instanceof Request ? input : new Request(input);
       requests.push(request.clone());
       const url = new URL(request.url);
+      if (url.pathname === "/locations/config")
+        return response({ enabled: false });
       if (
         request.method === "GET" &&
         (url.pathname === "/management/organizations" ||
@@ -560,7 +562,10 @@ it("requires explicit public disclosure consent before submitting manual coordin
       "Confirm the public disclosure review before saving.",
     ),
   ).toBeInTheDocument();
-  expect(requests).toHaveLength(0);
+  expect(
+    requests.filter((r) => new URL(r.url).pathname !== "/locations/config"),
+  ).toHaveLength(0);
+  expect(requests.every((r) => r.method === "GET")).toBe(true);
   fireEvent.click(
     screen.getByLabelText(/I have reviewed and approve public disclosure/),
   );

@@ -1,0 +1,73 @@
+{
+  "total": 571,
+  "passed": 558,
+  "failed": 13,
+  "historicalBaseline": [
+    {
+      "file": "deliveries.test.tsx",
+      "name": "role-specific delivery workspace renders real available tasks and volunteer navigation without automatic claims"
+    },
+    {
+      "file": "deliveries.test.tsx",
+      "name": "role-specific delivery workspace admin history reflects assigned/verified states and only available unclaimed tasks expose cancellation"
+    },
+    {
+      "file": "deliveries.test.tsx",
+      "name": "M12.1 actual shelter receipt reviews and confirms explicit actual receipt 46 without optimistic fulfillment"
+    },
+    {
+      "file": "deliveries.test.tsx",
+      "name": "M12.1 actual shelter receipt reviews and confirms explicit actual receipt 0 without optimistic fulfillment"
+    },
+    {
+      "file": "deliveries.test.tsx",
+      "name": "M12.1 administrator review and stock presentation filters pending/resolved cases with bounded requests and review links"
+    },
+    {
+      "file": "donations.test.tsx",
+      "name": "public directory and donor navigation loads public centres without Cognito or bearer headers and labels synthetic locations"
+    },
+    {
+      "file": "donations.test.tsx",
+      "name": "pledge review, commit and uncertain retries requires review, sends the strict payload once, then shows committed reference and drop-off instructions"
+    },
+    {
+      "file": "donations.test.tsx",
+      "name": "history, detail and cache retries a failed detail read without implying that a new pledge was submitted"
+    },
+    {
+      "file": "receipts.test.tsx",
+      "name": "inventory projection, pagination, read-only admin and cache tags renders actual counters with responsive card grids and no stock editing controls"
+    },
+    {
+      "file": "requirements.test.tsx",
+      "name": "shelter requirement creation offers existing shelter navigation and assigned shelter without organization selection"
+    },
+    {
+      "file": "requirements.test.tsx",
+      "name": "shelter requirement creation requires review, creates strict payload and displays only confirmed server values"
+    }
+  ],
+  "additional": [
+    {
+      "file": "admin-requirements.test.tsx",
+      "name": "preserves category/status parameters, independent cursor history, refresh and empty continuation"
+    },
+    {
+      "file": "deliveries.test.tsx",
+      "name": "role-specific delivery workspace shows the scoped delivery workspace for SHELTER_MANAGER without caller-supplied organization filters"
+    }
+  ],
+  "locationManagementFailures": [],
+  "qualifications": {
+    "historicalBaselineFailures": 11,
+    "staleDeliveryHeading": "Unchanged delivery test expects the old combined incoming-card heading.",
+    "administratorRequirementsIsolation": {
+      "passed": 12,
+      "failed": 0,
+      "evidence": "mapbox-location-admin-requirements-isolated.json"
+    },
+    "fullSuiteGreen": false,
+    "managementLocationFailures": 0
+  }
+}

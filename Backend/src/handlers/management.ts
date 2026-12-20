@@ -4,6 +4,10 @@ import {
   retryLifecycle,
 } from "../services/lifecycle.service.js";
 import {
+  locationPreview,
+  locationProviderEnabled,
+} from "../services/location.service.js";
+import {
   invitationStatus,
   resendInvitation,
   retryInvitation,
@@ -79,6 +83,27 @@ export const lambdaHandler: APIGatewayProxyHandlerV2WithJWTAuthorizer = async (
       queryValues[key] = value;
     }
     const query = validateRequest(querySchema, queryValues);
+    if (event.routeKey === "GET /locations/config")
+      return successResponse({ enabled: locationProviderEnabled() }, requestId);
+    if (
+      event.routeKey === "POST /locations/suggestions" ||
+      event.routeKey === "POST /locations/preview-reverse"
+    ) {
+      if (Object.keys(queryValues).length)
+        throw new HttpError(
+          400,
+          "VALIDATION_ERROR",
+          "Location requests do not accept query fields.",
+        );
+      return successResponse(
+        await locationPreview(
+          actor,
+          jsonBody(event),
+          event.routeKey.endsWith("preview-reverse"),
+        ),
+        requestId,
+      );
+    }
     if (event.routeKey === "GET /users/{id}/invitation" && id)
       return successResponse(await invitationStatus(actor, id), requestId);
     if (event.routeKey === "POST /users/{id}/invitation" && id) {

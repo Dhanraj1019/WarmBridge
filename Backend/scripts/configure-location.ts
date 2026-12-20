@@ -164,6 +164,10 @@ export async function configureLocation(
     return row;
   };
   const current = await read();
+  if (current.locationSource === "MAPBOX")
+    throw Error(
+      "Use the administrator location form to replace a Mapbox location. This legacy operator tool cannot preserve permanent geocoding provenance after a coordinate-only change.",
+    );
   if (options.geocode) {
     const suggestion = await geocode({
       address: current.publicAddress,

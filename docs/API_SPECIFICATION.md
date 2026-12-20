@@ -1,5 +1,15 @@
 # WarmBridge — HTTP API Specification & Integration Contract
 
+### Milestone 13.2.1 — administrator location selection (local, provider disabled)
+
+Existing organization routes and resource identities remain unchanged. `GET /locations/config` (ADMIN) returns `{ enabled: boolean }` in the existing success envelope. Enabled requires server-owned provider/billing flags and separate configured server/signing credentials. It does not authorize provider use by itself; account, storage and billing review precede operator enablement.
+
+`POST /locations/suggestions` accepts `{ context, query }`; `POST /locations/preview-reverse` accepts `{ context, point: { latitude, longitude } }`. Context is `{ type: CENTRE|SHELTER, locationPrivacy: PUBLIC, confirmPublicDisclosure: true, organizationId?, expectedVersion? }`, with the last two paired for existing organizations. Existing targets must be inactive, current-version, same-campaign and already reviewed PUBLIC. Requests cannot override protected, unreviewed or demonstration classifications. Queries have 3–256 characters, at most 20 words, no control characters or semicolon. Responses contain at most ten temporary `{ address, latitude, longitude, featureId, method: SEARCH|MAP_MARKER, ticket }` selections; reverse preview returns at most one. Responses are `no-store`. Preview payloads and tickets are not persisted in DynamoDB or audit logs.
+
+Existing `POST /organizations` and `PATCH /organizations/{id}` additionally accept `location: { mode: MAPBOX, ticket, confirmed: true }`. All other existing organization/review/version/idempotency fields remain required as applicable. No client address, coordinates or permanent-rights assertion is accepted in this mode. Backend permanent resolution runs only inside final organization submission, using the ticket-bound selected feature or marker point. Server-validated permanent results and provenance are committed with the existing organization, audit and idempotency transaction. The original MANUAL mode remains backward compatible; protected and demonstration locations retain that reviewed internal workflow. Active locations cannot move.
+
+No standalone permanent-resolution endpoint exists. Preview operations never invoke permanent geocoding. Durable GEO dispatch/resolution records prevent duplicate paid dispatch across unchanged submissions, including different request keys. Uncertain dispatch returns an unavailable/conflict response and requires operator review rather than automatic paid retry. Resolved permanent data may be reused safely after a local commit failure. Existing manager creation remains a separate Cognito operation; accepting it does not mean provisioning completed or email arrived. `locationSource` in administrative organization DTOs now also accepts MAPBOX. All lifecycle flags remain disabled.
+
 **Version:** 1.1 (modular documentation)  
 **Date:** 17 December 2026 (IST)  
 **Project:** WarmBridge — Blanket Run (PS-05), WeMakeDevs × AWS Winter Hacks  

@@ -1,0 +1,12 @@
+.organization-location-picker { min-width: 0; display: grid; gap: 12px; padding: 14px; border: 1px solid #dce4eb; border-radius: 8px; background: #f8fafc; color: #172b3a; }
+.location-methods { display: flex; flex-wrap: wrap; gap: 8px; }
+.location-combobox { min-width: 0; position: relative; }
+.location-combobox [role="listbox"] { position: absolute; z-index: 20; top: 100%; left: 0; right: 0; max-height: 280px; overflow-y: auto; border: 1px solid #8798a6; border-radius: 6px; background: white; }
+.location-combobox [role="option"] button { min-height: 44px; padding: 10px 12px; text-align: left; width: 100%; overflow-wrap: anywhere; }
+.location-combobox [aria-selected="true"], .location-combobox [role="option"] button:hover { background: #e8eff5; }
+.location-map-frame { min-width: 0; border: 1px solid #dce4eb; border-radius: 6px; overflow: hidden; }
+.location-map { width: 100%; height: 240px; background: #e8eff5; }
+.location-selection-summary { min-width: 0; padding: 12px; background: #e8eff5; border-radius: 6px; overflow-wrap: anywhere; }
+.location-selection-summary dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin: 8px 0; font-size: 13px; }
+.location-selection-summary dt { color: #526474; }
+@media (min-width: 640px) { .location-map { height: 280px; } }

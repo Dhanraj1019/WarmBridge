@@ -118,7 +118,7 @@ describe("provider-independent location presentation", () => {
       expect(screen.queryByRole("button")).not.toBeInTheDocument();
     },
   );
-  it("keeps the deleted renderer directory absent and production source provider-free", () => {
+  it("keeps the deleted maps directory absent and allows Mapbox only in the administrator form picker", () => {
     expect(existsSync("src/features/maps")).toBe(false);
     function sources(path: string): string[] {
       return readdirSync(path, { withFileTypes: true }).flatMap((entry) =>
@@ -131,8 +131,14 @@ describe("provider-independent location presentation", () => {
     }
     for (const file of sources("src")) {
       expect(readFileSync(file, "utf8"), file).not.toMatch(
-        /features\/maps|\.\.\/maps\/|from ["'](?:mapbox-gl|leaflet|react-leaflet)|tile\.openstreetmap|nominatim|map-workspace|wb-map/,
+        /features\/maps|\.\.\/maps\/|from ["'](?:leaflet|react-leaflet)|tile\.openstreetmap|nominatim|map-workspace|wb-map/,
       );
+      if (
+        file !== join("src", "features", "locations", "LocationMapPicker.tsx")
+      )
+        expect(readFileSync(file, "utf8"), file).not.toMatch(
+          /(?:from\s*|import\s*\()["']mapbox-gl/,
+        );
     }
   });
 });

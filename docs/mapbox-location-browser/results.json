@@ -1,0 +1,136 @@
+{
+  "results": [
+    {
+      "width": 375,
+      "path": "/admin/collection-centres/new",
+      "passed": true,
+      "mapHeight": 240,
+      "requests": 3
+    },
+    {
+      "width": 375,
+      "path": "/admin/shelters/new",
+      "passed": true,
+      "mapHeight": 240,
+      "requests": 3
+    },
+    {
+      "width": 390,
+      "path": "/admin/collection-centres/new",
+      "passed": true,
+      "mapHeight": 240,
+      "requests": 3
+    },
+    {
+      "width": 390,
+      "path": "/admin/shelters/new",
+      "passed": true,
+      "mapHeight": 240,
+      "requests": 3
+    },
+    {
+      "width": 640,
+      "path": "/admin/collection-centres/new",
+      "passed": true,
+      "mapHeight": 280,
+      "requests": 3
+    },
+    {
+      "width": 640,
+      "path": "/admin/shelters/new",
+      "passed": true,
+      "mapHeight": 280,
+      "requests": 3
+    },
+    {
+      "width": 768,
+      "path": "/admin/collection-centres/new",
+      "passed": true,
+      "mapHeight": 280,
+      "requests": 3
+    },
+    {
+      "width": 768,
+      "path": "/admin/shelters/new",
+      "passed": true,
+      "mapHeight": 280,
+      "requests": 3
+    },
+    {
+      "width": 1024,
+      "path": "/admin/collection-centres/new",
+      "passed": true,
+      "mapHeight": 280,
+      "requests": 3
+    },
+    {
+      "width": 1024,
+      "path": "/admin/shelters/new",
+      "passed": true,
+      "mapHeight": 280,
+      "requests": 3
+    },
+    {
+      "width": 1280,
+      "path": "/admin/collection-centres/new",
+      "passed": true,
+      "mapHeight": 280,
+      "requests": 3
+    },
+    {
+      "width": 1280,
+      "path": "/admin/shelters/new",
+      "passed": true,
+      "mapHeight": 280,
+      "requests": 3
+    },
+    {
+      "width": 1440,
+      "path": "/admin/collection-centres/new",
+      "passed": true,
+      "mapHeight": 280,
+      "requests": 3
+    },
+    {
+      "width": 1440,
+      "path": "/admin/shelters/new",
+      "passed": true,
+      "mapHeight": 280,
+      "requests": 3
+    },
+    {
+      "width": 1920,
+      "path": "/admin/collection-centres/new",
+      "passed": true,
+      "mapHeight": 280,
+      "requests": 3
+    },
+    {
+      "width": 1920,
+      "path": "/admin/shelters/new",
+      "passed": true,
+      "mapHeight": 280,
+      "requests": 3
+    },
+    {
+      "scene": "long",
+      "passed": true
+    },
+    {
+      "scene": "empty",
+      "passed": true
+    },
+    {
+      "scene": "error",
+      "passed": true
+    },
+    {
+      "scene": "disabled",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "mockSdk": true,
+  "mockProvider": true
+}

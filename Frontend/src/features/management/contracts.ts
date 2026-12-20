@@ -17,7 +17,7 @@ export const managedOrganizationSchema = z
       "DEMONSTRATION",
       "UNREVIEWED",
     ]),
-    locationSource: z.enum(["MANUAL", "LEGACY_UNKNOWN"]),
+    locationSource: z.enum(["MANUAL", "MAPBOX", "LEGACY_UNKNOWN"]),
     latitude: z.number().finite().min(-90).max(90).optional(),
     longitude: z.number().finite().min(-180).max(180).optional(),
   })

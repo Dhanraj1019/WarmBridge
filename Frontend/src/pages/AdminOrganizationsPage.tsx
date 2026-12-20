@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { Card } from "../components/ui/Card";
 import { Input } from "../components/ui/Input";
@@ -11,6 +11,7 @@ import {
   useManagementOrganizationsQuery,
   useManagementOrganizationQuery,
   useSaveManagementOrganizationMutation,
+  useProvisionManagementUserMutation,
 } from "../features/management/api";
 import type { ManagedOrganization } from "../features/management/contracts";
 import {
@@ -21,6 +22,11 @@ import {
 import { ManagementDirectory } from "../features/management/ManagementDirectory";
 import { useSubmission } from "../features/management/useSubmission";
 import { LifecycleControls } from "../features/management/LifecyclePanels";
+import { OrganizationLocationPicker } from "../features/locations/OrganizationLocationPicker";
+import {
+  useLocationConfigurationQuery,
+  type LocationSelection,
+} from "../features/locations/selection-api";
 
 function OrganizationForm({
   type,
@@ -32,6 +38,14 @@ function OrganizationForm({
   base: string;
 }) {
   const [save] = useSaveManagementOrganizationMutation();
+  const [provision] = useProvisionManagementUserMutation();
+  const [managerName, setManagerName] = useState("");
+  const [managerEmail, setManagerEmail] = useState("");
+  const managerKeys = useRef(new Map<string, string>());
+  const [createdOrganization, setCreatedOrganization] = useState<{
+    id: string;
+    version: number;
+  }>();
   const navigate = useNavigate();
   const submission = useSubmission();
   const [coordinateError, setCoordinateError] = useState("");
@@ -44,6 +58,34 @@ function OrganizationForm({
       ? ""
       : (organization?.locationPrivacy ?? "PROTECTED"),
   );
+  const [publicConsent, setPublicConsent] = useState(false);
+  const [selection, setSelection] = useState<LocationSelection>();
+  const providerPermitted =
+    locationEditable &&
+    privacy === "PUBLIC" &&
+    (!organization || organization.locationPrivacy === "PUBLIC");
+  const config = useLocationConfigurationQuery("admin", {
+    skip: !providerPermitted,
+  });
+  const providerEnabled =
+    providerPermitted && !config.isError && config.data?.data.enabled === true;
+  const inviteManager = async (target: { id: string; version: number }) => {
+    const body = {
+      displayName: managerName.trim(),
+      email: managerEmail.trim(),
+      role: type === "CENTRE" ? "CENTRE_MANAGER" : "SHELTER_MANAGER",
+      organizationId: target.id,
+      expectedOrganizationVersion: target.version,
+    };
+    const identity = JSON.stringify(body);
+    let key = managerKeys.current.get(identity);
+    if (!key) {
+      key = crypto.randomUUID();
+      managerKeys.current.set(identity, key);
+    }
+    const result = await provision({ body, key }).unwrap();
+    navigate(`/admin/management-operations/${result.data.operationId}`);
+  };
   return (
     <Card>
       <form
@@ -52,6 +94,19 @@ function OrganizationForm({
         onSubmit={(event) => {
           event.preventDefault();
           setCoordinateError("");
+          if (createdOrganization) {
+            void submission.submit(
+              { createdOrganization, managerName, managerEmail },
+              () => inviteManager(createdOrganization),
+            );
+            return;
+          }
+          if (providerEnabled && (!publicConsent || !selection)) {
+            setCoordinateError(
+              "Select and confirm a public location before saving.",
+            );
+            return;
+          }
           const form = new FormData(event.currentTarget);
           const lat = String(form.get("latitude") ?? "").trim(),
             lon = String(form.get("longitude") ?? "").trim();
@@ -86,13 +141,22 @@ function OrganizationForm({
                 }
               : {
                   name: String(form.get("name")).trim(),
-                  location: {
-                    mode: "MANUAL",
-                    publicAddress: String(form.get("publicAddress")).trim(),
-                    coordinates: lat
-                      ? { latitude: Number(lat), longitude: Number(lon) }
-                      : null,
-                  },
+                  location:
+                    providerEnabled && selection
+                      ? {
+                          mode: "MAPBOX",
+                          ticket: selection.ticket,
+                          confirmed: true,
+                        }
+                      : {
+                          mode: "MANUAL",
+                          publicAddress: String(
+                            form.get("publicAddress"),
+                          ).trim(),
+                          coordinates: lat
+                            ? { latitude: Number(lat), longitude: Number(lon) }
+                            : null,
+                        },
                   locationPrivacy: privacy,
                   reviewReason: String(form.get("reviewReason")).trim(),
                   confirmPublicDisclosure: form.get("publicReview") === "on",
@@ -106,6 +170,11 @@ function OrganizationForm({
               body,
               key,
             }).unwrap();
+            if (!organization && managerName.trim() && managerEmail.trim()) {
+              setCreatedOrganization(result.data);
+              await inviteManager(result.data);
+              return;
+            }
             navigate(`${base}/${encodeURIComponent(result.data.id)}`, {
               state: {
                 managementNotice: organization
@@ -118,139 +187,242 @@ function OrganizationForm({
       >
         {submission.error && <FormAlert>{submission.error}</FormAlert>}
         {coordinateError && <FormAlert>{coordinateError}</FormAlert>}
-        <div>
-          <Label htmlFor="org-name">Name</Label>
-          <Input
-            id="org-name"
-            name="name"
-            required
-            minLength={2}
-            maxLength={150}
-            defaultValue={organization?.name}
-            disabled={submission.pending}
-          />
-        </div>
-        {organization && !organization.active && (
-          <label className="flex min-h-11 items-center gap-3 text-sm">
-            <input
-              type="checkbox"
-              checked={editLocation}
-              disabled={submission.pending}
-              onChange={(event) => setEditLocation(event.target.checked)}
-            />
-            Update address, coordinates and privacy review
-          </label>
-        )}
-        <div>
-          <Label htmlFor="org-address">Address</Label>
-          <Input
-            id="org-address"
-            name="publicAddress"
-            required
-            maxLength={500}
-            defaultValue={organization?.publicAddress}
-            disabled={submission.pending || !locationEditable}
-          />
-        </div>
-        {organization?.active && (
-          <p className="text-sm text-muted-foreground">
-            Location changes are permitted only while the organization is
-            inactive.
+        {createdOrganization && (
+          <p role="status" className="rounded-md bg-warning-bg p-3 text-sm">
+            Organization saved. Manager provisioning has not been confirmed.
+            Retry the unchanged manager details to recover the same invitation
+            request, or open the saved organization.
           </p>
         )}
-        <div className="grid gap-4 sm:grid-cols-2">
+        <fieldset
+          className="grid min-w-0 gap-5"
+          disabled={submission.pending || !!createdOrganization}
+        >
           <div>
-            <Label htmlFor="org-lat">Latitude (optional)</Label>
+            <Label htmlFor="org-name">Name</Label>
             <Input
-              id="org-lat"
-              name="latitude"
-              type="number"
-              min={-90}
-              max={90}
-              step="any"
-              defaultValue={organization?.latitude}
-              disabled={submission.pending || !locationEditable}
+              id="org-name"
+              name="name"
+              required
+              minLength={2}
+              maxLength={150}
+              defaultValue={organization?.name}
+              disabled={submission.pending}
             />
           </div>
+          {organization && !organization.active && (
+            <label className="flex min-h-11 items-center gap-3 text-sm">
+              <input
+                type="checkbox"
+                checked={editLocation}
+                disabled={submission.pending}
+                onChange={(event) => setEditLocation(event.target.checked)}
+              />
+              Update address, coordinates and privacy review
+            </label>
+          )}
+          {!providerEnabled && (
+            <div>
+              <Label htmlFor="org-address">Address</Label>
+              <Input
+                id="org-address"
+                name="publicAddress"
+                required
+                maxLength={500}
+                defaultValue={organization?.publicAddress}
+                disabled={submission.pending || !locationEditable}
+              />
+            </div>
+          )}
+          {organization?.active && (
+            <p className="text-sm text-muted-foreground">
+              Location changes are permitted only while the organization is
+              inactive.
+            </p>
+          )}
+          {!providerEnabled && (
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <Label htmlFor="org-lat">Latitude (optional)</Label>
+                <Input
+                  id="org-lat"
+                  name="latitude"
+                  type="number"
+                  min={-90}
+                  max={90}
+                  step="any"
+                  defaultValue={organization?.latitude}
+                  disabled={submission.pending || !locationEditable}
+                />
+              </div>
+              <div>
+                <Label htmlFor="org-lon">Longitude (optional)</Label>
+                <Input
+                  id="org-lon"
+                  name="longitude"
+                  type="number"
+                  min={-180}
+                  max={180}
+                  step="any"
+                  defaultValue={organization?.longitude}
+                  disabled={submission.pending || !locationEditable}
+                />
+              </div>
+            </div>
+          )}
           <div>
-            <Label htmlFor="org-lon">Longitude (optional)</Label>
-            <Input
-              id="org-lon"
-              name="longitude"
-              type="number"
-              min={-180}
-              max={180}
-              step="any"
-              defaultValue={organization?.longitude}
+            <Label htmlFor="org-privacy">Location privacy</Label>
+            <Select
+              id="org-privacy"
+              name="privacy"
+              value={
+                !locationEditable && organization
+                  ? organization.locationPrivacy
+                  : privacy
+              }
+              onChange={(event) => {
+                setPrivacy(event.target.value);
+                setSelection(undefined);
+                setPublicConsent(false);
+              }}
+              required={locationEditable}
               disabled={submission.pending || !locationEditable}
-            />
-          </div>
-        </div>
-        <div>
-          <Label htmlFor="org-privacy">Location privacy</Label>
-          <Select
-            id="org-privacy"
-            name="privacy"
-            value={
-              !locationEditable && organization
-                ? organization.locationPrivacy
-                : privacy
-            }
-            onChange={(event) => setPrivacy(event.target.value)}
-            required={locationEditable}
-            disabled={submission.pending || !locationEditable}
-          >
-            {organization?.locationPrivacy === "UNREVIEWED" && (
-              <option value="UNREVIEWED">
-                Unreviewed — existing classification
-              </option>
-            )}
-            {locationEditable &&
-              organization?.locationPrivacy === "UNREVIEWED" && (
-                <option value="">Choose a reviewed classification</option>
+            >
+              {organization?.locationPrivacy === "UNREVIEWED" && (
+                <option value="UNREVIEWED">
+                  Unreviewed — existing classification
+                </option>
               )}
-            <option value="PROTECTED">Protected — private</option>
-            <option value="PUBLIC">Public — reviewed disclosure</option>
-            <option value="DEMONSTRATION">
-              Demonstration — synthetic location
-            </option>
-          </Select>
-        </div>
-        <div>
-          <Label htmlFor="org-reason">Privacy review reason</Label>
-          <Input
-            id="org-reason"
-            name="reviewReason"
-            required={locationEditable}
-            minLength={5}
-            maxLength={500}
-            disabled={submission.pending || !locationEditable}
-          />
-        </div>
-        {privacy === "PUBLIC" && locationEditable && (
-          <label className="flex min-h-11 items-center gap-3 text-sm">
-            <input
-              name="publicReview"
-              type="checkbox"
+              {locationEditable &&
+                organization?.locationPrivacy === "UNREVIEWED" && (
+                  <option value="">Choose a reviewed classification</option>
+                )}
+              <option value="PROTECTED">Protected — private</option>
+              <option value="PUBLIC">Public — reviewed disclosure</option>
+              <option value="DEMONSTRATION">
+                Demonstration — synthetic location
+              </option>
+            </Select>
+          </div>
+          <div>
+            <Label htmlFor="org-reason">Privacy review reason</Label>
+            <Input
+              id="org-reason"
+              name="reviewReason"
+              required={locationEditable}
+              minLength={5}
+              maxLength={500}
               disabled={submission.pending || !locationEditable}
             />
-            I have reviewed and approve public disclosure of this address and
-            coordinates.
-          </label>
+          </div>
+          {privacy === "PUBLIC" && locationEditable && (
+            <label className="flex min-h-11 items-center gap-3 text-sm">
+              <input
+                name="publicReview"
+                type="checkbox"
+                checked={publicConsent}
+                onChange={(event) => {
+                  setPublicConsent(event.target.checked);
+                  if (!event.target.checked) setSelection(undefined);
+                }}
+                disabled={submission.pending || !locationEditable}
+              />
+              I have reviewed and approve public disclosure of this address and
+              coordinates.
+            </label>
+          )}
+          {providerEnabled && publicConsent && (
+            <OrganizationLocationPicker
+              key={`${privacy}-${organization?.version ?? "new"}`}
+              context={{
+                type,
+                locationPrivacy: "PUBLIC",
+                confirmPublicDisclosure: true,
+                ...(organization
+                  ? {
+                      organizationId: organization.id,
+                      expectedVersion: organization.version,
+                    }
+                  : {}),
+              }}
+              value={selection}
+              onChange={setSelection}
+              disabled={submission.pending}
+            />
+          )}
+          {providerEnabled && !publicConsent && (
+            <p className="text-sm">
+              Approve public disclosure before opening Mapbox search or the map.
+              Protected and synthetic locations use the internal manual
+              workflow.
+            </p>
+          )}
+          {providerPermitted && !providerEnabled && (
+            <p className="text-sm text-muted-foreground">
+              Mapbox selection is unavailable until the backend provider
+              configuration and billing approval are enabled. The existing
+              reviewed manual workflow remains available.
+            </p>
+          )}
+          <p className="text-sm text-muted-foreground">
+            {providerEnabled
+              ? "Only confirmed selections are submitted."
+              : "Manual location review."}{" "}
+            Saving an organization does not activate it.
+          </p>
+        </fieldset>
+        {!organization && (
+          <fieldset
+            className="grid min-w-0 gap-4 rounded-md border border-border p-3"
+            disabled={submission.pending}
+          >
+            <legend className="px-1 text-sm font-medium">
+              Invite a manager (optional)
+            </legend>
+            <p className="text-sm text-muted-foreground">
+              Organization creation and account provisioning are separate steps.
+              An accepted invitation is confirmed on its operation page.
+            </p>
+            <div>
+              <Label htmlFor="org-manager-name">Manager full name</Label>
+              <Input
+                id="org-manager-name"
+                value={managerName}
+                required={!!managerEmail}
+                minLength={2}
+                maxLength={100}
+                onChange={(e) => setManagerName(e.target.value)}
+              />
+            </div>
+            <div>
+              <Label htmlFor="org-manager-email">Manager email</Label>
+              <Input
+                id="org-manager-email"
+                type="email"
+                value={managerEmail}
+                required={!!managerName}
+                maxLength={128}
+                onChange={(e) => setManagerEmail(e.target.value)}
+              />
+            </div>
+          </fieldset>
         )}
-        <p className="text-sm text-muted-foreground">
-          Manual entry only. Saving an organization does not activate it.
-        </p>
         <div className="flex flex-wrap items-center gap-4">
           <Button type="submit" disabled={submission.pending}>
-            {submission.pending ? "Saving..." : "Save organization"}
+            {submission.pending
+              ? "Saving..."
+              : createdOrganization
+                ? "Retry manager invitation"
+                : "Save organization"}
           </Button>
           <Link
             className="inline-flex min-h-11 items-center underline"
             to={
-              organization
-                ? `${base}/${encodeURIComponent(organization.id)}`
-                : base
+              createdOrganization
+                ? `${base}/${encodeURIComponent(createdOrganization.id)}`
+                : organization
+                  ? `${base}/${encodeURIComponent(organization.id)}`
+                  : base
             }
           >
             Cancel

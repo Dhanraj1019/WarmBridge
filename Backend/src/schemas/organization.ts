@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { geocodingProvenanceSchema } from "./location.js";
 
 const text = z.string().trim().min(1);
 
@@ -19,13 +20,27 @@ export const organizationSchema = z
     locationPrivacy: z
       .enum(["PUBLIC", "PROTECTED", "DEMONSTRATION"])
       .optional(),
-    locationSource: z.literal("MANUAL").optional(),
+    locationSource: z.enum(["MANUAL", "MAPBOX"]).optional(),
+    geocodingProvenance: geocodingProvenanceSchema.optional(),
     locationReviewedBy: text.optional(),
     locationReviewedAt: z.iso.datetime().optional(),
     latitude: z.number().finite().min(-90).max(90).optional(),
     longitude: z.number().finite().min(-180).max(180).optional(),
   })
   .superRefine((organization, context) => {
+    if (
+      (organization.locationSource === "MAPBOX") !==
+        !!organization.geocodingProvenance ||
+      (organization.locationSource === "MAPBOX" &&
+        (organization.locationPrivacy !== "PUBLIC" ||
+          organization.latitude === undefined ||
+          organization.longitude === undefined))
+    ) {
+      context.addIssue({
+        code: "custom",
+        message: "Permanent public geocoding provenance is required.",
+      });
+    }
     if (
       organization.PK !== `CAMP#${organization.campaignId}#ORG` ||
       organization.SK !== organization.id
