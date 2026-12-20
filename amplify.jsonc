@@ -1,0 +1,9 @@
+{
+  "name": "warmbridge",
+  "deploy": {
+    "install": "npm --prefix ../Backend ci --ignore-scripts && npm ci",
+    "build": "node scripts/validate-release-env.mjs && npm run typecheck && npm run build",
+    "output_directory": "dist"
+  },
+  "spa_fallback": "/index.html"
+}
