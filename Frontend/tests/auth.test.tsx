@@ -28,6 +28,7 @@ import {
   type Role,
 } from "../src/features/auth/profile";
 import { environmentSchema } from "../src/lib/env";
+import { demoAccounts } from "../src/features/auth/demoAccounts";
 
 vi.mock("aws-amplify/auth", () => ({
   fetchAuthSession: vi.fn(),
@@ -528,6 +529,107 @@ describe("session lifecycle and API authorization", () => {
 });
 
 describe("forms, routing and navigation", () => {
+  it.each([
+    ["Donor", "donor@warmbridge.example.com"],
+    ["Collection centre", "centre@wrambridge.example.com"],
+    ["Shelter", "shelter@warmbridge.example.com"],
+    ["Volunteer", "volunteer@warmbridge.example.com"],
+    ["Administrator", "admin@warmbridge.example.com"],
+  ])("fills the %s demo account without signing in", async (label, email) => {
+    const user = userEvent.setup();
+    renderRoutes();
+    await user.type(
+      screen.getByLabelText("Password", { exact: true }),
+      "previous-account-password",
+    );
+    await user.click(screen.getByRole("button", { name: "Show password" }));
+    const accountButton = screen.getByRole("button", {
+      name: `Use ${label} demo account`,
+    });
+    await user.click(accountButton);
+    expect(screen.getByLabelText("Email address")).toHaveValue(email);
+    expect(screen.getByLabelText("Password", { exact: true })).toHaveValue(
+      demoAccounts.find((account) => account.email === email)?.password,
+    );
+    expect(screen.getByLabelText("Password", { exact: true })).toHaveAttribute(
+      "type",
+      "password",
+    );
+    expect(accountButton).toHaveAttribute("aria-pressed", "true");
+    expect(signIn).not.toHaveBeenCalled();
+    expect(store.getState().session.status).toBe("anonymous");
+  });
+
+  it("replaces the selected demo account and clears stale validation errors", async () => {
+    const user = userEvent.setup();
+    renderRoutes();
+    await user.click(screen.getByRole("button", { name: "Sign in" }));
+    expect(
+      await screen.findByText("Enter a valid email address."),
+    ).toBeVisible();
+    const donor = screen.getByRole("button", {
+      name: "Use Donor demo account",
+    });
+    await user.click(donor);
+    const volunteer = screen.getByRole("button", {
+      name: "Use Volunteer demo account",
+    });
+    await user.click(volunteer);
+    expect(screen.getByLabelText("Email address")).toHaveValue(
+      "volunteer@warmbridge.example.com",
+    );
+    expect(
+      screen.queryByText("Enter a valid email address."),
+    ).not.toBeInTheDocument();
+    expect(donor).toHaveAttribute("aria-pressed", "false");
+    expect(volunteer).toHaveAttribute("aria-pressed", "true");
+    expect(signIn).not.toHaveBeenCalled();
+  });
+
+  it("submits the selected demo credentials through the existing sign-in flow", async () => {
+    const user = userEvent.setup();
+    renderRoutes();
+    await user.click(
+      screen.getByRole("button", { name: "Use Donor demo account" }),
+    );
+    expect(signIn).not.toHaveBeenCalled();
+    await user.click(screen.getByRole("button", { name: "Sign in" }));
+    expect(
+      await screen.findByRole("heading", { name: "Welcome, Demo account." }),
+    ).toBeInTheDocument();
+    expect(signIn).toHaveBeenCalledWith(
+      expect.objectContaining({
+        username: demoAccounts[0].email,
+        password: demoAccounts[0].password,
+      }),
+    );
+  });
+
+  it("clears an autofilled password after a rejected sign-in", async () => {
+    vi.mocked(signIn).mockRejectedValueOnce(
+      Object.assign(new Error("provider rejection"), {
+        name: "NotAuthorizedException",
+      }),
+    );
+    const user = userEvent.setup();
+    renderRoutes();
+    await user.click(
+      screen.getByRole("button", { name: "Use Donor demo account" }),
+    );
+    await user.click(screen.getByRole("button", { name: "Sign in" }));
+    expect(
+      await screen.findByText(/email or password is incorrect/i),
+    ).toBeVisible();
+    await waitFor(() =>
+      expect(screen.getByLabelText("Password", { exact: true })).toHaveValue(
+        "",
+      ),
+    );
+    expect(
+      screen.getByRole("button", { name: "Use Donor demo account" }),
+    ).toBeEnabled();
+  });
+
   it("provides labels, validation, keyboard navigation and a password toggle", async () => {
     const user = userEvent.setup();
     renderRoutes();

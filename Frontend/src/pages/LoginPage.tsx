@@ -1,9 +1,17 @@
 import { useState } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { ArrowRight } from "lucide-react";
+import {
+  ArrowRight,
+  Building2,
+  Check,
+  Gift,
+  HeartHandshake,
+  House,
+  ShieldCheck,
+} from "lucide-react";
 import { useAppDispatch, useAppSelector } from "../app/hooks";
 import AuthLayout from "../layouts/AuthLayout";
 import { PasswordInput } from "../components/shared/PasswordInput";
@@ -17,6 +25,15 @@ import { roleDetails } from "../features/auth/profile";
 import { logIn } from "../features/auth/session";
 import { SessionStatus } from "../features/auth/SessionStatus";
 import { FirstLoginForm } from "../features/auth/FirstLoginForm";
+import { demoAccounts } from "../features/auth/demoAccounts";
+
+const demoAccountIcons = {
+  DONOR: Gift,
+  CENTRE_MANAGER: Building2,
+  SHELTER_MANAGER: House,
+  VOLUNTEER: HeartHandshake,
+  ADMIN: ShieldCheck,
+};
 
 const loginSchema = z.object({
   email: z.string().trim().pipe(z.email("Enter a valid email address.")),
@@ -35,11 +52,18 @@ export default function LoginPage() {
     register,
     handleSubmit,
     resetField,
+    reset,
+    setFocus,
+    control,
     formState: { errors, isSubmitting },
   } = useForm<LoginFields>({
     resolver: zodResolver(loginSchema),
     defaultValues: { email: "", password: "" },
   });
+  const email = useWatch({ control, name: "email" });
+  const selectedDemoAccount = demoAccounts.find(
+    (account) => account.email === email,
+  );
   const pending = session.status === "signingIn" || isSubmitting;
   if (session.status === "newPasswordRequired") return <FirstLoginForm />;
   if (session.status === "totpRequired") return <TotpForm />;
@@ -75,7 +99,7 @@ export default function LoginPage() {
                 state: { email: values.email },
               });
           } finally {
-            resetField("password");
+            resetField("password", { defaultValue: "" });
             setVisible(false);
           }
         })}
@@ -136,6 +160,73 @@ export default function LoginPage() {
           )}
         </Button>
       </form>
+      <section
+        className="mt-8 border-t border-border pt-6"
+        aria-labelledby="demo-accounts-title"
+      >
+        <div className="flex items-center justify-between gap-3">
+          <h2
+            id="demo-accounts-title"
+            className="text-sm font-semibold text-foreground"
+          >
+            Try a demo account
+          </h2>
+          <span className="rounded-full bg-accent-soft px-2.5 py-1 text-xs font-medium text-accent-hover">
+            Explore all five roles
+          </span>
+        </div>
+        <p className="mt-2 text-sm/5 text-muted-foreground">
+          Select a workspace to fill the form, then choose Sign in.
+        </p>
+        <div className="mt-4 grid grid-cols-2 gap-2.5">
+          {demoAccounts.map((account) => {
+            const Icon = demoAccountIcons[account.role];
+            const selected = selectedDemoAccount?.role === account.role;
+            return (
+              <Button
+                key={account.role}
+                variant="secondary"
+                disabled={pending}
+                aria-label={`Use ${roleDetails[account.role].label} demo account`}
+                aria-pressed={selected}
+                className={`relative h-auto min-h-22 items-start justify-start gap-2.5 px-3 py-3 text-left lg:h-auto ${account.role === "ADMIN" ? "col-span-2" : ""} ${selected ? "border-primary bg-secondary ring-1 ring-primary" : ""}`}
+                onClick={() => {
+                  reset({
+                    email: account.email,
+                    password: account.password,
+                  });
+                  setVisible(false);
+                  setFocus("email");
+                }}
+              >
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-secondary text-glacier">
+                  <Icon size={17} aria-hidden="true" />
+                </span>
+                <span className="min-w-0 pr-1">
+                  <span className="block text-xs/5 font-semibold sm:text-sm/5">
+                    {roleDetails[account.role].label}
+                  </span>
+                  <span className="mt-0.5 block text-xs/4 font-normal text-muted-foreground">
+                    {account.description}
+                  </span>
+                </span>
+                {selected && (
+                  <Check
+                    size={13}
+                    className="absolute top-1.5 right-1.5 text-primary"
+                    aria-hidden="true"
+                  />
+                )}
+              </Button>
+            );
+          })}
+        </div>
+        <p role="status" className="mt-3 text-xs/5 text-muted-foreground">
+          {selectedDemoAccount
+            ? `${roleDetails[selectedDemoAccount.role].label} account selected. Review the details above and choose Sign in.`
+            : "Demo accounts let you explore each workspace."}
+        </p>
+      </section>
       <p className="mt-6 text-center text-sm/5 text-muted-foreground">
         New to WarmBridge?{" "}
         <Link
