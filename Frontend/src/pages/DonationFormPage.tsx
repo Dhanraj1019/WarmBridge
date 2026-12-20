@@ -228,6 +228,7 @@ export default function DonationFormPage() {
                     ),
                 })}
                 id="centreId"
+                value={centreId ?? ""}
                 aria-invalid={Boolean(errors.centreId)}
                 aria-describedby={errors.centreId ? "centre-error" : undefined}
               >

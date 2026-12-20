@@ -5,6 +5,9 @@ export default defineConfig({
   plugins: [react()],
   test: {
     environment: "jsdom",
+    // Each worker loads a full React/JSDOM app. Bound CPU/memory contention
+    // on developer and CI hosts while retaining the default test timeouts.
+    maxWorkers: 2,
     include: ["tests/**/*.test.{ts,tsx}"],
     setupFiles: ["./tests/setup.ts"],
     restoreMocks: true,

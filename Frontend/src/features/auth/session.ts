@@ -102,6 +102,10 @@ export const logIn =
         options: { authFlowType: "USER_SRP_AUTH" },
       });
       if (getState().session.epoch !== epoch) return;
+      if (result.nextStep.signInStep === "CONFIRM_SIGN_IN_WITH_TOTP_CODE") {
+        dispatch(sessionActions.complete({ epoch, status: "totpRequired" }));
+        return;
+      }
       if (
         result.nextStep.signInStep ===
         "CONFIRM_SIGN_IN_WITH_NEW_PASSWORD_REQUIRED"
@@ -178,6 +182,10 @@ export const completeFirstLogin =
       if (result.isSignedIn && result.nextStep.signInStep === "DONE") {
         await dispatch(loadProfile(epoch));
       } else if (
+        result.nextStep.signInStep === "CONFIRM_SIGN_IN_WITH_TOTP_CODE"
+      ) {
+        dispatch(sessionActions.complete({ epoch, status: "totpRequired" }));
+      } else if (
         result.nextStep.signInStep ===
         "CONFIRM_SIGN_IN_WITH_NEW_PASSWORD_REQUIRED"
       ) {
@@ -215,6 +223,44 @@ export const completeFirstLogin =
     }
   };
 
+// Amplify owns the transient challenge. Codes stay outside actions/state/logs.
+export const completeTotp =
+  (code: string): AppThunk<Promise<void>> =>
+  async (dispatch, getState) => {
+    if (getState().session.status !== "totpRequired" || !/^\d{6}$/.test(code))
+      return;
+    dispatch(sessionActions.begin("signingIn"));
+    const epoch = getState().session.epoch;
+    try {
+      const result = await confirmSignIn({ challengeResponse: code });
+      if (getState().session.epoch !== epoch) return;
+      if (result.isSignedIn && result.nextStep.signInStep === "DONE")
+        await dispatch(loadProfile(epoch));
+      else if (result.nextStep.signInStep === "CONFIRM_SIGN_IN_WITH_TOTP_CODE")
+        dispatch(sessionActions.complete({ epoch, status: "totpRequired" }));
+      else await dispatch(logOut());
+    } catch (error) {
+      if (getState().session.epoch !== epoch) return;
+      if (
+        error instanceof Error &&
+        [
+          "CodeMismatchException",
+          "ExpiredCodeException",
+          "TooManyRequestsException",
+        ].includes(error.name)
+      )
+        dispatch(
+          sessionActions.complete({
+            epoch,
+            status: "totpRequired",
+            message:
+              "The code could not be accepted. Check your authenticator and try again.",
+          }),
+        );
+      else await dispatch(logOut());
+    }
+  };
+
 export const logOut =
   (): AppThunk<Promise<void>> => async (dispatch, getState) => {
     if (getState().session.status === "signingOut") return;
@@ -243,6 +289,7 @@ export const externalSessionChanged =
       [
         "signingIn",
         "newPasswordRequired",
+        "totpRequired",
         "signingOut",
         "signOutFailed",
       ].includes(getState().session.status)

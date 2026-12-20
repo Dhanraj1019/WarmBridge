@@ -16,6 +16,7 @@ export const locationSchema = z
     id: z.string().min(1),
     name: z.string().min(1),
     publicAddress: z.string().min(1),
+    externalNavigationEligible: z.boolean().optional(),
     ...coordinateFields,
   })
   .refine(pairedCoordinates);
@@ -47,9 +48,13 @@ export function directionsUrl(
   location: Location,
   allowPublicAddress = false,
 ): string | undefined {
-  if (isDemoLocation(location)) return undefined;
+  if (location.externalNavigationEligible !== true) return undefined;
   const pair = coordinates(location);
+  if (!pair && (location.latitude !== undefined || location.longitude !== undefined))
+    return undefined;
   if (!pair && !allowPublicAddress) return undefined;
+  if (!pair && (!location.publicAddress.trim() || /\p{Cc}/u.test(location.publicAddress)))
+    return undefined;
   const url = new URL("https://www.google.com/maps/dir/");
   url.searchParams.set("api", "1");
   url.searchParams.set(
@@ -63,3 +68,32 @@ export const straightLineDistance = (distance: number | null) =>
   distance === null
     ? "Straight-line distance unavailable"
     : `${distance.toFixed(1)} km straight-line distance`;
+
+/** Only use locations from a fresh, authorized delivery response. Missing flags fail closed. */
+export function deliveryDirectionsUrl(origin: Location, destination: Location) {
+  const endpoint = (location: Location) => {
+    if (location.externalNavigationEligible !== true) return undefined;
+    const pair = coordinates(location);
+    if (pair) return pair.join(",");
+    if (location.latitude !== undefined || location.longitude !== undefined)
+      return undefined;
+    const address = location.publicAddress.trim();
+    return address &&
+      !Array.from(address).some(
+        (character) =>
+          character.charCodeAt(0) < 32 || character.charCodeAt(0) === 127,
+      )
+      ? address
+      : undefined;
+  };
+  const from = endpoint(origin),
+    to = endpoint(destination);
+  if (!from || !to) return undefined;
+  const url = new URL("https://www.google.com/maps/dir/");
+  url.searchParams.set("api", "1");
+  url.searchParams.set("origin", from);
+  url.searchParams.set("destination", to);
+  url.searchParams.set("travelmode", "driving");
+  url.searchParams.set("dir_action", "navigate");
+  return url.href.length <= 2048 ? url.href : undefined;
+}

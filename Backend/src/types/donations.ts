@@ -27,6 +27,7 @@ export interface PublicCentre {
   id: string;
   name: string;
   publicAddress: string;
+  externalNavigationEligible?: boolean;
   latitude?: number;
   longitude?: number;
 }

@@ -42,6 +42,7 @@ export default function LoginPage() {
   });
   const pending = session.status === "signingIn" || isSubmitting;
   if (session.status === "newPasswordRequired") return <FirstLoginForm />;
+  if (session.status === "totpRequired") return <TotpForm />;
   if (session.status === "authenticated" && session.profile)
     return <Navigate to={roleDetails[session.profile.role].path} replace />;
   if (!["anonymous", "signingIn"].includes(session.status))
@@ -147,3 +148,4 @@ export default function LoginPage() {
     </AuthLayout>
   );
 }
+import { TotpForm } from "../features/auth/TotpForm";

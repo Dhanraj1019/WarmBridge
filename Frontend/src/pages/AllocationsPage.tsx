@@ -1,8 +1,6 @@
-import {
-  RecordDetails,
-  shortReference,
-} from "../components/shared/RecordDetails";
-import { deliveryLocationNames } from "../features/deliveries/DeliverySummary";
+import { RecordDetails } from "../components/shared/RecordDetails";
+import { shortReference } from "../lib/format-reference";
+import { deliveryLocationNames } from "../features/deliveries/presentation";
 import { SupplyDemandTab } from "../features/allocations/SupplyDemandTab";
 import { AllocationHistory } from "../features/allocations/AllocationHistory";
 import "../features/allocations/allocations.css";

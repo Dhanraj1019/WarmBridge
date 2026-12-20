@@ -16,10 +16,12 @@ export function LocationDetails({
   location,
   label,
   publicAddress = false,
+  directions = true,
 }: {
   location?: Location;
   label: string;
   publicAddress?: boolean;
+  directions?: boolean;
 }) {
   return (
     <div className="min-w-0 space-y-1 break-words text-sm/6">
@@ -29,11 +31,11 @@ export function LocationDetails({
           <p>{location.name}</p>
           <p>{location.publicAddress}</p>
           <CoordinateStatus location={location} />
-          <Directions
+          {directions && <Directions
             location={location}
             label={`Directions to ${label.toLowerCase()}`}
             publicAddress={publicAddress}
-          />
+          />}
         </>
       ) : (
         <p className="text-muted-foreground">

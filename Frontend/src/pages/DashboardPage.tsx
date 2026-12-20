@@ -1,6 +1,19 @@
-import { ShelterOverview } from "../features/shelter/ShelterOverview";
-import { CentreOverview } from "../features/centre/CentreOverview";
-import { VolunteerOverview } from "../features/volunteer/VolunteerOverview";
+import { lazy } from "react";
+const ShelterOverview = lazy(() =>
+  import("../features/shelter/ShelterOverview").then((module) => ({
+    default: module.ShelterOverview,
+  })),
+);
+const CentreOverview = lazy(() =>
+  import("../features/centre/CentreOverview").then((module) => ({
+    default: module.CentreOverview,
+  })),
+);
+const VolunteerOverview = lazy(() =>
+  import("../features/volunteer/VolunteerOverview").then((module) => ({
+    default: module.VolunteerOverview,
+  })),
+);
 import { Link } from "react-router-dom";
 import { useAppSelector } from "../app/hooks";
 import { roleDetails } from "../features/auth/profile";

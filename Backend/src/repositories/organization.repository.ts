@@ -12,6 +12,7 @@ import { decodeCursor, encodeCursor, hash } from "../utils/cursor.js";
 import { DatabaseOperationError } from "../utils/errors.js";
 import type { ListQuery } from "../utils/request.js";
 import type { TransactionItem } from "./transaction.js";
+import { externalNavigationEligible } from "../lib/location-policy.js";
 
 export const organizationPartition = () =>
   `CAMP#${getEnvironment().CAMPAIGN_ID}#ORG`;
@@ -78,12 +79,14 @@ export async function listPublicCentres(query: ListQuery) {
   const data: PublicCentre[] = (result.Items ?? [])
     .map(storedOrganization)
     .filter((record) => record.active && record.type === "CENTRE")
-    .map(({ id, name, publicAddress, latitude, longitude }) => ({
-      id,
-      name,
-      publicAddress,
-      ...(latitude !== undefined && longitude !== undefined
-        ? { latitude, longitude }
+    .filter((record) => record.locationPrivacy !== "PROTECTED")
+    .map((record) => ({
+      id: record.id,
+      name: record.name,
+      publicAddress: record.publicAddress,
+      externalNavigationEligible: externalNavigationEligible(record),
+      ...(record.latitude !== undefined && record.longitude !== undefined
+        ? { latitude: record.latitude, longitude: record.longitude }
         : {}),
     }));
   if (

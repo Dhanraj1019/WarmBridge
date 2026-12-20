@@ -379,6 +379,16 @@ describe("allocation supply and demand presentation", () => {
     ).toBeNull();
     expect(container.textContent).not.toContain("26.9");
   });
+  it.each([false, undefined])("denies external directions without authoritative review eligibility %s", async (externalNavigationEligible) => {
+    const normal = respond;
+    respond = (url) => url.pathname === "/organizations"
+      ? ok(organizations.map(org => ({ ...org, externalNavigationEligible })))
+      : normal(url);
+    render(view());
+    await ready();
+    expect(screen.getAllByText("Coordinates available")).toHaveLength(3);
+    expect(screen.queryByRole("link")).not.toBeInTheDocument();
+  });
   it("does not show a previous page total while a cursor request is pending", async () => {
     const normal = respond;
     let finish!: (response: Response) => void;

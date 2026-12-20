@@ -31,7 +31,7 @@ export function Directions({
     <p className="text-sm/6 text-muted-foreground">
       {isDemoLocation(location)
         ? "Demo location: external directions are disabled. Confirm genuine pickup and destination details with your coordinator."
-        : "Validated coordinates are required for external directions. Confirm the address with your coordinator."}
+        : "External directions require an eligible reviewed public location. Confirm the address with your coordinator."}
     </p>
   );
 }

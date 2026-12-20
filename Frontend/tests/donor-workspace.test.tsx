@@ -1,6 +1,7 @@
+import { renderLoaded } from "./render-loaded";
 import { Provider } from "react-redux";
 import { MemoryRouter, useLocation } from "react-router-dom";
-import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fetchAuthSession } from "aws-amplify/auth";
@@ -84,7 +85,7 @@ function NavigationState() {
   );
 }
 function routes(path = "/donor/donate") {
-  return render(
+  return renderLoaded(
     <Provider store={store}>
       <MemoryRouter initialEntries={[path]}>
         <AppRoutes />
@@ -127,7 +128,7 @@ afterEach(() => {
 });
 describe("donor workspace refinement", () => {
   it("shows page-scoped counts, pending receipt and existing detail navigation", async () => {
-    routes("/donor/donations");
+    await routes("/donor/donations");
     expect(
       await screen.findByRole("link", { name: "View donation" }),
     ).toHaveAttribute("href", `/donor/donations/${donation.id}`);
@@ -169,7 +170,7 @@ describe("donor workspace refinement", () => {
             )
           : transport(...args),
       );
-      routes("/donor/donations");
+      await routes("/donor/donations");
       await screen.findByRole("link", { name: "View donation" });
       expect(screen.getAllByText("61 jackets").length).toBeGreaterThan(0);
       expect(
@@ -204,7 +205,7 @@ describe("donor workspace refinement", () => {
         true,
       ),
     );
-    routes("/donor/donations");
+    await routes("/donor/donations");
     await screen.findByText("Walk-in donation");
     expect(screen.queryByText("Receipt difference")).not.toBeInTheDocument();
   });
@@ -224,7 +225,7 @@ describe("donor workspace refinement", () => {
         u.searchParams.has("cursor") ? null : "opaque",
       );
     });
-    routes("/donor/donations");
+    await routes("/donor/donations");
     await screen.findByText("No matching donations on this page");
     await userEvent.selectOptions(screen.getByLabelText("Category"), "BLANKET");
     await userEvent.selectOptions(screen.getByLabelText("Status"), "PLEDGED");
@@ -263,7 +264,7 @@ describe("donor workspace refinement", () => {
             resolve = done;
           }),
       );
-      routes(path);
+      await routes(path);
       expect(screen.getByRole("status")).toHaveTextContent("Loading");
       expect(screen.queryByText("No donations yet")).not.toBeInTheDocument();
       await waitFor(() => expect(resolve).toBeTypeOf("function"));
@@ -282,14 +283,14 @@ describe("donor workspace refinement", () => {
   );
   it("offers creation when history is empty", async () => {
     mockFetch.mockImplementation(async () => response([], true));
-    routes("/donor/donations");
+    await routes("/donor/donations");
     await screen.findByText("No donations yet");
     expect(screen.getAllByRole("link", { name: "New donation" })).toHaveLength(
       2,
     );
   });
   it("renders public centre details and navigation without a map", async () => {
-    routes("/donor/collection-centres");
+    await routes("/donor/collection-centres");
     const list = await screen.findByRole("list", {
       name: "Collection centres on this page",
     });
@@ -303,7 +304,7 @@ describe("donor workspace refinement", () => {
     ).not.toBeInTheDocument();
   });
   it("passes the chosen centre to the existing donation form without a mutation", async () => {
-    routes("/donor/collection-centres");
+    await routes("/donor/collection-centres");
     await screen.findByRole("list", {
       name: "Collection centres on this page",
     });
@@ -313,6 +314,14 @@ describe("donor workspace refinement", () => {
       ).getByRole("link", { name: /Donate here/ }),
     );
     await screen.findByRole("heading", { name: "Donate winter essentials" });
+    await waitFor(() =>
+      expect(screen.getByLabelText("Collection centre")).toHaveValue(centre.id),
+    );
+    await userEvent.selectOptions(
+      screen.getByLabelText("Item category"),
+      "BLANKET",
+    );
+    expect(screen.getByLabelText("Collection centre")).toHaveValue(centre.id);
     expect(
       JSON.parse(screen.getByTestId("navigation-state").textContent!),
     ).toEqual({ centre });
@@ -331,7 +340,7 @@ describe("donor workspace refinement", () => {
         true,
       ),
     );
-    routes("/donor/collection-centres");
+    await routes("/donor/collection-centres");
     expect(
       await screen.findByText(
         "Coordinates unavailable. Use the listed address.",
@@ -350,7 +359,7 @@ describe("donor workspace refinement", () => {
     mockFetch
       .mockResolvedValueOnce(response([], true, 200, "next-centres"))
       .mockResolvedValue(response([centre], true));
-    routes("/donor/collection-centres");
+    await routes("/donor/collection-centres");
     expect(
       await screen.findByText(/No active collection centres on this page/),
     ).toBeVisible();
@@ -367,7 +376,7 @@ describe("donor workspace refinement", () => {
     ).toBe(true);
   });
   it("preserves public directory presentation", async () => {
-    routes("/collection-centres");
+    await routes("/collection-centres");
     expect(
       await screen.findByText(
         "Find a collection point for your winter essentials. Confirm the location before travelling.",
@@ -379,9 +388,9 @@ describe("donor workspace refinement", () => {
   });
   it.each(["/donor/donations", "/donor/collection-centres"])(
     "keeps other roles blocked at %s",
-    (path) => {
+    async (path) => {
       authenticate("ADMIN");
-      routes(path);
+      await routes(path);
       expect(
         screen.queryByRole("heading", { name: "My donations" }),
       ).not.toBeInTheDocument();

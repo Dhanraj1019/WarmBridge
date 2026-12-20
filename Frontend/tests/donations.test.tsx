@@ -1,6 +1,7 @@
+import { renderLoaded } from "./render-loaded";
 import { Provider } from "react-redux";
 import { MemoryRouter } from "react-router-dom";
-import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fetchAuthSession } from "aws-amplify/auth";
@@ -81,7 +82,7 @@ function authenticate(role: "DONOR" | "ADMIN" = "DONOR") {
   );
 }
 function routes(path = "/donor/donate") {
-  return render(
+  return renderLoaded(
     <Provider store={store}>
       <MemoryRouter initialEntries={[path]}>
         <AppRoutes />
@@ -141,10 +142,12 @@ async function review() {
 describe("public directory and donor navigation", () => {
   it("loads public centres without Cognito or bearer headers and labels synthetic locations", async () => {
     store.dispatch(sessionActions.forget({}));
-    routes("/collection-centres");
+    await routes("/collection-centres");
     await screen.findByText(centre.name);
     await capture("directory");
-    expect(screen.getByText(/Demo location · synthetic address/)).toBeVisible();
+    expect(
+      screen.getByText(/Demo location: external directions are disabled/),
+    ).toBeVisible();
     expect(
       screen.getByRole("link", { name: "Sign in to donate" }),
     ).toHaveAttribute("href", "/login");
@@ -161,7 +164,7 @@ describe("public directory and donor navigation", () => {
           resolve = done;
         }),
     );
-    routes("/collection-centres");
+    await routes("/collection-centres");
     expect(screen.getByRole("status")).toHaveTextContent(
       "Loading collection centres",
     );
@@ -173,14 +176,14 @@ describe("public directory and donor navigation", () => {
   });
   it("offers retry after a directory error", async () => {
     mockFetch.mockRejectedValueOnce(new TypeError("offline"));
-    routes("/collection-centres");
+    await routes("/collection-centres");
     expect(await screen.findByRole("alert")).toHaveTextContent("couldn’t load");
     await userEvent.click(screen.getByRole("button", { name: "Retry" }));
     expect(await screen.findByText(centre.name)).toBeVisible();
   });
   it("offers all three donor destinations and blocks another role from the form", async () => {
     authenticate("ADMIN");
-    routes("/donor/donate");
+    await routes("/donor/donate");
     expect(
       screen.queryByRole("button", { name: "Review pledge" }),
     ).not.toBeInTheDocument();
@@ -189,7 +192,7 @@ describe("public directory and donor navigation", () => {
 });
 describe("pledge review, commit and uncertain retries", () => {
   it("validates required fields and quantity before any mutation", async () => {
-    routes();
+    await routes();
     const user = userEvent.setup();
     await user.clear(screen.getByLabelText(/Quantity/));
     await user.type(screen.getByLabelText(/Quantity/), "1001");
@@ -199,7 +202,7 @@ describe("pledge review, commit and uncertain retries", () => {
     expect(posts).toHaveLength(0);
   });
   it("requires review, sends the strict payload once, then shows committed reference and drop-off instructions", async () => {
-    routes();
+    await routes();
     const user = await review();
     expect(posts).toHaveLength(0);
     await user.click(screen.getByRole("button", { name: "Confirm pledge" }));
@@ -216,6 +219,9 @@ describe("pledge review, commit and uncertain retries", () => {
     });
     expect(posts[0]!.headers.get("Idempotency-Key")).toMatch(/^[a-f0-9-]{36}$/);
     expect(posts[0]!.headers.get("Authorization")).toBe("Bearer mock-access");
+    await user.click(
+      screen.getByText("Reference details", { selector: "summary" }),
+    );
     expect(screen.getByText(donation.id)).toBeVisible();
     expect(
       screen.getByRole("heading", { name: "Before you drop off" }),
@@ -234,7 +240,7 @@ describe("pledge review, commit and uncertain retries", () => {
         resolve = done;
       });
     });
-    routes();
+    await routes();
     const user = await review();
     await user.dblClick(screen.getByRole("button", { name: "Confirm pledge" }));
     expect(posts).toHaveLength(1);
@@ -259,7 +265,7 @@ describe("pledge review, commit and uncertain retries", () => {
       }
       return transport(...args);
     });
-    routes();
+    await routes();
     const user = await review();
     await user.click(screen.getByRole("button", { name: "Confirm pledge" }));
     expect(await screen.findByRole("alert")).toHaveTextContent(
@@ -291,7 +297,7 @@ describe("pledge review, commit and uncertain retries", () => {
       }
       return transport(...args);
     });
-    routes();
+    await routes();
     const user = await review();
     await user.click(screen.getByRole("button", { name: "Confirm pledge" }));
     await screen.findByRole("alert");
@@ -317,16 +323,19 @@ describe("history, detail and cache", () => {
         return response([centre], true);
       return ++attempts === 1 ? response({}, false, 500) : response(donation);
     });
-    routes(`/donor/donations/${donation.id}`);
+    await routes(`/donor/donations/${donation.id}`);
     expect(await screen.findByRole("alert")).toHaveTextContent(
       "We could not load this donation",
     );
     await userEvent.click(screen.getByRole("button", { name: "Retry" }));
-    expect(await screen.findByText(donation.id)).toBeVisible();
+    await userEvent.click(
+      await screen.findByText("Reference details", { selector: "summary" }),
+    );
+    expect(screen.getByText(donation.id)).toBeVisible();
     expect(posts).toHaveLength(0);
   });
   it("renders history quantities, status, centre and donation detail", async () => {
-    routes("/donor/donations");
+    await routes("/donor/donations");
     expect(
       await screen.findByRole("link", { name: "View donation" }),
     ).toBeVisible();
@@ -349,7 +358,7 @@ describe("history, detail and cache", () => {
         ? response([], true)
         : transport(...args),
     );
-    routes("/donor/donations");
+    await routes("/donor/donations");
     expect(
       await screen.findByRole("heading", { name: "No donations yet" }),
     ).toBeVisible();
@@ -363,7 +372,7 @@ describe("history, detail and cache", () => {
         ? response([donation], true)
         : response([], true, 200, "opaque-cursor");
     });
-    routes("/donor/donations");
+    await routes("/donor/donations");
     expect(
       await screen.findByRole("heading", {
         name: "No matching donations on this page",
@@ -390,7 +399,7 @@ describe("history, detail and cache", () => {
         ? response([centre], true)
         : response({}, false, 404),
     );
-    routes(`/donor/donations/${donation.id}`);
+    await routes(`/donor/donations/${donation.id}`);
     expect(await screen.findByRole("alert")).toHaveTextContent(
       "unavailable or you do not have access",
     );

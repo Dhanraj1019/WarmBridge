@@ -1,3 +1,4 @@
+import { renderLoaded } from "./render-loaded";
 import {
   inventoryApi,
   inventoryDtoSchema,
@@ -8,7 +9,6 @@ import { MemoryRouter } from "react-router-dom";
 import {
   act,
   cleanup,
-  render,
   screen,
   waitFor,
   within,
@@ -129,7 +129,7 @@ function authenticate(role: Role = "VOLUNTEER") {
   );
 }
 function routes(path = "/volunteer/tasks") {
-  return render(
+  return renderLoaded(
     <Provider store={store}>
       <MemoryRouter initialEntries={[path]}>
         <AppRoutes />
@@ -292,7 +292,7 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 async function detail(path = "/volunteer/deliveries/delivery-a") {
-  routes(path);
+  await routes(path);
   await screen.findByRole("heading", { name: "Next authorized action" });
 }
 async function confirmDialog(title: string, physical = false) {
@@ -302,9 +302,9 @@ async function confirmDialog(title: string, physical = false) {
 }
 describe("role-specific delivery workspace", () => {
   it("renders real available tasks and volunteer navigation without automatic claims", async () => {
-    routes();
+    await routes();
     expect(
-      await screen.findByText("Blankets · 40 blankets"),
+      await screen.findByRole("heading", { name: "40 blankets" }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: "Available tasks" }),
@@ -319,7 +319,7 @@ describe("role-specific delivery workspace", () => {
     "blocks %s from volunteer routes",
     async (role) => {
       authenticate(role);
-      routes();
+      await routes();
       expect(
         await screen.findByRole("heading", { name: /access/i }),
       ).toBeInTheDocument();
@@ -340,6 +340,74 @@ describe("role-specific delivery workspace", () => {
       screen.queryByRole("button", { name: "Review pickup" }),
     ).not.toBeInTheDocument();
     await capture("assigned");
+  });
+  it("shows Google Maps navigation only after successful claim and removes it after release", async () => {
+    const originalRead = read;
+    read = async (url) => {
+      const response = await originalRead(url);
+      if (
+        url.pathname !== "/deliveries/delivery-a" ||
+        row.state === "AVAILABLE"
+      )
+        return response;
+      const body = await response.json();
+      body.data.centre.externalNavigationEligible = true;
+      body.data.shelter.externalNavigationEligible = true;
+      return ok(body.data);
+    };
+    await detail();
+    expect(
+      screen.queryByRole("button", { name: "Navigate with Google Maps" }),
+    ).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Review claim" }));
+    expect(
+      screen.queryByRole("button", { name: "Navigate with Google Maps" }),
+    ).not.toBeInTheDocument();
+    await confirmDialog("Claim delivery");
+    await screen.findByRole("button", { name: "Navigate with Google Maps" });
+    expect(
+      document.querySelectorAll('a[href^="https://www.google.com/maps"]'),
+    ).toHaveLength(0);
+    const replace = vi.fn();
+    const tab = {
+      opener: window,
+      document: document.implementation.createHTMLDocument(
+        "Checking navigation",
+      ),
+      closed: false,
+      location: { replace },
+      close() {
+        this.closed = true;
+      },
+    };
+    vi.spyOn(window, "open").mockReturnValue(tab as unknown as Window);
+    await userEvent.click(
+      screen.getByRole("button", { name: "Navigate with Google Maps" }),
+    );
+    await waitFor(() => expect(replace).toHaveBeenCalledTimes(1));
+    expect(tab.closed).toBe(false);
+    expect(tab.opener).toBeNull();
+    expect(
+      tab.document
+        .querySelector('meta[name="referrer"]')
+        ?.getAttribute("content"),
+    ).toBe("no-referrer");
+    await userEvent.click(
+      screen.getByRole("button", { name: "Review release" }),
+    );
+    await confirmDialog("Release delivery");
+    await screen.findByText(
+      /Assignment released. The reservation is preserved/,
+    );
+    await waitFor(() =>
+      expect(
+        screen.queryByRole("button", { name: "Navigate with Google Maps" }),
+      ).not.toBeInTheDocument(),
+    );
+    expect(writes.map((request) => new URL(request.url).pathname)).toEqual([
+      "/deliveries/delivery-a/claim",
+      "/deliveries/delivery-a/release",
+    ]);
   });
   it("handles another volunteer's winning claim by refreshing the task and available listing", async () => {
     mutate = async () => {
@@ -618,7 +686,7 @@ describe("role-specific delivery workspace", () => {
       volunteerId: profile.userId,
       verifiedAt: now,
     });
-    routes("/volunteer/deliveries");
+    await routes("/volunteer/deliveries");
     await userEvent.click(await screen.findByRole("tab", { name: "History" }));
     await screen.findByRole("list", { name: "Delivery records" });
     await userEvent.selectOptions(
@@ -643,7 +711,7 @@ describe("role-specific delivery workspace", () => {
       new Promise((done) => {
         resolve = done;
       });
-    routes();
+    await routes();
     expect(await screen.findByText("Loading deliveries…")).toBeInTheDocument();
     await act(async () => resolve(failure(503)));
     await screen.findByRole("alert");
@@ -656,20 +724,29 @@ describe("role-specific delivery workspace", () => {
   it("admin history reflects assigned/verified states and only available unclaimed tasks expose cancellation", async () => {
     authenticate("ADMIN");
     row = delivery({ state: "ASSIGNED", volunteerId: "volunteer-a" });
-    routes("/admin/allocations");
-    await screen.findByText("Delivery delivery-a");
+    await routes("/admin/allocations");
+    await userEvent.click(
+      await screen.findByRole("tab", { name: "Confirmed allocations" }),
+    );
+    await within(
+      await screen.findByRole("table", { name: "Delivery records" }),
+    ).findByRole("button", { name: "Select delivery delivery-a" });
     expect(
       screen.queryByRole("button", { name: "Review cancellation" }),
     ).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "View delivery" })).toHaveAttribute(
-      "href",
-      "/admin/deliveries/delivery-a",
-    );
+    expect(
+      within(screen.getByRole("table", { name: "Delivery records" })).getByRole(
+        "link",
+        { name: "View delivery" },
+      ),
+    ).toHaveAttribute("href", "/admin/deliveries/delivery-a");
     row = delivery({ state: "VERIFIED", volunteerId: "volunteer-a" });
     await act(async () => {
       store.dispatch(deliveriesApi.util.invalidateTags(["Allocations"]));
     });
-    await screen.findByText("Verified", { selector: "span" });
+    await within(
+      screen.getByRole("table", { name: "Delivery records" }),
+    ).findByText("Verified", { selector: "span" });
   });
   it.each(["CENTRE_MANAGER", "SHELTER_MANAGER"] as const)(
     "shows the scoped delivery workspace for %s without caller-supplied organization filters",
@@ -677,7 +754,7 @@ describe("role-specific delivery workspace", () => {
       authenticate(role);
       row = delivery({ state: "ASSIGNED", volunteerId: "volunteer-a" });
       const base = role === "CENTRE_MANAGER" ? "/centre" : "/shelter";
-      routes(`${base}/deliveries`);
+      await routes(`${base}/deliveries`);
       if (role === "CENTRE_MANAGER")
         await screen.findByRole("heading", {
           name: "Blankets / 40 blankets allocated",
@@ -687,8 +764,13 @@ describe("role-specific delivery workspace", () => {
           await screen.findByRole("tab", { name: "Incoming" }),
         );
         await screen.findByRole("heading", {
-          name: "Blankets / 40 blankets allocated",
+          name: "Blankets",
         });
+        expect(
+          within(
+            screen.getByRole("list", { name: "Delivery records" }),
+          ).getByText("40 blankets"),
+        ).toBeVisible();
       }
       expect(
         screen.getByRole("heading", {
@@ -704,10 +786,9 @@ describe("role-specific delivery workspace", () => {
         ),
       ).toBe(false);
       expect(
-        within(screen.getByRole("list", { name: "Delivery records" })).getByRole(
-          "link",
-          { name: "View delivery" },
-        ),
+        within(
+          screen.getByRole("list", { name: "Delivery records" }),
+        ).getByRole("link", { name: "View delivery" }),
       ).toHaveAttribute("href", `${base}/deliveries/delivery-a`);
       await capture(role === "CENTRE_MANAGER" ? "outgoing" : "incoming");
     },
@@ -836,8 +917,11 @@ describe("M12.1 actual shelter receipt", () => {
         actual === 0 ? "Zero verified receipt" : "Partial verified receipt",
       );
       expect(
-        screen.getByText(`Actual verified receipt: ${actual} jackets`),
-      ).toBeInTheDocument();
+        within(
+          screen.getByText("Verified receipt", { selector: "dt" })
+            .parentElement!,
+        ).getByText(`${actual} of 50 jackets`),
+      ).toBeVisible();
       await waitFor(() =>
         expect(
           gets.filter((url) => url === "/requirements/req-a").length,
@@ -951,8 +1035,11 @@ describe("M12.1 administrator review and stock presentation", () => {
   it("filters pending/resolved cases with bounded requests and review links", async () => {
     authenticate("ADMIN");
     row = pending();
-    routes("/admin/allocations");
-    await screen.findByText("Confirmed allocation history");
+    await routes("/admin/allocations");
+    await userEvent.click(
+      await screen.findByRole("tab", { name: "Confirmed allocations" }),
+    );
+    await screen.findByRole("heading", { name: "Delivery history" });
     await userEvent.selectOptions(
       screen.getByLabelText("Discrepancy review status"),
       "PENDING_REVIEW",
@@ -966,7 +1053,9 @@ describe("M12.1 administrator review and stock presentation", () => {
         ),
       ).toBe(true),
     );
-    await screen.findByRole("link", { name: "Review discrepancy" });
+    await within(
+      screen.getByRole("table", { name: "Delivery records" }),
+    ).findByRole("link", { name: "Review discrepancy" });
     await capture("pending-discrepancy-list");
     await userEvent.selectOptions(
       screen.getByLabelText("Discrepancy review status"),
@@ -1107,7 +1196,7 @@ describe("M12.1 administrator review and stock presentation", () => {
               true,
             )
           : original(url);
-      routes(role === "ADMIN" ? "/admin/inventory" : "/centre/inventory");
+      await routes(role === "ADMIN" ? "/admin/inventory" : "/centre/inventory");
       await screen.findByText("Unaccounted quantity");
       await screen.findByText("Written-off total");
       await capture(

@@ -1,9 +1,9 @@
+import { renderLoaded } from "./render-loaded";
 import { Provider } from "react-redux";
 import { MemoryRouter } from "react-router-dom";
 import {
   act,
   cleanup,
-  render,
   screen,
   waitFor,
   within,
@@ -142,7 +142,7 @@ function authenticate(role: Role = "ADMIN") {
   );
 }
 function routes(path = "/admin/allocations") {
-  return render(
+  return renderLoaded(
     <Provider store={store}>
       <MemoryRouter initialEntries={[path]}>
         <AppRoutes />
@@ -278,7 +278,7 @@ const review = async () => {
 };
 describe("admin allocation workspace", () => {
   it("shows real bounded supply/demand, history and explicit preview generation", async () => {
-    routes();
+    await routes();
     await userEvent.click(screen.getByRole("tab", { name: "Supply & demand" }));
     const stock = (await screen.findByText("blanket available")).closest("li")!;
     expect(within(stock).getByText("Blankets")).toBeVisible();
@@ -309,7 +309,7 @@ describe("admin allocation workspace", () => {
     "denies %s access without allocation requests",
     async (role) => {
       authenticate(role);
-      routes();
+      await routes();
       expect(
         await screen.findByRole("heading", { name: /access/i }),
       ).toBeInTheDocument();
@@ -321,7 +321,7 @@ describe("admin allocation workspace", () => {
     rows = [delivery(), delivery({ id: "delivery-second", state: "ASSIGNED" })];
     history = (url) =>
       ok(rows, true, url.searchParams.has("cursor") ? null : "next-page");
-    routes();
+    await routes();
     await generatePreview();
     const planner = screen.getByRole("tab", { name: "Allocation planner" });
     planner.focus();
@@ -380,7 +380,7 @@ describe("admin allocation workspace", () => {
       quantity: 7,
       centreId: "other",
     });
-    routes();
+    await routes();
     await generatePreview();
     const summary = screen.getByLabelText("Preview summary");
     expect(summary).toHaveTextContent("Blankets: 40 blankets · Socks: 7 pairs");
@@ -398,7 +398,7 @@ describe("admin allocation workspace", () => {
         discrepancyReason: "Nothing received during handover",
       }),
     ];
-    routes();
+    await routes();
     await userEvent.click(
       await screen.findByRole("tab", { name: "Confirmed allocations" }),
     );
@@ -418,14 +418,14 @@ describe("admin allocation workspace", () => {
   });
   it("redirects anonymous access to sign-in", async () => {
     store.dispatch(sessionActions.forget({}));
-    routes();
+    await routes();
     expect(
       await screen.findByRole("button", { name: /sign in/i }),
     ).toBeInTheDocument();
     expect(writes).toHaveLength(0);
   });
   it("generates filtered read-only proposals with distance labels, reasons and unmet demand", async () => {
-    routes();
+    await routes();
     await userEvent.selectOptions(
       screen.getByLabelText("Item category"),
       "BLANKET",
@@ -451,7 +451,7 @@ describe("admin allocation workspace", () => {
   });
   it("does not treat zero known distance as unavailable", async () => {
     preview.proposals = [{ ...proposal, distanceKm: 0 }];
-    routes();
+    await routes();
     await generatePreview();
     expect(
       screen.getByText("0.0 km straight-line distance"),
@@ -459,7 +459,7 @@ describe("admin allocation workspace", () => {
   });
   it("shows an empty plan without inventing matches", async () => {
     preview = { ...preview, proposals: [], remainingUnallocated: [] };
-    routes();
+    await routes();
     await userEvent.click(
       screen.getByRole("button", { name: "Generate allocation preview" }),
     );
@@ -471,7 +471,7 @@ describe("admin allocation workspace", () => {
   });
   it("shows planner-limit error with no partial results", async () => {
     generate = async () => failure(413, "PROCESSING_LIMIT_EXCEEDED");
-    routes();
+    await routes();
     await userEvent.click(
       screen.getByRole("button", { name: "Generate allocation preview" }),
     );
@@ -487,7 +487,7 @@ describe("admin allocation workspace", () => {
       new Promise((done) => {
         resolve = done;
       });
-    routes();
+    await routes();
     await userEvent.click(
       screen.getByRole("button", { name: "Generate allocation preview" }),
     );
@@ -501,7 +501,7 @@ describe("admin allocation workspace", () => {
     await generatePreview();
   });
   it("clears generated proposals on category change", async () => {
-    routes();
+    await routes();
     await generatePreview();
     await userEvent.selectOptions(
       screen.getByLabelText("Item category"),
@@ -513,7 +513,7 @@ describe("admin allocation workspace", () => {
     expect(writes).toHaveLength(1);
   });
   it("requires individual review and sends only the exact approved confirmation body", async () => {
-    routes();
+    await routes();
     const dialog = await review();
     expect(writes).toHaveLength(1);
     expect(
@@ -557,7 +557,7 @@ describe("admin allocation workspace", () => {
       new Promise((done) => {
         resolve = done;
       });
-    routes();
+    await routes();
     const dialog = await review();
     const button = within(dialog).getByRole("button", {
       name: "Confirm allocation",
@@ -576,7 +576,7 @@ describe("admin allocation workspace", () => {
       if (++attempts === 1) throw Error("network unavailable");
       return ok(delivery({ id: "delivery-new" }));
     };
-    routes();
+    await routes();
     const dialog = await review();
     await userEvent.click(
       within(dialog).getByRole("button", { name: "Confirm allocation" }),
@@ -598,7 +598,7 @@ describe("admin allocation workspace", () => {
     "clears the entire preview on %s and requires explicit replanning",
     async (code) => {
       mutate = async () => failure(409, code);
-      routes();
+      await routes();
       const dialog = await review();
       await userEvent.click(
         within(dialog).getByRole("button", { name: "Confirm allocation" }),
@@ -625,7 +625,7 @@ describe("admin allocation workspace", () => {
       delivery({ id: "claimed", volunteerId: "opaque-sub" }),
       delivery({ id: "verified", state: "VERIFIED" }),
     ];
-    routes();
+    await routes();
     await userEvent.click(
       screen.getByRole("tab", { name: "Confirmed allocations" }),
     );
@@ -639,7 +639,7 @@ describe("admin allocation workspace", () => {
     await capture("history");
   });
   it("confirms cancellation, sends only expectedVersion, refreshes all data and clears proposals", async () => {
-    routes();
+    await routes();
     await generatePreview();
     await userEvent.click(
       screen.getByRole("tab", { name: "Confirmed allocations" }),
@@ -685,7 +685,7 @@ describe("admin allocation workspace", () => {
   });
   it("cancellation conflict refreshes data without releasing locally or automatically replanning", async () => {
     mutate = async () => failure(409, "INVALID_TRANSITION");
-    routes();
+    await routes();
     await generatePreview();
     await userEvent.click(
       screen.getByRole("tab", { name: "Confirmed allocations" }),
@@ -707,7 +707,7 @@ describe("admin allocation workspace", () => {
   it("uses documented history filters and pagination and resets cursor when filters change", async () => {
     history = (url) =>
       ok(rows, true, url.searchParams.has("cursor") ? null : "opaque-next");
-    routes();
+    await routes();
     await userEvent.click(
       screen.getByRole("tab", { name: "Confirmed allocations" }),
     );
@@ -737,7 +737,7 @@ describe("admin allocation workspace", () => {
   });
   it("handles empty filtered history with continuation", async () => {
     history = () => ok([], true, "more");
-    routes();
+    await routes();
     expect(
       await screen.findByText(/No confirmed allocations on this page/),
     ).toBeInTheDocument();
@@ -752,7 +752,7 @@ describe("admin allocation workspace", () => {
     inventoryResponse = () => failure(503);
     requirementsResponse = () => failure(503);
     history = () => failure(503);
-    routes();
+    await routes();
     await screen.findByText("Inventory could not be loaded.");
     await screen.findByText("Demand could not be loaded.");
     await screen.findByText("Allocation history could not be loaded.");
@@ -766,7 +766,7 @@ describe("admin allocation workspace", () => {
     await screen.findByText(/No confirmed allocations on this page/);
   });
   it("manual refresh clears stale previews and performs no mutation", async () => {
-    routes();
+    await routes();
     await generatePreview();
     await userEvent.click(
       screen.getByRole("tab", { name: "Confirmed allocations" }),

@@ -1,3 +1,4 @@
+import { renderLoaded } from "./render-loaded";
 import { Provider } from "react-redux";
 import { MemoryRouter } from "react-router-dom";
 import {
@@ -105,7 +106,7 @@ function authenticate(role: Role = "VOLUNTEER") {
   );
 }
 function route(path = "/volunteer") {
-  return render(
+  return renderLoaded(
     <Provider store={store}>
       <MemoryRouter initialEntries={[path]}>
         <AppRoutes />
@@ -190,7 +191,7 @@ afterEach(() => {
 });
 describe("volunteer overview", () => {
   it("personalizes the overview and counts its bounded page while displaying only active delivery cards", async () => {
-    route();
+    await route();
     const summary = await screen.findByRole("region", {
       name: "Delivery summary",
     });
@@ -224,7 +225,7 @@ describe("volunteer overview", () => {
   });
   it("shows page-scoped empty guidance and existing task/history navigation", async () => {
     rows = rows.filter((r) => r.state === "VERIFIED");
-    route();
+    await route();
     await screen.findByText("No active deliveries on this page");
     expect(
       screen
@@ -246,7 +247,7 @@ describe("volunteer overview", () => {
       new Promise((r) => {
         resolve = r;
       });
-    route();
+    await route();
     await screen.findByText("Loading deliveries…");
     expect(
       screen.queryByRole("region", { name: "Delivery summary" }),
@@ -266,7 +267,7 @@ describe("volunteer overview", () => {
         delivery({ id: `cancelled-${i}`, state: "CANCELLED" }),
       ),
     );
-    route();
+    await route();
     await screen.findByRole("region", { name: "Delivery summary" });
     expect(screen.getAllByRole("article")).toHaveLength(3);
     expect(
@@ -297,7 +298,7 @@ describe("volunteer overview", () => {
 describe("My deliveries views and existing server queries", () => {
   it("defaults to Active and keeps historical, cancelled and other supported records accessible", async () => {
     rows.push(delivery({ id: "available", state: "AVAILABLE" }));
-    route("/volunteer/deliveries");
+    await route("/volunteer/deliveries");
     await screen.findByText("Showing 3 of 6 returned records on this page");
     expect(screen.getByRole("tab", { name: "Active" })).toHaveAttribute(
       "aria-selected",
@@ -324,7 +325,7 @@ describe("My deliveries views and existing server queries", () => {
     expect(writes).toHaveLength(0);
   });
   it("preserves filter-bound continuation tokens across views and resets them when a filter changes", async () => {
-    route("/volunteer/deliveries");
+    await route("/volunteer/deliveries");
     await screen.findByRole("list", { name: "Delivery records" });
     await userEvent.click(
       screen.getByRole("button", { name: "Next deliveries" }),
@@ -363,7 +364,7 @@ describe("My deliveries views and existing server queries", () => {
   });
   it("keeps continuation enabled on a page with no local active matches", async () => {
     rows = rows.filter((r) => r.state === "VERIFIED");
-    route("/volunteer/deliveries");
+    await route("/volunteer/deliveries");
     await screen.findByText("No active deliveries on this page");
     expect(
       screen.getByRole("button", { name: "Next deliveries" }),
@@ -375,7 +376,7 @@ describe("My deliveries views and existing server queries", () => {
     expect(screen.getAllByRole("article")).toHaveLength(1);
   });
   it("supports keyboard tabs and navigates to the existing detail route", async () => {
-    route("/volunteer/deliveries");
+    await route("/volunteer/deliveries");
     await screen.findByRole("list", { name: "Delivery records" });
     screen.getByRole("tab", { name: "Active" }).focus();
     await userEvent.keyboard("{End}");
@@ -389,7 +390,7 @@ describe("My deliveries views and existing server queries", () => {
 });
 describe("volunteer map and quantities", () => {
   it("prioritizes active work and synchronizes location selection across views", async () => {
-    route("/volunteer/deliveries");
+    await route("/volunteer/deliveries");
     await screen.findByRole("list", { name: "Delivery records" });
     expect(screen.getByLabelText("Selected delivery")).toHaveValue("assigned");
     await userEvent.selectOptions(
@@ -410,7 +411,7 @@ describe("volunteer map and quantities", () => {
   });
   it("keeps unapproved private coordinates off tile providers and preserves the address fallback", async () => {
     rows = rows.map((r) => ({ ...r, centre: { ...centre, latitude: 27 } }));
-    route("/volunteer/deliveries");
+    await route("/volunteer/deliveries");
     await screen.findByRole("list", { name: "Delivery records" });
     expect(document.querySelector("canvas, .wb-map")).toBeNull();
     expect(gets.some((u) => u.pathname === "/map-config.json")).toBe(false);
@@ -422,7 +423,7 @@ describe("volunteer map and quantities", () => {
       centre: { ...centre, latitude: undefined, longitude: undefined },
       shelter: { ...shelter, latitude: undefined, longitude: undefined },
     }));
-    route("/volunteer/deliveries");
+    await route("/volunteer/deliveries");
     await screen.findAllByText(/Coordinates unavailable/);
     expect(
       screen.queryByRole("button", { name: "Show delivery connection map" }),
@@ -465,12 +466,12 @@ describe("volunteer map and quantities", () => {
 });
 describe("volunteer refresh, fallback and navigation regressions", () => {
   it("selects active work before a verified first record in location details", async () => {
-    route();
+    await route();
     await screen.findByRole("region", { name: "Delivery summary" });
     expect(screen.getByLabelText("Selected delivery")).toHaveValue("assigned");
   });
   it("keeps the list and authorized location details independent of map providers", async () => {
-    route("/volunteer/deliveries");
+    await route("/volunteer/deliveries");
     await screen.findByRole("list", { name: "Delivery records" });
     expect(screen.getByText(centre.publicAddress)).toBeVisible();
     expect(document.querySelector("canvas, .wb-map")).toBeNull();
@@ -479,7 +480,7 @@ describe("volunteer refresh, fallback and navigation regressions", () => {
     ).toBe(true);
   });
   it("drops selection when refresh removes a record from authorized results", async () => {
-    route("/volunteer/deliveries");
+    await route("/volunteer/deliveries");
     await screen.findByRole("list", { name: "Delivery records" });
     await userEvent.click(
       screen.getByRole("button", {
@@ -504,7 +505,7 @@ describe("volunteer refresh, fallback and navigation regressions", () => {
   });
   it("retries failed My deliveries reads and keeps filter state", async () => {
     read = () => failure();
-    route("/volunteer/deliveries");
+    await route("/volunteer/deliveries");
     await screen.findByRole("alert");
     expect(screen.queryByText(/Showing 0/)).not.toBeInTheDocument();
     read = () => ok(rows, true);
@@ -515,7 +516,7 @@ describe("volunteer refresh, fallback and navigation regressions", () => {
     expect(writes).toHaveLength(0);
   });
   it("uses the existing detail navigation without performing a transition", async () => {
-    route("/volunteer/deliveries");
+    await route("/volunteer/deliveries");
     await screen.findByRole("list", { name: "Delivery records" });
     await userEvent.click(
       within(screen.getAllByRole("article")[0]).getByRole("link", {
@@ -548,14 +549,14 @@ describe("lifecycle guidance and scope", () => {
     "keeps %s out of the volunteer delivery route",
     async (role) => {
       authenticate(role);
-      route("/volunteer/deliveries");
+      await route("/volunteer/deliveries");
       await screen.findByRole("heading", { name: /access/i });
       expect(gets.some((u) => u.pathname === "/deliveries")).toBe(false);
       expect(writes).toHaveLength(0);
     },
   );
   it("leaves the volunteer profile view intact and does not fetch deliveries there", async () => {
-    route("/volunteer/profile");
+    await route("/volunteer/profile");
     await screen.findByRole("heading", { name: "My profile" });
     expect(
       screen.getByRole("heading", { name: "Account details" }),

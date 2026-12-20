@@ -183,19 +183,7 @@ beforeEach(() => {
     }),
   ];
   requirementsRead = () => ok(reqRows, true, "more-requirements");
-  organizationRead = () =>
-    ok(
-      [
-        {
-          ...shelter,
-          type: "SHELTER",
-          active: true,
-          version: 1,
-          updatedAt: now,
-        },
-      ],
-      true,
-    );
+  organizationRead = () => ok({ id: shelter.id, name: shelter.name, type: "SHELTER", active: true });
   read = (url) =>
     ok(
       rows.filter(
@@ -234,7 +222,8 @@ beforeEach(() => {
       if (url.pathname === "/requirements") return requirementsRead();
       if (url.pathname === "/requirements/req-a")
         return ok(req({ id: "req-a" }));
-      if (url.pathname === "/organizations") return organizationRead();
+      if (url.pathname === "/organizations") throw Error("Managers cannot access the ADMIN directory");
+      if (url.pathname === "/me/organization") return organizationRead();
       if (url.pathname.startsWith("/deliveries/"))
         return ok(
           rows.find(
@@ -259,6 +248,8 @@ describe("shelter overview", () => {
       screen.getByRole("heading", { name: "Shelter overview" }),
     ).toBeVisible();
     expect(screen.getByText("Active shelter")).toBeVisible();
+    expect(gets.some(url => url.pathname === "/me/organization")).toBe(true);
+    expect(gets.some(url => url.pathname === "/organizations")).toBe(false);
     const summary = screen.getByLabelText("Operational summary page counts");
     await waitFor(() => expect(summary).not.toHaveTextContent("Loading"));
     for (const [label, count] of [
@@ -424,21 +415,7 @@ describe("shelter overview", () => {
     ).not.toBeInTheDocument();
   });
   it("does not substitute another organization's name or status", async () => {
-    organizationRead = () =>
-      ok(
-        [
-          {
-            ...shelter,
-            id: "other-shelter",
-            name: "Private other shelter",
-            type: "SHELTER",
-            active: false,
-            version: 1,
-            updatedAt: now,
-          },
-        ],
-        true,
-      );
+    organizationRead = () => ok({ id: "other-shelter", name: "Private other shelter", type: "SHELTER", active: false });
     route();
     await screen.findByRole("list", { name: "Awaiting verification records" });
     expect(screen.queryByText("Private other shelter")).not.toBeInTheDocument();

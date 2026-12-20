@@ -1,20 +1,16 @@
+import { deliveryLocationNames } from "./presentation";
 import { quantityLabel, receiptLabel, discrepancyLabels } from "./contracts";
 import { Link } from "react-router-dom";
 import { CheckCircle2, Circle } from "lucide-react";
 import { Card } from "../../components/ui/Card";
-import { InfoGrid, RecordDetails, shortReference } from "../../components/shared/RecordDetails";
+import { InfoGrid, RecordDetails } from "../../components/shared/RecordDetails";
+import { shortReference } from "../../lib/format-reference";
 import { StatusBadge } from "../../components/shared/StatusBadge";
 import { stateLabels } from "../allocations/contracts";
 import { requirementDate } from "../requirements/contracts";
 import type { AvailableDeliveryDto, DeliveryDto } from "./contracts";
 export function DeliveryState({ state }: { state: DeliveryDto["state"] }) {
   return <StatusBadge tone={state === "VERIFIED" ? "success" : state === "CANCELLED" ? "neutral" : "info"}>{stateLabels[state]}</StatusBadge>;
-}
-export function deliveryLocationNames(row: Pick<AvailableDeliveryDto, "centreId" | "shelterId"> & Partial<Pick<DeliveryDto, "centre" | "shelter">>) {
-  return {
-    centre: ("centre" in row && row.centre?.name) || `Centre ${shortReference(row.centreId)}`,
-    shelter: ("shelter" in row && row.shelter?.name) || `Shelter ${shortReference(row.shelterId)}`,
-  };
 }
 export function DeliveryInfo({ row, base, details = false }: {
   row: AvailableDeliveryDto | DeliveryDto; base: string; details?: boolean;

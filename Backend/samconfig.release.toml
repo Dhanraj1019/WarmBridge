@@ -1,0 +1,14 @@
+version = 0.1
+
+# PROPOSAL ONLY. The owner must approve the origin, costs and retention behavior.
+# The invalid origin deliberately prevents using this file unchanged.
+# Reuses the previously verified existing artifact bucket; never auto-creates one.
+[approved.deploy.parameters]
+stack_name = "warmbridge-dev"
+region = "ap-south-1"
+capabilities = "CAPABILITY_IAM"
+confirm_changeset = true
+resolve_s3 = false
+s3_bucket = "aws-sam-cli-managed-default-samclisourcebucket-cat9zgd3fvjv"
+s3_prefix = "warmbridge-dev/final-approved-release"
+parameter_overrides = "ApiAllowedOrigins=OWNER_VERIFIED_HTTPS_ORIGIN_REQUIRED EnablePointInTimeRecovery=true EnableTableDeletionProtection=true"

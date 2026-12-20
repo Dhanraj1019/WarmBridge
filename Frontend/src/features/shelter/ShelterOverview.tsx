@@ -10,7 +10,7 @@ import { useGetDeliveriesQuery } from "../deliveries/api";
 import { deliveryError } from "../deliveries/contracts";
 import { useGetRequirementsQuery } from "../requirements/api";
 import { requirementError } from "../requirements/contracts";
-import { useGetOrganizationsQuery } from "../locations/api";
+import { useGetOwnOrganizationQuery } from "../locations/own-organization";
 import { ShelterDeliveryCard } from "./ShelterDeliveryCard";
 import { ShelterDeliveryLocations } from "./ShelterDeliveryLocations";
 import { PriorityRequirementCard } from "./PriorityRequirementCard";
@@ -45,10 +45,14 @@ export function ShelterOverview() {
   );
   const incoming = useGetDeliveriesQuery({ limit: 25 }, queryOptions);
   const requirements = useGetRequirementsQuery({ limit: 25 }, queryOptions);
-  const organizations = useGetOrganizationsQuery({ limit: 50 }, queryOptions);
-  const organization = organizations.currentData?.data.find(
-    (org) => org.id === profile.organizationId && org.type === "SHELTER",
-  );
+  const organizations = useGetOwnOrganizationQuery(undefined, queryOptions);
+  const candidate = organizations.currentData?.data;
+  const organization =
+    candidate &&
+    candidate.id === profile.organizationId &&
+    candidate.type === "SHELTER"
+      ? candidate
+      : undefined;
   const rows = (verification.currentData?.data ?? []).filter(
     (row) => row.state === "AWAITING_VERIFICATION",
   );

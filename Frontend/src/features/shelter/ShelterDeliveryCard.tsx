@@ -1,9 +1,7 @@
 import { Link } from "react-router-dom";
 import { MapPin, Package } from "lucide-react";
-import {
-  DeliveryState,
-  deliveryLocationNames,
-} from "../deliveries/DeliverySummary";
+import { DeliveryState } from "../deliveries/DeliverySummary";
+import { deliveryLocationNames } from "../deliveries/presentation";
 import {
   discrepancyLabels,
   quantityLabel,
@@ -11,7 +9,7 @@ import {
 } from "../deliveries/contracts";
 import { categoryLabel } from "../donations/contracts";
 import { requirementDate } from "../requirements/contracts";
-import { shortReference } from "../../components/shared/RecordDetails";
+import { shortReference } from "../../lib/format-reference";
 import { StatusBadge } from "../../components/shared/StatusBadge";
 import { buttonStyles } from "../../components/ui/buttonStyles";
 import { shelterGuidance } from "./delivery-view";

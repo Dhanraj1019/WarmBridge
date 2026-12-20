@@ -1,9 +1,9 @@
+import { renderLoaded } from "./render-loaded";
 import { Provider } from "react-redux";
 import { MemoryRouter } from "react-router-dom";
 import {
   act,
   cleanup,
-  render,
   screen,
   waitFor,
   within,
@@ -110,7 +110,7 @@ function authenticate(role: Role = "SHELTER_MANAGER") {
   );
 }
 function routes(path = "/shelter/requirements/new") {
-  return render(
+  return renderLoaded(
     <Provider store={store}>
       <MemoryRouter initialEntries={[path]}>
         <AppRoutes />
@@ -229,8 +229,8 @@ async function fillCreate() {
   return user;
 }
 describe("shelter requirement creation", () => {
-  it("offers existing shelter navigation and assigned shelter without organization selection", () => {
-    routes();
+  it("offers existing shelter navigation and assigned shelter without organization selection", async () => {
+    await routes();
     const nav = screen.getByRole("navigation", { name: "Shelter navigation" });
     for (const name of ["Overview", "Requirements", "New requirement"])
       expect(within(nav).getByRole("link", { name })).toBeInTheDocument();
@@ -240,13 +240,13 @@ describe("shelter requirement creation", () => {
     expect(
       screen.getByRole("link", { name: "View my profile" }),
     ).toHaveAttribute("href", "/shelter/profile");
-    expect(screen.getByText("shelter-a")).toBeVisible();
+    expect(screen.getByText("shelter-a", { selector: "p" })).toBeVisible();
     expect(screen.queryByLabelText(/Choose.*shelter/)).not.toBeInTheDocument();
   });
   it.each(["0", "-1", "1.5", "1001"])(
     "validates target %s before review",
     async (count) => {
-      routes();
+      await routes();
       await userEvent.clear(screen.getByLabelText(/Target quantity/));
       await userEvent.type(screen.getByLabelText(/Target quantity/), count);
       await userEvent.click(
@@ -259,7 +259,7 @@ describe("shelter requirement creation", () => {
     },
   );
   it("requires review, creates strict payload and displays only confirmed server values", async () => {
-    routes();
+    await routes();
     const user = await fillCreate();
     expect(writes).toHaveLength(0);
     await user.click(
@@ -279,7 +279,10 @@ describe("shelter requirement creation", () => {
     expect(
       screen.getByRole("progressbar", { name: "Verified delivery progress" }),
     ).toHaveAttribute("value", "0");
-    expect(screen.getByText(/Reference: req-new/)).toBeVisible();
+    await user.click(
+      screen.getByText("Reference details", { selector: "summary" }),
+    );
+    expect(screen.getByText("req-new", { selector: "dd" })).toBeVisible();
   });
   it("blocks duplicate creation and retains key/body after an uncertain response", async () => {
     let resolve!: (value: Response) => void;
@@ -287,7 +290,7 @@ describe("shelter requirement creation", () => {
       new Promise((done) => {
         resolve = done;
       });
-    routes();
+    await routes();
     const user = await fillCreate();
     await user.dblClick(
       screen.getByRole("button", { name: "Confirm requirement" }),
@@ -315,7 +318,7 @@ describe("shelter requirement creation", () => {
 });
 describe("scoped list, detail and admin read-only workspace", () => {
   it("shows quantities, units and delivery distinction on list and details", async () => {
-    routes("/shelter/requirements");
+    await routes("/shelter/requirements");
     await screen.findByRole("heading", { name: "Blankets" });
     await capture("list");
     for (const name of [
@@ -339,7 +342,7 @@ describe("scoped list, detail and admin read-only workspace", () => {
   });
   it("shows overcommitment while preserving historical commitments", async () => {
     row = requirement({ requestedQty: 5 });
-    routes("/shelter/requirements/req-a");
+    await routes("/shelter/requirements/req-a");
     await screen.findByText(/Overcommitted: 25/);
     await capture("overcommitted");
     expect(
@@ -355,7 +358,7 @@ describe("scoped list, detail and admin read-only workspace", () => {
       url.searchParams.get("cursor")
         ? ok([row], true)
         : ok([], true, "opaque-next");
-    routes("/shelter/requirements");
+    await routes("/shelter/requirements");
     await screen.findByText("No requirements on this page");
     await userEvent.click(
       screen.getByRole("button", { name: "Next requirements" }),
@@ -379,7 +382,7 @@ describe("scoped list, detail and admin read-only workspace", () => {
       new Promise((done) => {
         resolve = done;
       });
-    routes("/shelter/requirements");
+    await routes("/shelter/requirements");
     expect(screen.getByRole("status")).toHaveTextContent(
       "Loading requirements",
     );
@@ -389,7 +392,7 @@ describe("scoped list, detail and admin read-only workspace", () => {
   });
   it("offers retry after a read failure", async () => {
     list = () => failure(503, "SERVICE_UNAVAILABLE");
-    routes("/shelter/requirements");
+    await routes("/shelter/requirements");
     await screen.findByRole("alert");
     list = () => ok([row], true);
     await userEvent.click(
@@ -399,7 +402,7 @@ describe("scoped list, detail and admin read-only workspace", () => {
   });
   it("has admin requirements navigation with no create/edit/withdraw controls", async () => {
     authenticate("ADMIN");
-    routes("/admin/requirements");
+    await routes("/admin/requirements");
     await screen.findByRole("heading", { name: "Campaign requirements" });
     await screen.findByRole("heading", { name: "Blankets" });
     await capture("admin");
@@ -424,9 +427,9 @@ describe("scoped list, detail and admin read-only workspace", () => {
   });
   it.each(["DONOR", "CENTRE_MANAGER", "VOLUNTEER", "ADMIN"] as const)(
     "blocks %s from shelter create route",
-    (role) => {
+    async (role) => {
       authenticate(role);
-      routes();
+      await routes();
       expect(
         screen.queryByRole("button", { name: "Review requirement" }),
       ).not.toBeInTheDocument();
@@ -441,7 +444,7 @@ describe("dynamic editing and conflict recovery", () => {
       activeAllocatedQty: Number.MAX_SAFE_INTEGER,
       deliveredQty: 1000,
     });
-    routes("/shelter/requirements/req-a/edit");
+    await routes("/shelter/requirements/req-a/edit");
     await screen.findByLabelText(/Target quantity/);
     await userEvent.clear(screen.getByLabelText(/Target quantity/));
     await userEvent.type(screen.getByLabelText(/Target quantity/), "0");
@@ -454,7 +457,7 @@ describe("dynamic editing and conflict recovery", () => {
     expect(writes).toHaveLength(0);
   });
   it("previews original/proposed target and submits only changed fields with expectedVersion", async () => {
-    routes("/shelter/requirements/req-a/edit");
+    await routes("/shelter/requirements/req-a/edit");
     const user = userEvent.setup();
     await screen.findByLabelText(/Target quantity/);
     await capture("edit");
@@ -484,7 +487,7 @@ describe("dynamic editing and conflict recovery", () => {
     expect(screen.getByText(/Overcommitted: 25/)).toBeVisible();
   });
   it("requires explicit withdrawal confirmation and preserves delivered/allocated quantities", async () => {
-    routes("/shelter/requirements/req-a/edit");
+    await routes("/shelter/requirements/req-a/edit");
     await screen.findByLabelText(/Target quantity/);
     await userEvent.clear(screen.getByLabelText(/Target quantity/));
     await userEvent.type(screen.getByLabelText(/Target quantity/), "0");
@@ -511,7 +514,7 @@ describe("dynamic editing and conflict recovery", () => {
   it.each(["urgency", "reason"])(
     "supports %s-only changes without resending protected fields",
     async (field) => {
-      routes("/shelter/requirements/req-a/edit");
+      await routes("/shelter/requirements/req-a/edit");
       await screen.findByLabelText(/Target quantity/);
       if (field === "urgency")
         await userEvent.selectOptions(
@@ -542,7 +545,7 @@ describe("dynamic editing and conflict recovery", () => {
     },
   );
   it("does not submit an unchanged edit", async () => {
-    routes("/shelter/requirements/req-a/edit");
+    await routes("/shelter/requirements/req-a/edit");
     await screen.findByLabelText(/Target quantity/);
     await userEvent.click(
       screen.getByRole("button", { name: "Review changes" }),
@@ -558,7 +561,7 @@ describe("dynamic editing and conflict recovery", () => {
       activeAllocatedQty: 0,
       deliveredQty: 0,
     });
-    routes("/shelter/requirements/req-a/edit");
+    await routes("/shelter/requirements/req-a/edit");
     await screen.findByLabelText(/Target quantity/);
     await userEvent.clear(screen.getByLabelText(/Target quantity/));
     await userEvent.type(screen.getByLabelText(/Target quantity/), "40");
@@ -590,7 +593,7 @@ describe("dynamic editing and conflict recovery", () => {
       });
       return ok(row);
     };
-    routes("/shelter/requirements/req-a/edit");
+    await routes("/shelter/requirements/req-a/edit");
     await screen.findByLabelText(/Target quantity/);
     await userEvent.clear(screen.getByLabelText(/Target quantity/));
     await userEvent.type(screen.getByLabelText(/Target quantity/), "40");
@@ -629,7 +632,7 @@ describe("dynamic editing and conflict recovery", () => {
     mutate = async () => {
       throw new TypeError("offline");
     };
-    routes("/shelter/requirements/req-a/edit");
+    await routes("/shelter/requirements/req-a/edit");
     await screen.findByLabelText(/Target quantity/);
     await userEvent.selectOptions(screen.getByLabelText("Urgency"), "HIGH");
     await userEvent.click(
@@ -662,7 +665,7 @@ describe("cache and authorization boundary regressions", () => {
       }),
     );
     mutate = async () => failure(403, "FORBIDDEN");
-    routes();
+    await routes();
     const user = await fillCreate();
     await user.click(
       screen.getByRole("button", { name: "Confirm requirement" }),
@@ -716,7 +719,7 @@ describe("cache and authorization boundary regressions", () => {
   });
   it("keeps a valid identity after business 403 and never retries the forbidden mutation", async () => {
     mutate = async () => failure(403, "FORBIDDEN");
-    routes();
+    await routes();
     const user = await fillCreate();
     await user.click(
       screen.getByRole("button", { name: "Confirm requirement" }),
@@ -729,7 +732,7 @@ describe("cache and authorization boundary regressions", () => {
   it("fails closed when the authoritative identity is actually inactive", async () => {
     mutate = async () => failure(403, "FORBIDDEN");
     profileResult = () => failure(403, "FORBIDDEN");
-    routes();
+    await routes();
     const user = await fillCreate();
     await user.click(
       screen.getByRole("button", { name: "Confirm requirement" }),
@@ -741,7 +744,7 @@ describe("cache and authorization boundary regressions", () => {
   });
   it("does not turn resource 404 into an authentication failure", async () => {
     mockFetch.mockImplementation(async () => failure(404, "NOT_FOUND"));
-    routes("/shelter/requirements/req-a");
+    await routes("/shelter/requirements/req-a");
     await screen.findByRole("alert");
     expect(store.getState().session.status).toBe("authenticated");
   });

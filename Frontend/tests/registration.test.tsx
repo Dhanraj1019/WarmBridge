@@ -1,10 +1,10 @@
+import { renderLoaded } from "./render-loaded";
 import { Provider } from "react-redux";
 import { MemoryRouter, useLocation } from "react-router-dom";
 import {
   act,
   cleanup,
   fireEvent,
-  render,
   screen,
 } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -55,7 +55,7 @@ function LocationProbe() {
   return <span data-testid="location">{useLocation().pathname}</span>;
 }
 function renderRoutes(path = "/signup", state?: unknown) {
-  return render(
+  return renderLoaded(
     <Provider store={store}>
       <MemoryRouter initialEntries={[{ pathname: path, state }]}>
         <AppRoutes />
@@ -115,7 +115,7 @@ afterEach(() => {
 describe("donor signup", () => {
   it("validates required fields and password confirmation accessibly", async () => {
     const user = userEvent.setup();
-    renderRoutes();
+    await renderRoutes();
     await user.click(
       screen.getByRole("button", { name: "Create donor account" }),
     );
@@ -163,7 +163,7 @@ describe("donor signup", () => {
   });
   it("submits only standard attributes and waits for email verification without authenticating", async () => {
     const storage = vi.spyOn(Storage.prototype, "setItem");
-    renderRoutes();
+    await renderRoutes();
     const user = await fillSignup();
     await user.click(
       screen.getByRole("button", { name: "Create donor account" }),
@@ -195,7 +195,7 @@ describe("donor signup", () => {
           complete = resolve;
         }),
     );
-    renderRoutes();
+    await renderRoutes();
     const user = await fillSignup();
     await user.dblClick(
       screen.getByRole("button", { name: "Create donor account" }),
@@ -218,7 +218,7 @@ describe("donor signup", () => {
     "LimitExceededException",
   ])("sanitizes signup failure %s", async (name) => {
     vi.mocked(signUp).mockRejectedValue(failure(name));
-    renderRoutes();
+    await renderRoutes();
     const user = await fillSignup();
     await user.click(
       screen.getByRole("button", { name: "Create donor account" }),
@@ -234,7 +234,7 @@ describe("donor signup", () => {
     );
   });
   it("uses functional signup navigation from the existing login", async () => {
-    renderRoutes("/login");
+    await renderRoutes("/login");
     const user = userEvent.setup();
     await user.click(
       screen.getByRole("link", { name: "Create a donor account" }),
@@ -278,7 +278,7 @@ describe("email confirmation and resend", () => {
         ),
     );
     vi.stubGlobal("fetch", fetchProfile);
-    renderRoutes();
+    await renderRoutes();
     const user = await fillSignup();
     await user.click(
       screen.getByRole("button", { name: "Create donor account" }),
@@ -303,7 +303,7 @@ describe("email confirmation and resend", () => {
   });
   it("confirms the code and returns to the existing login without persisting it", async () => {
     const storage = vi.spyOn(Storage.prototype, "setItem");
-    renderRoutes("/verify-email", { email });
+    await renderRoutes("/verify-email", { email });
     const user = await fillVerification();
     await user.click(screen.getByRole("button", { name: "Verify email" }));
     expect(
@@ -319,10 +319,10 @@ describe("email confirmation and resend", () => {
     expect(JSON.stringify(store.getState())).not.toContain(code);
   });
   it("supports direct or refreshed verification navigation by accepting the email again", async () => {
-    const first = renderRoutes("/verify-email", { email });
+    const first = await renderRoutes("/verify-email", { email });
     expect(screen.getByLabelText("Email address")).toHaveValue(email);
     first.unmount();
-    renderRoutes("/verify-email");
+    await renderRoutes("/verify-email");
     expect(screen.getByLabelText("Email address")).toHaveValue("");
     const user = await fillVerification();
     await user.click(screen.getByRole("button", { name: "Verify email" }));
@@ -338,7 +338,7 @@ describe("email confirmation and resend", () => {
     ["UnexpectedLambdaException", "account setup could not be finished"],
   ])("handles %s without claiming account access", async (name, message) => {
     vi.mocked(confirmSignUp).mockRejectedValue(failure(name));
-    renderRoutes("/verify-email", { email });
+    await renderRoutes("/verify-email", { email });
     const user = await fillVerification();
     await user.click(screen.getByRole("button", { name: "Verify email" }));
     expect(await screen.findByRole("alert")).toHaveTextContent(message);
@@ -349,7 +349,7 @@ describe("email confirmation and resend", () => {
   });
   it("does not redirect an incomplete confirmation to success", async () => {
     vi.mocked(confirmSignUp).mockResolvedValue(confirmationRequired);
-    renderRoutes("/verify-email", { email });
+    await renderRoutes("/verify-email", { email });
     const user = await fillVerification();
     await user.click(screen.getByRole("button", { name: "Verify email" }));
     expect(await screen.findByRole("alert")).toHaveTextContent(
@@ -359,7 +359,7 @@ describe("email confirmation and resend", () => {
   });
   it("resends only on request and enforces the UX cooldown", async () => {
     vi.useFakeTimers();
-    renderRoutes("/verify-email", { email });
+    await renderRoutes("/verify-email", { email });
     fireEvent.click(screen.getByRole("button", { name: "Resend code" }));
     await act(async () => {
       await Promise.resolve();
@@ -380,7 +380,7 @@ describe("email confirmation and resend", () => {
     "handles resend %s safely",
     async (name) => {
       vi.mocked(resendSignUpCode).mockRejectedValue(failure(name));
-      renderRoutes("/verify-email", { email });
+      await renderRoutes("/verify-email", { email });
       const user = userEvent.setup();
       await user.click(screen.getByRole("button", { name: "Resend code" }));
       expect(await screen.findByRole("alert")).not.toHaveTextContent(
@@ -396,7 +396,7 @@ describe("email confirmation and resend", () => {
         vi.mocked(signIn).mockRejectedValue(
           failure("UserNotConfirmedException"),
         );
-      renderRoutes("/login");
+      await renderRoutes("/login");
       const user = userEvent.setup();
       await user.type(screen.getByLabelText("Email address"), email);
       await user.type(

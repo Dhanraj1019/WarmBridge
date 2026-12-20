@@ -1,12 +1,10 @@
 import { Link } from "react-router-dom";
 import { Directions } from "../locations/Directions";
-import {
-  DeliveryState,
-  deliveryLocationNames,
-} from "../deliveries/DeliverySummary";
+import { DeliveryState } from "../deliveries/DeliverySummary";
+import { deliveryLocationNames } from "../deliveries/presentation";
 import { categoryLabel } from "../donations/contracts";
 import { quantityLabel, type DeliveryDto } from "../deliveries/contracts";
-import { shortReference } from "../../components/shared/RecordDetails";
+import { shortReference } from "../../lib/format-reference";
 import { Label } from "../../components/ui/Label";
 import { Select } from "../../components/ui/Select";
 import { prioritizeShelterDeliveries } from "./delivery-view";

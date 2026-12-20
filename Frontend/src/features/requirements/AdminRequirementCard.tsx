@@ -2,10 +2,8 @@ import { Link } from "react-router-dom";
 import { AlertTriangle, ArrowRight, House, Package } from "lucide-react";
 import { Card } from "../../components/ui/Card";
 import { buttonStyles } from "../../components/ui/buttonStyles";
-import {
-  RecordDetails,
-  shortReference,
-} from "../../components/shared/RecordDetails";
+import { RecordDetails } from "../../components/shared/RecordDetails";
+import { shortReference } from "../../lib/format-reference";
 import { StatusBadge } from "../../components/shared/StatusBadge";
 import { categoryLabel } from "../donations/contracts";
 import { useManagementOrganizationQuery } from "../management/api";

@@ -1,5 +1,12 @@
 # WarmBridge backend
 
+Current validation/deployment entry instructions are in the [root README](../README.md).
+The [final pre-hackathon audit](../docs/FINAL_PRE_HACKATHON_AUDIT.md) supersedes
+historical validation counts below. The API specification's final audit addendum
+documents the output-only navigation eligibility flag and protected-centre directory
+filter. Historical starter/SAM instructions below are preserved as history and are
+not the current application entry points.
+
 ## Milestone 12: volunteer delivery lifecycle
 
 Scoped delivery reads, volunteer claim/release/arrival, centre pickup and shelter

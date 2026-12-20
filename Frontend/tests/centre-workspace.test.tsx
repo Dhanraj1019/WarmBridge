@@ -164,11 +164,7 @@ beforeEach(() => {
       true,
       "more-pledges",
     );
-  organizationRead = () =>
-    ok(
-      [{ ...centre, type: "CENTRE", active: true, version: 1, updatedAt: now }],
-      true,
-    );
+  organizationRead = () => ok({ id: centre.id, name: centre.name, type: "CENTRE", active: true });
   read = (url) =>
     ok(
       rows.filter(
@@ -205,7 +201,8 @@ beforeEach(() => {
       if (url.pathname === "/me") return ok(profile);
       if (url.pathname === "/deliveries") return read(url);
       if (url.pathname === "/donations") return receiptRead();
-      if (url.pathname === "/organizations") return organizationRead();
+      if (url.pathname === "/organizations") throw Error("Managers cannot access the ADMIN directory");
+      if (url.pathname === "/me/organization") return organizationRead();
       if (url.pathname.startsWith("/deliveries/"))
         return ok(
           rows.find(
@@ -230,6 +227,8 @@ describe("collection centre overview", () => {
       screen.getByRole("heading", { name: "Collection centre overview" }),
     ).toBeVisible();
     expect(screen.getByText("Active collection centre")).toBeVisible();
+    expect(gets.some(url => url.pathname === "/me/organization")).toBe(true);
+    expect(gets.some(url => url.pathname === "/organizations")).toBe(false);
     const summary = screen.getByLabelText("Operational summary page counts");
     await waitFor(() => expect(summary).not.toHaveTextContent("Loading"));
     for (const label of [
@@ -325,21 +324,7 @@ describe("collection centre overview", () => {
     ).not.toBeInTheDocument();
   });
   it("does not use another organization's name or status", async () => {
-    organizationRead = () =>
-      ok(
-        [
-          {
-            ...centre,
-            id: "other-centre",
-            name: "Other private centre",
-            type: "CENTRE",
-            active: false,
-            version: 1,
-            updatedAt: now,
-          },
-        ],
-        true,
-      );
+    organizationRead = () => ok({ id: "other-centre", name: "Other private centre", type: "CENTRE", active: false });
     route();
     await screen.findByRole("list", { name: "Pending pickup records" });
     expect(screen.queryByText("Other private centre")).not.toBeInTheDocument();

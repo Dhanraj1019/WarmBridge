@@ -200,7 +200,7 @@ export default function DashboardLayout() {
             className="w-full justify-start"
             onClick={async () => {
               await dispatch(logOut());
-              navigate("/login", { replace: true });
+              navigate("/", { replace: true });
             }}
           >
             <LogOut size={18} aria-hidden="true" />

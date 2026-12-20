@@ -1,4 +1,5 @@
-import { RecordDetails, shortReference } from "../../components/shared/RecordDetails";
+import { RecordDetails } from "../../components/shared/RecordDetails";
+import { shortReference } from "../../lib/format-reference";
 import { StatusBadge } from "../../components/shared/StatusBadge";
 import { Link } from "react-router-dom";
 import { Card } from "../../components/ui/Card";

@@ -1,5 +1,5 @@
 import { organizationScope } from "../repositories/lifecycle.repository.js";
-import { locationDto } from "../repositories/organization-map.repository.js";
+import { deliveryLocationDto } from "../repositories/organization-map.repository.js";
 import { randomUUID } from "node:crypto";
 import { getEnvironment } from "../config/env.js";
 import {
@@ -90,8 +90,8 @@ export async function generateAllocations(actor: Actor, raw: unknown) {
       proposals: filter.includeLocations
         ? plan.proposals.map((row) => ({
             ...row,
-            centre: locationDto(organizations.get(row.centreId)!),
-            shelter: locationDto(organizations.get(row.shelterId)!),
+            centre: deliveryLocationDto(organizations.get(row.centreId)!),
+            shelter: deliveryLocationDto(organizations.get(row.shelterId)!),
           }))
         : plan.proposals,
       generatedAt: new Date().toISOString(),

@@ -1,9 +1,9 @@
+import { renderLoaded } from "./render-loaded";
 import { Provider } from "react-redux";
 import { MemoryRouter } from "react-router-dom";
 import {
   act,
   cleanup,
-  render,
   screen,
   waitFor,
   within,
@@ -144,7 +144,7 @@ function authenticate(role: Role = "CENTRE_MANAGER") {
   );
 }
 function routes(path = "/centre/receive/pledge-1") {
-  return render(
+  return renderLoaded(
     <Provider store={store}>
       <MemoryRouter initialEntries={[path]}>
         <AppRoutes />
@@ -245,7 +245,7 @@ async function confirmPhysical(
 }
 describe("centre workspace and receipt confirmation", () => {
   it("lists pending centre donations and performs one reference lookup", async () => {
-    routes("/centre/receive");
+    await routes("/centre/receive");
     await screen.findByRole("link", { name: pledge.id });
     expect(gets).toContain("/donations?status=PLEDGED&limit=25");
     await capture("pending");
@@ -270,7 +270,7 @@ describe("centre workspace and receipt confirmation", () => {
   it.each(["0", "-1", "1.5", "11"])(
     "rejects invalid actual count %s before any mutation",
     async (count) => {
-      routes();
+      await routes();
       await screen.findByLabelText(/Actual received quantity/);
       await userEvent.type(
         screen.getByLabelText(/Actual received quantity/),
@@ -284,7 +284,7 @@ describe("centre workspace and receipt confirmation", () => {
     },
   );
   it("shows partial difference, requires physical confirmation and sends the reviewed version and count", async () => {
-    routes();
+    await routes();
     const user = await receiptReview();
     expect(screen.getAllByText(/Difference: 2 fewer than pledged/).length).toBe(
       2,
@@ -313,7 +313,7 @@ describe("centre workspace and receipt confirmation", () => {
       new Promise((done) => {
         resolve = done;
       });
-    routes();
+    await routes();
     const user = await receiptReview();
     await confirmPhysical(user);
     await waitFor(() => expect(posts).toHaveLength(1));
@@ -327,7 +327,7 @@ describe("centre workspace and receipt confirmation", () => {
     postResult = async () => {
       throw new TypeError("offline");
     };
-    routes();
+    await routes();
     const user = await receiptReview();
     await confirmPhysical(user);
     await screen.findByRole("button", { name: "Retry same submission" });
@@ -353,7 +353,7 @@ describe("centre workspace and receipt confirmation", () => {
         current = received;
         return conflict(code);
       };
-      routes();
+      await routes();
       const user = await receiptReview();
       await confirmPhysical(user);
       await screen.findByRole("button", { name: "Review current record" });
@@ -376,7 +376,7 @@ describe("centre workspace and receipt confirmation", () => {
   );
   it("leaves received and cancelled donations immutable", async () => {
     current = received;
-    routes();
+    await routes();
     await screen.findByText(/Received quantities cannot be edited/);
     expect(
       screen.queryByRole("button", { name: "Review receipt" }),
@@ -398,7 +398,7 @@ describe("walk-in receipt", () => {
     return user;
   }
   it("uses profile centre, requires physical review and sends only category, quantity and condition", async () => {
-    routes("/centre/walk-in");
+    await routes("/centre/walk-in");
     const user = await reviewWalkIn();
     expect(
       screen.getByRole("button", { name: "Confirm walk-in receipt" }),
@@ -418,7 +418,7 @@ describe("walk-in receipt", () => {
     expect(screen.queryByText(/Pledged on/)).not.toBeInTheDocument();
   });
   it("validates missing category/condition and zero quantity", async () => {
-    routes("/centre/walk-in");
+    await routes("/centre/walk-in");
     await userEvent.clear(screen.getByLabelText(/Quantity/));
     await userEvent.type(screen.getByLabelText(/Quantity/), "0");
     await userEvent.click(
@@ -433,7 +433,7 @@ describe("walk-in receipt", () => {
     postResult = async () => {
       throw new TypeError("offline");
     };
-    routes("/centre/walk-in");
+    await routes("/centre/walk-in");
     const user = await reviewWalkIn();
     await confirmPhysical(user, "Confirm walk-in receipt");
     await screen.findByRole("button", { name: "Retry same submission" });
@@ -454,7 +454,7 @@ describe("donor cancellation and receipt history", () => {
     postResult = async () => {
       throw new TypeError("offline");
     };
-    routes("/donor/donations/pledge-1");
+    await routes("/donor/donations/pledge-1");
     await userEvent.click(
       await screen.findByRole("button", { name: "Cancel pledge" }),
     );
@@ -475,7 +475,7 @@ describe("donor cancellation and receipt history", () => {
   });
   it("confirms cancellation, sends only expected version and displays the resulting terminal state", async () => {
     authenticate("DONOR");
-    routes("/donor/donations/pledge-1");
+    await routes("/donor/donations/pledge-1");
     const user = userEvent.setup();
     await user.click(
       await screen.findByRole("button", { name: "Cancel pledge" }),
@@ -494,7 +494,7 @@ describe("donor cancellation and receipt history", () => {
   it("refreshes history on cancellation and never cancels a received pledge", async () => {
     authenticate("DONOR");
     current = received;
-    routes("/donor/donations");
+    await routes("/donor/donations");
     await screen.findByText("2 blankets fewer than pledged");
     await capture("donor-history");
     await userEvent.click(screen.getByRole("link", { name: "View donation" }));
@@ -505,7 +505,7 @@ describe("donor cancellation and receipt history", () => {
   });
   it("refreshes a donor cancellation that loses to physical receipt", async () => {
     authenticate("DONOR");
-    routes("/donor/donations/pledge-1");
+    await routes("/donor/donations/pledge-1");
     await userEvent.click(
       await screen.findByRole("button", { name: "Cancel pledge" }),
     );
@@ -528,7 +528,7 @@ describe("donor cancellation and receipt history", () => {
 describe("inventory projection, pagination, read-only admin and cache tags", () => {
   it("keeps an authorized admin signed in when a centre filter does not exist", async () => {
     authenticate("ADMIN");
-    routes("/admin/inventory");
+    await routes("/admin/inventory");
     await screen.findByRole("heading", { name: "Blankets" });
     inventoryResult = () =>
       new Response(
@@ -554,7 +554,7 @@ describe("inventory projection, pagination, read-only admin and cache tags", () 
     ).toBeEnabled();
   });
   it("renders actual counters with responsive card grids and no stock editing controls", async () => {
-    routes("/centre/inventory");
+    await routes("/centre/inventory");
     await screen.findByRole("heading", { name: "Blankets" });
     await capture("inventory");
     for (const label of [
@@ -563,6 +563,8 @@ describe("inventory projection, pagination, read-only admin and cache tags", () 
       "Reserved",
       "In transit",
       "Delivered total",
+      "Unaccounted quantity",
+      "Written-off total",
     ])
       expect(screen.getByText(label, { selector: "dt" })).toBeVisible();
     expect(screen.getByText("13", { selector: "dd" })).toBeVisible();
@@ -570,14 +572,14 @@ describe("inventory projection, pagination, read-only admin and cache tags", () 
     expect(screen.queryByLabelText("Centre reference")).not.toBeInTheDocument();
     expect(
       screen.getByText("Available", { selector: "dt" }).closest("dl"),
-    ).toHaveClass("grid-cols-2", "xl:grid-cols-5");
+    ).toHaveClass("grid-cols-2", "sm:grid-cols-4", "xl:grid-cols-7");
     expect(
       screen.queryByRole("button", { name: /edit|receive|reset/i }),
     ).not.toBeInTheDocument();
   });
   it("allows admin centre/category filters while retaining read-only actions", async () => {
     authenticate("ADMIN");
-    routes("/admin/inventory");
+    await routes("/admin/inventory");
     await screen.findByRole("heading", { name: "Blankets" });
     await capture("admin-inventory");
     await userEvent.type(screen.getByLabelText("Centre reference"), "centre-a");
@@ -605,7 +607,7 @@ describe("inventory projection, pagination, read-only admin and cache tags", () 
       url.searchParams.has("cursor")
         ? ok([inventory], true)
         : ok([], true, "opaque-next");
-    routes("/centre/inventory");
+    await routes("/centre/inventory");
     await screen.findByText("No inventory records on this page");
     await userEvent.click(
       screen.getByRole("button", { name: "Next inventory" }),
@@ -622,7 +624,7 @@ describe("inventory projection, pagination, read-only admin and cache tags", () 
   });
   it("shows inventory errors and allows a deliberate retry", async () => {
     inventoryResult = () => new Response("unavailable", { status: 503 });
-    routes("/centre/inventory");
+    await routes("/centre/inventory");
     await screen.findByRole("alert");
     inventoryResult = () => ok([inventory], true);
     await userEvent.click(
@@ -634,7 +636,7 @@ describe("inventory projection, pagination, read-only admin and cache tags", () 
     "blocks %s from centre operations",
     async (role) => {
       authenticate(role);
-      routes("/centre/receive");
+      await routes("/centre/receive");
       expect(
         screen.queryByRole("button", { name: "Find donation" }),
       ).not.toBeInTheDocument();
@@ -716,8 +718,8 @@ describe("inventory projection, pagination, read-only admin and cache tags", () 
         inventoryDtoSchema.safeParse({ ...inventory, ...change }).success,
       ).toBe(false);
   });
-  it("offers all five centre destinations through the existing shell", async () => {
-    routes("/centre");
+  it("offers all five centre destinations through the profile shell without operational requests", async () => {
+    await routes("/centre/profile");
     const nav = screen.getByRole("navigation", {
       name: "Collection centre navigation",
     });
@@ -730,8 +732,12 @@ describe("inventory projection, pagination, read-only admin and cache tags", () 
       expect(
         within(nav).getByRole("link", { name: label }),
       ).toBeInTheDocument();
-    expect(within(nav).queryByRole("link", { name: "My profile" })).not.toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "View my profile" })).toHaveAttribute("href", "/centre/profile");
+    expect(
+      within(nav).queryByRole("link", { name: "My profile" }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "View my profile" }),
+    ).toHaveAttribute("href", "/centre/profile");
     expect(mockFetch).not.toHaveBeenCalled();
   });
 });

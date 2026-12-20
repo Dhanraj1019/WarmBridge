@@ -5,7 +5,7 @@ import { useAppSelector } from "../../app/hooks";
 import { useGetRequirementQuery } from "../requirements/api";
 import type { RequirementDto } from "../requirements/contracts";
 import { AlertTriangle, MapPin, Package, Shirt } from "lucide-react";
-import { deliveryLocationNames } from "../deliveries/DeliverySummary";
+import { deliveryLocationNames } from "../deliveries/presentation";
 import {
   discrepancyLabels,
   quantityLabel,
@@ -14,7 +14,7 @@ import {
 import { categoryLabel } from "../donations/contracts";
 import { stateLabels } from "../allocations/contracts";
 import { requirementDate } from "../requirements/contracts";
-import { shortReference } from "../../components/shared/RecordDetails";
+import { shortReference } from "../../lib/format-reference";
 import { StatusBadge } from "../../components/shared/StatusBadge";
 import { buttonStyles } from "../../components/ui/buttonStyles";
 

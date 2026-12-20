@@ -7,6 +7,7 @@ export type SessionStatus =
   | "anonymous"
   | "signingIn"
   | "newPasswordRequired"
+  | "totpRequired"
   | "authenticated"
   | "forbidden"
   | "unavailable"

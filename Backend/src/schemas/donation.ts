@@ -89,13 +89,20 @@ export const donationDtoSchema = z
   })
   .refine((record) => record.unit === categoryUnits[record.category]);
 export function toDonationDto(record: Donation): DonationDto {
-  const {
-    PK: _pk,
-    SK: _sk,
-    entityType: _entity,
-    campaignId: _campaign,
-    donorId: _donor,
-    ...dto
-  } = record;
-  return { ...dto, unit: categoryUnits[record.category] };
+  return {
+    id: record.id,
+    centreId: record.centreId,
+    origin: record.origin,
+    category: record.category,
+    unit: categoryUnits[record.category],
+    pledgedQty: record.pledgedQty,
+    receivedQty: record.receivedQty,
+    condition: record.condition,
+    status: record.status,
+    version: record.version,
+    createdAt: record.createdAt,
+    updatedAt: record.updatedAt,
+    ...(record.receivedAt === undefined ? {} : { receivedAt: record.receivedAt }),
+    ...(record.cancelledAt === undefined ? {} : { cancelledAt: record.cancelledAt }),
+  };
 }

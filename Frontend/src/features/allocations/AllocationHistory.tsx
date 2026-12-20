@@ -1,17 +1,11 @@
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "../../components/ui/Button";
-import {
-  InfoGrid,
-  RecordDetails,
-  shortReference,
-} from "../../components/shared/RecordDetails";
+import { InfoGrid, RecordDetails } from "../../components/shared/RecordDetails";
+import { shortReference } from "../../lib/format-reference";
 import { StatusBadge } from "../../components/shared/StatusBadge";
-import {
-  DeliveryState,
-  DeliveryTimeline,
-  deliveryLocationNames,
-} from "../deliveries/DeliverySummary";
+import { DeliveryState, DeliveryTimeline } from "../deliveries/DeliverySummary";
+import { deliveryLocationNames } from "../deliveries/presentation";
 import { discrepancyLabels, quantityLabel } from "../deliveries/contracts";
 import { categoryLabel } from "../donations/contracts";
 import { requirementDate } from "../requirements/contracts";

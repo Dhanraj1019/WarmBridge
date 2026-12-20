@@ -29,10 +29,11 @@ export function DeliveryLocations({
         >
           {!details && <DeliveryInfo row={row} base={base} />}
           <div className="grid gap-4 sm:grid-cols-2">
-            <LocationDetails location={row.centre} label="Collection centre" />
+            <LocationDetails location={row.centre} label="Collection centre" directions={base !== "/volunteer"} />
             <LocationDetails
               location={row.shelter}
               label="Destination shelter"
+              directions={base !== "/volunteer"}
             />
           </div>
           {onReviewCancellation &&

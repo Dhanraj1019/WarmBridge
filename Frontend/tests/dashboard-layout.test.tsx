@@ -21,6 +21,7 @@ import {
 } from "../src/features/auth/profile";
 import DashboardLayout from "../src/layouts/DashboardLayout";
 import DashboardPage from "../src/pages/DashboardPage";
+import LandingPage from "../src/pages/LandingPage";
 vi.mock("aws-amplify/auth", () => ({
   signOut: vi.fn(async () => {}),
   fetchAuthSession: vi.fn(),
@@ -97,6 +98,7 @@ function mount(role: Role = "ADMIN", displayName = "Synthetic coordinator") {
             </Route>
           </Route>
           <Route path="/login" element={<h1>Signed out</h1>} />
+          <Route path="/" element={<LandingPage />} />
         </Routes>
       </MemoryRouter>
     </Provider>,
@@ -183,7 +185,7 @@ it.each(roles)(
     await userEvent.click(screen.getByRole("button", { name: "Sign out" }));
     expect(signOut).toHaveBeenCalledOnce();
     expect(
-      await screen.findByRole("heading", { name: "Signed out" }),
+      await screen.findByRole("heading", { level: 1, name: /Generosity/ }),
     ).toBeInTheDocument();
     expect(store.getState().session.profile).toBeNull();
     expect(store.getState().api.queries).toEqual({});

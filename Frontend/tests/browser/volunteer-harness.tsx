@@ -10,6 +10,7 @@ import type { Profile } from "../../src/features/auth/profile";
 import type { DeliveryDto } from "../../src/features/deliveries/contracts";
 import "../../src/index.css";
 const scene = new URLSearchParams(location.search).get("scene") ?? "donor";
+const navigationScene = scene.startsWith("navigation-");
 const now = "2026-12-18T00:00:00.000Z";
 const centre = {
   id: "centre-a",
@@ -17,7 +18,12 @@ const centre = {
     scene === "long"
       ? "Northern community winter relief collection centre with a very long organization name"
       : "Jaipur collection centre",
-  publicAddress: "DEMO ONLY: synthetic collection location",
+  publicAddress: navigationScene
+    ? "10 Collection Road, Jaipur"
+    : "DEMO ONLY: synthetic collection location",
+  ...(navigationScene
+    ? { externalNavigationEligible: scene !== "navigation-blocked" }
+    : {}),
   ...(scene === "missing"
     ? {}
     : { latitude: scene === "private" ? 27 : 26.9124, longitude: 75.7873 }),
@@ -26,7 +32,12 @@ const shelter = {
   id: "shelter-a",
   name:
     scene === "long" ? "Shelter-" + "x".repeat(160) : "Shastri Nagar shelter",
-  publicAddress: "DEMO ONLY: synthetic shelter location",
+  publicAddress: navigationScene
+    ? "20 Shelter Road, Jaipur"
+    : "DEMO ONLY: synthetic shelter location",
+  ...(navigationScene
+    ? { externalNavigationEligible: scene !== "navigation-blocked" }
+    : {}),
   ...(scene === "missing" ? {} : { latitude: 26.9304, longitude: 75.8073 }),
 };
 const base = {
@@ -46,7 +57,7 @@ const row: DeliveryDto = {
   unit: "jacket",
   quantity: 50,
   state:
-    scene === "available"
+    scene === "available" || scene === "navigation-available"
       ? "AVAILABLE"
       : scene === "centre"
         ? "ASSIGNED"
@@ -58,7 +69,9 @@ const row: DeliveryDto = {
   version: 1,
   createdAt: now,
   updatedAt: now,
-  ...(scene === "available" ? {} : { volunteerId: base.userId }),
+  ...(scene === "available" || scene === "navigation-available"
+    ? {}
+    : { volunteerId: base.userId }),
   ...(scene === "centre" || scene === "available"
     ? {}
     : { dispatchedQty: 50, pickedUpAt: now }),
@@ -275,7 +288,11 @@ window.fetch = async (input, init) => {
   }
   if (url.pathname === "/deliveries/available") return ok([available], true);
   if (url.pathname === "/deliveries/delivery-a")
-    return ok(scene === "available" ? available : row);
+    return ok(
+      scene === "available" || scene === "navigation-available"
+        ? available
+        : row,
+    );
   if (url.pathname === "/inventory")
     return ok(
       [
@@ -337,9 +354,11 @@ createRoot(document.getElementById("root")!).render(
   <Provider store={store}>
     <MemoryRouter
       initialEntries={[
-        new URLSearchParams(location.search).get("page") === "deliveries"
-          ? "/volunteer/deliveries"
-          : "/volunteer",
+        new URLSearchParams(location.search).get("page") === "detail"
+          ? "/volunteer/deliveries/delivery-a"
+          : new URLSearchParams(location.search).get("page") === "deliveries"
+            ? "/volunteer/deliveries"
+            : "/volunteer",
       ]}
     >
       <AppRoutes />

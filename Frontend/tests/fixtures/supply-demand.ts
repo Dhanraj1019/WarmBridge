@@ -7,6 +7,7 @@ const updatedAt = "2026-12-18T00:00:00.000Z";
 export const organizations: OrganizationDto[] = [
   {
     id: "centre-a",
+    externalNavigationEligible: true,
     name: "Northern community collection centre",
     publicAddress: "12 Community Road, Jaipur",
     latitude: 0,
@@ -18,6 +19,7 @@ export const organizations: OrganizationDto[] = [
   },
   {
     id: "centre-b",
+    externalNavigationEligible: false,
     name: "Demo winter collection centre",
     publicAddress: "Synthetic location for local review",
     latitude: 26,
@@ -29,6 +31,7 @@ export const organizations: OrganizationDto[] = [
   },
   {
     id: "shelter-a",
+    externalNavigationEligible: false,
     name: "Shastri Nagar shelter",
     publicAddress: "Authorized address unavailable",
     type: "SHELTER",
@@ -38,6 +41,7 @@ export const organizations: OrganizationDto[] = [
   },
   {
     id: "shelter-b",
+    externalNavigationEligible: true,
     name: "Community shelter",
     publicAddress: "18 Community Road, Jaipur",
     latitude: 26.9,

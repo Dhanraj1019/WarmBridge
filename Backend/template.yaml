@@ -4,6 +4,25 @@ Transform: AWS::Serverless-2016-10-31
 
 Description: WarmBridge Serverless Backend
 
+Parameters:
+  ApiAllowedOrigins:
+    Type: CommaDelimitedList
+    Default: http://localhost:5173
+    AllowedPattern: '^https://[A-Za-z0-9][A-Za-z0-9.-]*(:[0-9]+)?$|^http://localhost:5173$'
+    Description: Explicit verified origins only. Development default; production must supply its owner-verified HTTPS origin.
+  EnablePointInTimeRecovery:
+    Type: String
+    Default: 'false'
+    AllowedValues: ['true', 'false']
+  EnableTableDeletionProtection:
+    Type: String
+    Default: 'false'
+    AllowedValues: ['true', 'false']
+
+Conditions:
+  PointInTimeRecoveryEnabled: !Equals [!Ref EnablePointInTimeRecovery, 'true']
+  TableDeletionProtectionEnabled: !Equals [!Ref EnableTableDeletionProtection, 'true']
+
 Globals:
   Function:
     Runtime: nodejs22.x
@@ -22,8 +41,13 @@ Globals:
 Resources:
   WarmBridgeTable:
     Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
     Properties:
       TableName: !Sub "${AWS::StackName}-data"
+      DeletionProtectionEnabled: !If [TableDeletionProtectionEnabled, true, false]
+      PointInTimeRecoverySpecification:
+        PointInTimeRecoveryEnabled: !If [PointInTimeRecoveryEnabled, true, false]
       BillingMode: PAY_PER_REQUEST
       TableClass: STANDARD
       AttributeDefinitions:
@@ -50,6 +74,8 @@ Resources:
 
   WarmBridgeUserPool:
     Type: AWS::Cognito::UserPool
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
     Properties:
       UserPoolName: !Sub "${AWS::StackName}-users"
       UserPoolTier: ESSENTIALS
@@ -142,8 +168,7 @@ Resources:
         paths: {}
 
       CorsConfiguration:
-        AllowOrigins:
-          - http://localhost:5173
+        AllowOrigins: !Ref ApiAllowedOrigins
         AllowMethods:
           - GET
           - POST
@@ -176,7 +201,7 @@ Resources:
               Condition:
                 ForAllValues:StringLike:
                   dynamodb:LeadingKeys:
-                    - "CAMP#*#ORG"
+                    - "CAMP#winter-demo-2026#ORG"
 
       Events:
         Health:
@@ -230,6 +255,15 @@ Resources:
               Action: dynamodb:GetItem
               Resource: !GetAtt WarmBridgeTable.Arn
       Events:
+        OwnOrganization:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref WarmBridgeApi
+            Path: /me/organization
+            Method: GET
+            PayloadFormatVersion: "2.0"
+            Auth:
+              Authorizer: WarmBridgeJwtAuthorizer
         Me:
           Type: HttpApi
           Properties:

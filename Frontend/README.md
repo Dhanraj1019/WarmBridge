@@ -1,5 +1,11 @@
 # WarmBridge frontend
 
+Current release configuration is in the root `amplify.yml`, `customHttp.yml` and
+[final correction report](../docs/FINAL_PRE_DEPLOYMENT_FIX_REPORT.md). Keep the full
+repository checkout and install both package lockfiles for shared backend schemas.
+Hosting requires Node.js 22.18+, the three existing public API/Cognito variables and
+`AMPLIFY_MONOREPO_APP_ROOT=Frontend`. Do not configure an unused Mapbox token.
+
 ## Milestone 12: delivery workspaces
 
 Volunteer tasks/history, centre pickup, shelter physical verification and authorized

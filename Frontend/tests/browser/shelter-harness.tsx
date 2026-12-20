@@ -146,6 +146,8 @@ const rows =
             },
           ];
 const originalFetch = window.fetch.bind(window);
+const overviewRequests: string[] = [];
+Object.assign(window, { __overviewRequests: overviewRequests });
 const ok = (data: unknown, list = false) =>
   new Response(
     JSON.stringify({
@@ -163,6 +165,7 @@ window.fetch = async (input, init) => {
       : new Request(new URL(String(input), location.href), init);
   const url = new URL(request.url);
   if (url.hostname !== "warmbridge.test") return originalFetch(input, init);
+  overviewRequests.push(url.pathname);
   if (request.method !== "GET")
     throw Error("Browser location harness blocks business mutations");
   if (url.pathname === "/me") return ok(profile);
@@ -192,19 +195,9 @@ window.fetch = async (input, init) => {
       true,
     );
   }
-  if (url.pathname === "/organizations")
-    return ok(
-      [
-        {
-          ...shelter,
-          type: "SHELTER",
-          active: true,
-          version: 1,
-          updatedAt: now,
-        },
-      ],
-      true,
-    );
+  if (url.pathname === "/me/organization")
+    return ok({ id: shelter.id, name: shelter.name, type: "SHELTER", active: true });
+  if (url.pathname === "/organizations") throw Error("Manager directory access forbidden");
   if (url.pathname === "/allocations/generate") {
     if (scene === "loading") return new Promise<Response>(() => {});
     if (scene === "error")
@@ -406,7 +399,9 @@ createRoot(document.getElementById("root")!).render(
   <Provider store={store}>
     <MemoryRouter
       initialEntries={[
-        new URLSearchParams(location.search).get("page") === "deliveries"
+        new URLSearchParams(location.search).get("page") === "detail"
+          ? "/shelter/deliveries/delivery-a"
+          : new URLSearchParams(location.search).get("page") === "deliveries"
           ? "/shelter/deliveries"
           : "/shelter",
       ]}

@@ -1,4 +1,5 @@
-import { RecordDetails, shortReference } from "../components/shared/RecordDetails";
+import { RecordDetails } from "../components/shared/RecordDetails";
+import { shortReference } from "../lib/format-reference";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useForm, useWatch } from "react-hook-form";

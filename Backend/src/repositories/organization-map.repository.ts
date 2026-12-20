@@ -18,6 +18,7 @@ import { decodeCursor, encodeCursor, hash } from "../utils/cursor.js";
 import type { ListQuery } from "../utils/request.js";
 import type { Actor } from "../types/profile.js";
 import type { DeliveryDto } from "../types/allocations.js";
+import { externalNavigationEligible } from "../lib/location-policy.js";
 export function locationDto(org: Organization) {
   return {
     id: org.id,
@@ -30,30 +31,9 @@ export function locationDto(org: Organization) {
 }
 /** Eligibility is derived from stored review evidence, never caller input or display text. */
 export function deliveryLocationDto(org: Organization) {
-  const paired =
-    org.latitude !== undefined &&
-    org.longitude !== undefined &&
-    Number.isFinite(org.latitude) &&
-    Math.abs(org.latitude) <= 90 &&
-    Number.isFinite(org.longitude) &&
-    Math.abs(org.longitude) <= 180;
-  const address =
-    org.latitude === undefined &&
-    org.longitude === undefined &&
-    !!org.publicAddress.trim() &&
-    !Array.from(org.publicAddress).some(
-      (character) =>
-        character.charCodeAt(0) < 32 || character.charCodeAt(0) === 127,
-    );
   return {
     ...locationDto(org),
-    externalNavigationEligible:
-      org.locationPrivacy === "PUBLIC" &&
-      org.locationSource === "MANUAL" &&
-      !!org.locationReviewedBy?.trim() &&
-      !!org.locationReviewedAt &&
-      Number.isFinite(Date.parse(org.locationReviewedAt)) &&
-      (paired || address),
+    externalNavigationEligible: externalNavigationEligible(org),
   };
 }
 function stored(raw: unknown) {
@@ -108,7 +88,7 @@ export async function listOrganizations(actor: Actor, query: ListQuery) {
       .map(stored)
       .filter((row) => row.active)
       .map((org) => ({
-        ...locationDto(org),
+        ...deliveryLocationDto(org),
         type: org.type,
         active: org.active,
         version: org.version,

@@ -1,4 +1,5 @@
 import { DeliveryLocations } from "../features/deliveries/DeliveryLocations";
+import { VolunteerNavigation } from "../features/volunteer/VolunteerNavigation";
 import { DiscrepancyReview } from "../features/deliveries/DiscrepancyReview";
 import { quantityLabel } from "../features/deliveries/contracts";
 import { useState } from "react";
@@ -200,6 +201,9 @@ export default function DeliveryDetailPage() {
                   base={deliveryBase(profile.role)}
                   details
                 />
+                {!query.isError && "createdAt" in row && (
+                  <VolunteerNavigation key={row.id + row.state} row={row} />
+                )}
                 {!("createdAt" in row) && (
                   <Card>
                     <p className="text-sm/6 text-muted-foreground">

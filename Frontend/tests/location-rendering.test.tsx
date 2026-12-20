@@ -13,6 +13,7 @@ const location = {
   publicAddress: "10 Public Road",
   latitude: 0,
   longitude: 0,
+  externalNavigationEligible: true,
 };
 afterEach(cleanup);
 describe("provider-independent location presentation", () => {
@@ -40,6 +41,7 @@ describe("provider-independent location presentation", () => {
           id: "centre-a",
           name: location.name,
           publicAddress: location.publicAddress,
+          externalNavigationEligible: true,
         }}
         label="Collection centre"
       />,
@@ -57,6 +59,7 @@ describe("provider-independent location presentation", () => {
           id: "centre-a",
           name: location.name,
           publicAddress: location.publicAddress,
+          externalNavigationEligible: true,
         }}
         label="Collection centre"
         publicAddress
@@ -69,7 +72,7 @@ describe("provider-independent location presentation", () => {
     ).toBe(location.publicAddress);
     rerender(
       <LocationDetails
-        location={{ ...location, name: "Synthetic demonstration centre" }}
+        location={{ ...location, name: "Synthetic demonstration centre", externalNavigationEligible: false }}
         label="Collection centre"
         publicAddress
       />,

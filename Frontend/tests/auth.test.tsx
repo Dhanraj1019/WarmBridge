@@ -15,6 +15,7 @@ import { api } from "../src/services/api";
 import {
   externalSessionChanged,
   completeFirstLogin,
+  completeTotp,
   logIn,
   logOut,
   restoreSession,
@@ -42,6 +43,110 @@ const credentials = {
   email: "donor@warmbridge.example.com",
   password: "test-only-input",
 };
+
+describe("registered authenticator challenge", () => {
+  const challenge = () => ({
+    isSignedIn: false,
+    nextStep: { signInStep: "CONFIRM_SIGN_IN_WITH_TOTP_CODE" as const },
+  });
+  it("keeps the profile unavailable until a valid TOTP challenge completes", async () => {
+    vi.mocked(signIn).mockResolvedValueOnce(challenge());
+    await store.dispatch(logIn(credentials));
+    expect(store.getState().session.status).toBe("totpRequired");
+    expect(store.getState().session.profile).toBeNull();
+    expect(mockFetch).not.toHaveBeenCalled();
+    vi.mocked(confirmSignIn).mockResolvedValueOnce({
+      isSignedIn: true,
+      nextStep: { signInStep: "DONE" },
+    });
+    await store.dispatch(completeTotp("123456"));
+    expect(confirmSignIn).toHaveBeenCalledWith({ challengeResponse: "123456" });
+    expect(store.getState().session.status).toBe("authenticated");
+    expect(JSON.stringify(store.getState())).not.toContain("123456");
+  });
+  it.each([
+    "CodeMismatchException",
+    "ExpiredCodeException",
+    "TooManyRequestsException",
+  ])("offers safe retry for %s", async (name) => {
+    vi.mocked(signIn).mockResolvedValueOnce(challenge());
+    await store.dispatch(logIn(credentials));
+    vi.mocked(confirmSignIn).mockRejectedValueOnce(
+      Object.assign(new Error("private provider response"), { name }),
+    );
+    await store.dispatch(completeTotp("123456"));
+    expect(store.getState().session.status).toBe("totpRequired");
+    expect(store.getState().session.message).not.toContain(
+      "private provider response",
+    );
+    expect(mockFetch).not.toHaveBeenCalled();
+  });
+  it("ignores malformed codes and clears expired challenges", async () => {
+    vi.mocked(signIn).mockResolvedValueOnce(challenge());
+    await store.dispatch(logIn(credentials));
+    await store.dispatch(completeTotp("wrong"));
+    expect(confirmSignIn).not.toHaveBeenCalled();
+    vi.mocked(confirmSignIn).mockRejectedValueOnce(
+      new Error("Challenge expired"),
+    );
+    await store.dispatch(completeTotp("123456"));
+    expect(store.getState().session.status).toBe("anonymous");
+  });
+  it("preserves the authenticator challenge across SDK sign-in notifications", async () => {
+    vi.mocked(signIn).mockResolvedValueOnce(challenge());
+    await store.dispatch(logIn(credentials));
+    const epoch = store.getState().session.epoch;
+    store.dispatch(externalSessionChanged());
+    expect(store.getState().session).toMatchObject({
+      epoch,
+      status: "totpRequired",
+      profile: null,
+    });
+  });
+  it("handles an authenticator challenge following the temporary-password step", async () => {
+    store.dispatch(
+      sessionActions.complete({
+        epoch: store.getState().session.epoch,
+        status: "newPasswordRequired",
+      }),
+    );
+    vi.mocked(confirmSignIn).mockResolvedValueOnce(challenge());
+    await store.dispatch(completeFirstLogin("Synthetic-only-Password1!"));
+    expect(store.getState().session.status).toBe("totpRequired");
+    expect(mockFetch).not.toHaveBeenCalled();
+  });
+  it("ignores a late authenticator response after sign-out", async () => {
+    vi.mocked(signIn).mockResolvedValueOnce(challenge());
+    await store.dispatch(logIn(credentials));
+    let finish!: (value: Awaited<ReturnType<typeof confirmSignIn>>) => void;
+    vi.mocked(confirmSignIn).mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          finish = resolve;
+        }),
+    );
+    const pending = store.dispatch(completeTotp("123456"));
+    await store.dispatch(logOut());
+    finish({ isSignedIn: true, nextStep: { signInStep: "DONE" } });
+    await pending;
+    expect(store.getState().session.status).toBe("anonymous");
+    expect(mockFetch).not.toHaveBeenCalled();
+  });
+  it("renders the authenticator form and cancels through existing sign-out", async () => {
+    vi.mocked(signIn).mockResolvedValueOnce(challenge());
+    await store.dispatch(logIn(credentials));
+    renderRoutes();
+    expect(screen.getByLabelText("Authenticator code")).toHaveAttribute(
+      "autocomplete",
+      "one-time-code",
+    );
+    expect(screen.getByRole("button", { name: "Verify code" })).toBeDisabled();
+    await userEvent.click(
+      screen.getByRole("button", { name: "Cancel sign-in" }),
+    );
+    expect(await screen.findByLabelText("Email address")).toBeVisible();
+  });
+});
 function profile(role: Role = "DONOR"): Profile {
   const fields = {
     userId: "sub-donor",
@@ -509,7 +614,7 @@ describe("forms, routing and navigation", () => {
     expect(screen.queryByText("Demo account")).not.toBeInTheDocument();
   });
 
-  it("redirects protected navigation to login after logout, including browser back", async () => {
+  it("returns logout to the homepage and keeps browser-back dashboard navigation protected", async () => {
     const user = userEvent.setup();
     store.dispatch(
       sessionActions.complete({
@@ -521,7 +626,7 @@ describe("forms, routing and navigation", () => {
     renderRoutes("/donor");
     await user.click(screen.getByRole("button", { name: "Sign out" }));
     expect(
-      await screen.findByRole("heading", { name: "Sign in to your account" }),
+      await screen.findByRole("heading", { level: 1, name: /Generosity/ }),
     ).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Browser back" }));
     expect(

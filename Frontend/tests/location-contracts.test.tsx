@@ -270,7 +270,8 @@ describe("coordinate, navigation and DTO contracts", () => {
     ).toBe(false);
   });
   it("uses documented encoded Google Maps URLs without identity/auth fields and suppresses demos", () => {
-    const url = new URL(directionsUrl(centre)!);
+    const publicCentre = { ...centre, externalNavigationEligible: true };
+    const url = new URL(directionsUrl(publicCentre)!);
     expect(url.origin + url.pathname).toBe("https://www.google.com/maps/dir/");
     expect(url.searchParams.get("api")).toBe("1");
     expect(url.searchParams.get("destination")).toBe("28.6,77.2");
@@ -278,7 +279,7 @@ describe("coordinate, navigation and DTO contracts", () => {
     expect(
       directionsUrl(
         {
-          ...centre,
+          ...publicCentre,
           latitude: undefined,
           longitude: undefined,
           publicAddress: "A".repeat(2100),
@@ -287,19 +288,23 @@ describe("coordinate, navigation and DTO contracts", () => {
       ),
     ).toBeUndefined();
     expect(
-      directionsUrl({ ...centre, name: "Demo collection centre" }),
+      directionsUrl({ ...publicCentre, name: "Demo collection centre", externalNavigationEligible: false }),
     ).toBeUndefined();
     expect(
-      directionsUrl({ ...centre, latitude: undefined, longitude: undefined }),
+      directionsUrl({ ...publicCentre, latitude: undefined, longitude: undefined }),
     ).toBeUndefined();
     expect(
       new URL(
         directionsUrl(
-          { ...centre, latitude: undefined, longitude: undefined },
+          { ...publicCentre, latitude: undefined, longitude: undefined },
           true,
         )!,
       ).searchParams.get("destination"),
     ).toBe("10 Public Road");
+    for (const externalNavigationEligible of [false, undefined]) {
+      expect(directionsUrl({ ...centre, externalNavigationEligible }, true)).toBeUndefined();
+    }
+    expect(directionsUrl({ ...publicCentre, longitude: undefined }, true)).toBeUndefined();
   });
   it("strictly validates paired authorized locations and existing discrepancy DTOs", () => {
     expect(deliveryDtoSchema.safeParse(delivery()).success).toBe(true);

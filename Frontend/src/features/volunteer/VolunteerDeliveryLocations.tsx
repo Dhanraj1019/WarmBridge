@@ -1,18 +1,15 @@
 import { Link } from "react-router-dom";
-import { Directions } from "../locations/Directions";
-import {
-  DeliveryState,
-  deliveryLocationNames,
-} from "../deliveries/DeliverySummary";
+import { DeliveryState } from "../deliveries/DeliverySummary";
+import { deliveryLocationNames } from "../deliveries/presentation";
 import { categoryLabel } from "../donations/contracts";
 import { quantityLabel, type DeliveryDto } from "../deliveries/contracts";
-import { shortReference } from "../../components/shared/RecordDetails";
+import { shortReference } from "../../lib/format-reference";
 import { Label } from "../../components/ui/Label";
 import { Select } from "../../components/ui/Select";
 import { prioritizeDeliveries } from "./delivery-view";
 
-import { directionsUrl } from "../locations/location";
 import { CoordinateStatus } from "../locations/LocationDetails";
+import { VolunteerNavigation } from "./VolunteerNavigation";
 export function VolunteerDeliveryLocations({
   rows,
   selected,
@@ -74,32 +71,17 @@ export function VolunteerDeliveryLocations({
               <>
                 <p>{active[key].publicAddress}</p>
                 <CoordinateStatus location={active[key]} />
-                <Directions
-                  location={active[key]}
-                  label={
-                    index
-                      ? "Directions to shelter"
-                      : "Directions to collection centre"
-                  }
-                />
               </>
             )}
           </div>
         ))}
-        {[active.centre, active.shelter].some(
-          (location) => location && directionsUrl(location),
-        ) && (
-          <p className="text-xs text-muted-foreground">
-            Directions open Google Maps and share the selected destination only
-            when selected.
-          </p>
-        )}
         <Link
           className="volunteer-text-link"
           to={`/volunteer/deliveries/${encodeURIComponent(active.id)}`}
         >
           View delivery
         </Link>
+        <VolunteerNavigation key={active.id} row={active} />
       </div>
     </section>
   );

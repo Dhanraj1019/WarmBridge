@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { Button } from "../../components/ui/Button";
 import { Card } from "../../components/ui/Card";
-import { shortReference } from "../../components/shared/RecordDetails";
+import { shortReference } from "../../lib/format-reference";
 import { categoryLabel, type Category } from "../donations/contracts";
 import { useGetInventoryQuery, type InventoryDto } from "../inventory/api";
 import { useGetRequirementsQuery } from "../requirements/api";

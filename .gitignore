@@ -1,0 +1,17 @@
+# Dependencies and generated validation/build output, at any project depth.
+node_modules/
+dist/
+.aws-sam/
+coverage/
+*.tsbuildinfo
+*.log
+docs/
+# Local credentials/configuration; explicitly retain environment templates.
+.env
+.env.local
+.env.*
+!.env.example
+!.env.*.example
+
+# Isolated browser profiles can contain provider/session data.
+.browser-*/

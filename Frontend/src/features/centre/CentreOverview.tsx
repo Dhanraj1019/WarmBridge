@@ -15,7 +15,7 @@ import { Button } from "../../components/ui/Button";
 import { useGetDeliveriesQuery } from "../deliveries/api";
 import { deliveryError } from "../deliveries/contracts";
 import { useGetDonationsQuery } from "../donations/api";
-import { useGetOrganizationsQuery } from "../locations/api";
+import { useGetOwnOrganizationQuery } from "../locations/own-organization";
 import { CentreDeliveryCard } from "./CentreDeliveryCard";
 import { CentreDeliveryLocations } from "./CentreDeliveryLocations";
 import "./centre.css";
@@ -57,10 +57,14 @@ export function CentreOverview() {
     { limit: 25, status: "PLEDGED" },
     queryOptions,
   );
-  const organizations = useGetOrganizationsQuery({ limit: 50 }, queryOptions);
-  const organization = organizations.currentData?.data.find(
-    (org) => org.id === profile.organizationId && org.type === "CENTRE",
-  );
+  const organizations = useGetOwnOrganizationQuery(undefined, queryOptions);
+  const candidate = organizations.currentData?.data;
+  const organization =
+    candidate &&
+    candidate.id === profile.organizationId &&
+    candidate.type === "CENTRE"
+      ? candidate
+      : undefined;
   const rows = (pickups.currentData?.data ?? []).filter(
     (row) => row.state === "ASSIGNED",
   );
