@@ -17,7 +17,7 @@ export const demoAccounts: readonly DemoAccount[] = [
   },
   {
     role: "CENTRE_MANAGER",
-    email: "centre@wrambridge.example.com",
+    email: "centre@warmbridge.example.com",
     password: "Centre@11111111Centre",
     description: "Manage donations",
   },
